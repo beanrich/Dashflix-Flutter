@@ -1,0 +1,38 @@
+name: dashflix
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  sign_in_with_apple: ^7.0.1
+  fluttertoast: any
+  flutter_facebook_auth: ^7.1.2
+  http: ^1.5.0
+  crypto: ^3.0.6
+  logger: ^2.6.1
+  device_info_plus: ^11.5.0
+  google_sign_in: ^7.1.1
+  get: ^4.7.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/images/navigation_bar/
+    - assets/images/signin/
+    - assets/images/utils/
+    - assets/images/logo/
+    - assets/images/profile/

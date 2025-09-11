@@ -1,0 +1,33 @@
+import 'package:dashflix/utils/colors.dart';
+import 'package:flutter/material.dart';
+
+// App 版權宣告
+class DigiPlusPropertyDeclaration extends StatelessWidget {
+  const DigiPlusPropertyDeclaration({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            'Dashflix',
+            style: TextStyle(
+              color: COLOR_SECONDARY,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          Text(
+            '@Dashflix all rights reserved',
+            style: TextStyle(color: COLOR_ACCENT, fontSize: 10),
+          ),
+          // SizedBox(height: 36),
+        ],
+      ),
+    );
+  }
+}

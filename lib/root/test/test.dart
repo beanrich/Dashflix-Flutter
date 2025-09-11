@@ -1,0 +1,259 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:dashflix/config.dart';
+import 'package:dashflix/apis/interface.dart';
+import 'package:dashflix/root/profile/account_setting_page.dart';
+import 'package:dashflix/root/profile/delete_account_page.dart';
+import 'package:dashflix/root/profile/feedback_page.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:logger/logger.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
+
+class TestPage extends StatelessWidget {
+  const TestPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('臨時性功能列表')),
+      body: ListView(
+        children: [
+          initCell('Facebook Login', didPressedFacebookLogin),
+          initCell('Google Login', didPressedGoogleLogin),
+          if (Platform.isIOS) initCell('Apple Login', didPressedAppleLogin),
+          initCell('API: /user/deviceLogin', doDeviceLogin),
+          initCell('API: /app/checkUpdateV2', getLatestVersion),
+          initCell('API: /user/logout', doLogout),
+          initCell('API: /user/userBase', loadUserInfo),
+          initCell('API: /column/zoneColumnListNew', didPressedHomeList),
+          initCell('API: /theater/theaterDetailNew', didPressedTheaterDetail),
+          initCell('API: /theater/toCollect', didPressedCollect),
+          initCell('API: /theater/cancelCollect', didPressedCancelCollect),
+          initCell('Delete Account', () => Get.to(DeleteAccountPage())),
+          initCell('Feedback', () => Get.to(FeedbackPage())),
+          initCell('Account Setting', () => Get.to(AccountSettingPage())),
+        ],
+      ),
+    );
+  }
+
+  //
+  Widget initCell(String title, Function()? opTap) {
+    return GestureDetector(
+      onTap: opTap,
+      child: Container(
+        height: 52,
+        alignment: Alignment.centerLeft,
+        decoration: BoxDecoration(
+          border: BoxBorder.all(color: Colors.grey, width: 1),
+        ),
+        padding: EdgeInsets.only(left: 8, right: 8),
+        child: Text(title),
+      ),
+    );
+  }
+
+  // 點擊: 蘋果登錄
+  void didPressedAppleLogin() async {
+    print('didPressed Apple Login');
+
+    // 防呆
+    if (!Platform.isIOS) {
+      Fluttertoast.showToast(msg: '不支持的平台');
+      return;
+    }
+
+    // 獲取授權
+    final credential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+    );
+
+    print(credential);
+    // SignInWithAppleButton(
+    //   onPressed: () async {
+    //     final credential = await SignInWithApple.getAppleIDCredential(
+    //       scopes: [
+    //         AppleIDAuthorizationScopes.email,
+    //         AppleIDAuthorizationScopes.fullName,
+    //       ],
+    //     );
+
+    //     print(credential);
+
+    //     // Now send the credential (especially `credential.authorizationCode`) to your server to create a session
+    //     // after they have been validated with Apple (see `Integration` section for more information on how to do this)
+    //   },
+    // );
+  }
+
+  // 點擊: 臉書登錄
+  void didPressedFacebookLogin() async {
+    print('didPressed Facebook Login');
+
+    final LoginResult result = await FacebookAuth.instance.login();
+
+    // ssww.accessToken
+    // final LoginResult result = await FacebookAuth.i.login();
+    // by default we request the email and the public profile
+    // or FacebookAuth.i.login()
+
+    // 登錄 Facebook 成功
+    if (result.status == LoginStatus.success) {
+      final AccessToken accessToken = result.accessToken!;
+
+      print('一百');
+      print(accessToken.tokenString);
+      // accessToken
+      // result.
+      final user = await FacebookAuth.instance.getUserData();
+
+      print(user['email']);
+      print(user['name']);
+      print(user['id']);
+      print(user['picture']['data']['url']);
+
+      //
+      print('三百');
+      return;
+      Map<String, String> body = {};
+      body['email'] = user['email'];
+      body['headimgurl'] = user['picture']['data']['url'];
+      body['nickname'] = user['name'];
+      body['openid'] = user['id'];
+      body['unionid'] = user['id'];
+      body['avatarUrl'] = user['picture']['data']['url'];
+
+      doFacebookLogin(body).then((item) {
+        print(item);
+      });
+    } else {
+      print(result.status);
+      print(result.message);
+      print('取消登錄');
+    }
+  }
+
+  // 點擊: 谷歌登錄
+  void didPressedGoogleLogin() async {
+    print('didPressed Google Login');
+
+    // 安卓平台需要先傳入 serverClientId
+    if (Platform.isIOS) {
+      launchGoogleLogin();
+    } else if (Platform.isAndroid) {
+      try {
+        unawaited(
+          GoogleSignIn.instance
+              .initialize(clientId: '', serverClientId: SERVER_CLIENT_ID)
+              .then((_) {
+                // Logger().i(i2.toString());
+                print('開始？');
+                launchGoogleLogin();
+                // GoogleSignIn.instance.attemptLightweightAuthentication();
+              }),
+        );
+      } catch (e) {
+        print(e.toString());
+        print('失敗');
+      }
+    }
+  }
+
+  // 拉起: 谷歌登入彈窗
+  void launchGoogleLogin() async {
+    print('launchGoogleLogin');
+    try {
+      var info = await GoogleSignIn.instance.authenticate();
+
+      print('authenticate 成功');
+
+      doGoogleLogin(
+        openId: info.id,
+        email: info.email,
+        avatar: info.photoUrl ?? '',
+        name: info.displayName ?? '',
+      ).then((item) {
+        if (item == null) return;
+        print(item.uid);
+        print('結束');
+      });
+    } catch (e) {
+      print(e.toString());
+      print('authenticate 失敗');
+    }
+  }
+
+  // 獲取: 首頁劇集列表
+  void didPressedHomeList() {
+    loadHomeList().then((items) {
+      if (items == null) return;
+
+      for (var item in items) {
+        // print(item.title);
+        // print(item.list.first.column_title);
+        // print(item.list.first.img_background_url);
+
+        for (var oo in item.list) {
+          print(oo.theater_id);
+        }
+      }
+    });
+  }
+
+  // 獲取: 劇集詳情
+  void didPressedTheaterDetail() {
+    // doCollectEpisodes(isCollect: true, theaterId: '1041');
+    loadTheaterDetail('10001');
+  }
+
+  // 操作: 收藏劇集
+  void didPressedCollect() {
+    doCollectEpisodes(isCollect: true, theaterId: '1041');
+  }
+
+  // 操作: 取消收藏劇集
+  void didPressedCancelCollect() {
+    doCollectEpisodes(isCollect: false, theaterId: '1041');
+  }
+
+  // 接口測試: deviceLogin
+  // void didPressedAPIdeviceLogin() async {
+  //   await doDeviceLogin().then((item) {
+  //     if (item == null) return;
+
+  //     print(item.session);
+  //     print(item.uid);
+  //     session = item.session;
+  //     uid = item.uid;
+  //   });
+  // }
+
+  // // 接口測試: checkUpdateV2
+  // void didPressedLatestVersion() async {
+  //   await getLatestVersion().then((item) {
+  //     if (item == null) return;
+
+  //     print(item.minimumVersion);
+  //     print(item.en.updateContent.first.imageUrl);
+  //   });
+  // }
+
+  // // 接口測試: Logout
+  // void didPressedAPILogout() async {
+  //   await doLogout().then((item) {
+  //     // if (item == null) return;
+
+  //     // print(item.minimumVersion);
+  //     // print(item.en.updateContent.first.imageUrl);
+  //   });
+  // }
+}

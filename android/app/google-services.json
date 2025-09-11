@@ -1,0 +1,113 @@
+{
+  "project_info": {
+    "project_number": "432794707082",
+    "project_id": "dashflix-uat",
+    "storage_bucket": "dashflix-uat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:174879674929:android:9a05e88173f8e82feb3b10",
+        "android_client_info": {
+          "package_name": "com.phshort.dashflix"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "174879674929-i9v0db4odjop17l2alrs4e4ct8boe3qb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.phshort.dashflix",
+            "certificate_hash": "b44db1483aa28ad606019d91bffc8a1d2c9f9cc6"
+          }
+        },
+        {
+          "client_id": "174879674929-ib98lbfhftajlamd15hmm3lkv17n3thv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.phshort.dashflix",
+            "certificate_hash": "f65aceb043123a92cee6d629f0fad1af2787b26b"
+          }
+        },
+        {
+          "client_id": "174879674929-ou836ghcj42d581kdegd4qvds436b227.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeBE8rEVbbab3fME9pqpYmjyYoQz23MsM"
+        },
+        {
+          "current_key": "AIzaSyAHTVu2PQk25xwpzwfEBR0qvY3LDd6Orlk"
+        },
+        {
+          "current_key": "AIzaSyCW1N-W9KdjbmVEKZUkwS-kahKjsylArtQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "174879674929-ou836ghcj42d581kdegd4qvds436b227.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "174879674929-o9etom99qnd30ocm0o558idsj06marc8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.phshort.dashflix",
+                "app_store_id": "6478900104"
+              }
+            }
+          ]
+        }
+      },
+      "admob_app_id": "ca-app-pub-5858420570903193~7545389817"
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:174879674929:android:dd9a9da266ca3673eb3b10",
+        "android_client_info": {
+          "package_name": "com.phshort.dashflix.uat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "174879674929-ou836ghcj42d581kdegd4qvds436b227.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeBE8rEVbbab3fME9pqpYmjyYoQz23MsM"
+        },
+        {
+          "current_key": "AIzaSyAHTVu2PQk25xwpzwfEBR0qvY3LDd6Orlk"
+        },
+        {
+          "current_key": "AIzaSyCW1N-W9KdjbmVEKZUkwS-kahKjsylArtQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "174879674929-ou836ghcj42d581kdegd4qvds436b227.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "174879674929-o9etom99qnd30ocm0o558idsj06marc8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.phshort.dashflix",
+                "app_store_id": "6478900104"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
