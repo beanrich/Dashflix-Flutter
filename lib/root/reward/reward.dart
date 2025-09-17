@@ -73,7 +73,6 @@ class RewardPage extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  const SizedBox(height: 60),
                   _buildBonusSection(),
                   const SizedBox(height: 24),
                   _buildCheckInSection(),
@@ -83,8 +82,6 @@ class RewardPage extends StatelessWidget {
                   _buildSocialRewards(),
                   const SizedBox(height: 32),
                   _buildDailyTasks(),
-                  const SizedBox(height: 24),
-                  _buildSpecialCheckIn(),
                   const SizedBox(height: 120),
                 ],
               ),
