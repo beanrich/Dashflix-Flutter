@@ -234,8 +234,11 @@ class RewardPage extends StatelessWidget {
             width: double.infinity,
             height: 80,
             decoration: BoxDecoration(
-              color: const Color(0xFF4A4A4E),
               borderRadius: BorderRadius.circular(8),
+              image: const DecorationImage(
+                image: AssetImage('assets/images/rewards/day_7_button_background.png'),
+                fit: BoxFit.cover,
+              ),
             ),
             child: const Center(
               child: Column(
