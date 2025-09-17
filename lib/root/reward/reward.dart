@@ -359,20 +359,20 @@ class RewardPage extends StatelessWidget {
         children: [
           _buildSocialRewardItem(
             '2 Bonus',
-            'Login with your FB/Google account',
+            'Login with your FB/Google account.',
             Icons.login,
           ),
           const SizedBox(height: 8),
           _buildSocialRewardItem(
             '2 Bonus',
-            'Thumbs up to Dashflix on Google Play',
+            'Thumbs up to Dashflix on Facebook.',
             Icons.thumb_up,
           ),
           const SizedBox(height: 8),
           _buildSocialRewardItem(
             '2 Bonus',
-            'Thumbs up to Dashflix on App Store',
-            Icons.thumb_up,
+            'Follow Dashflix on Tiktok.',
+            Icons.follow_the_signs,
           ),
         ],
       ),
@@ -383,35 +383,19 @@ class RewardPage extends StatelessWidget {
     return Container(
       height: 72,
       decoration: BoxDecoration(
-        color: const Color(0xFF2C2631),
-        borderRadius: BorderRadius.circular(14),
+        color: const Color(0xFF2A2A2E),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            Container(
+            // Simple icon without effects
+            Image.asset(
+              'assets/images/rewards/star_reward_icon.png',
               width: 36,
               height: 36,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFFF2EA4), Color(0xFF852EFF)],
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.yellow.withValues(alpha: 0.3),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Image.asset(
-                'assets/images/rewards/star_reward_icon.png',
-                width: 20,
-                height: 20,
-                fit: BoxFit.contain,
-              ),
+              fit: BoxFit.contain,
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -431,7 +415,7 @@ class RewardPage extends StatelessWidget {
                   Text(
                     description,
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: Colors.white70,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -439,6 +423,7 @@ class RewardPage extends StatelessWidget {
                 ],
               ),
             ),
+            // Simple arrow button
             Container(
               width: 40,
               height: 40,
@@ -446,14 +431,10 @@ class RewardPage extends StatelessWidget {
                 color: const Color(0xFF852EFF),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Transform.rotate(
-                angle: 3.14159,
-                child: Image.asset(
-                  'assets/images/rewards/arrow_next.png',
-                  width: 24,
-                  height: 24,
-                  fit: BoxFit.contain,
-                ),
+              child: const Icon(
+                Icons.arrow_forward,
+                color: Colors.white,
+                size: 20,
               ),
             ),
           ],
