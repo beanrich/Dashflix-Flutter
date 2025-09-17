@@ -460,15 +460,15 @@ class RewardPage extends StatelessWidget {
           const SizedBox(height: 16),
           Column(
             children: [
-              _buildTaskItem('20 Points', 'Watch 5 episodes (0/5)', true),
+              _buildTaskItem('20 Points', 'Watch 1 episodes (0/1)', false),
               const SizedBox(height: 8),
               _buildTaskItem('20 Points', 'Watch 5 episodes (0/5)', false),
               const SizedBox(height: 8),
               _buildTaskItem('20 Points', 'Watch 10 episodes (0/10)', false),
               const SizedBox(height: 8),
-              _buildTaskItem('20 Points', 'Watch 10 episodes (0/10)', false),
+              _buildTaskItem('20 Points', 'Watch 30 episodes (0/30)', false),
               const SizedBox(height: 8),
-              _buildTaskItem('20 Points', 'Watch 10 episodes (0/10)', false),
+              _buildTaskItem('20 Points', 'Watch 50 episodes (0/50)', false),
             ],
           ),
         ],
@@ -480,28 +480,19 @@ class RewardPage extends StatelessWidget {
     return Container(
       height: 72,
       decoration: BoxDecoration(
-        color: const Color(0xFF2C2631),
-        borderRadius: BorderRadius.circular(14),
+        color: const Color(0xFF2A2A2E),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            Container(
+            // Simple icon without gradient background
+            Image.asset(
+              'assets/images/rewards/dashflix_token.png',
               width: 36,
               height: 36,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF9911E0), Color(0xFF4464C4), Color(0xFF0BE1AF)],
-                ),
-              ),
-              child: Image.asset(
-                'assets/images/rewards/dashflix_token.png',
-                width: 16,
-                height: 16,
-                fit: BoxFit.contain,
-              ),
+              fit: BoxFit.contain,
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -521,7 +512,7 @@ class RewardPage extends StatelessWidget {
                   Text(
                     description,
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: Colors.white70,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -529,6 +520,7 @@ class RewardPage extends StatelessWidget {
                 ],
               ),
             ),
+            // Unified arrow icon
             Container(
               width: 40,
               height: 40,
@@ -536,18 +528,11 @@ class RewardPage extends StatelessWidget {
                 color: const Color(0xFF852EFF),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: isCompleted
-                  ? const Icon(
-                      Icons.check,
-                      color: Colors.white,
-                      size: 24,
-                    )
-                  : Image.asset(
-                      'assets/images/rewards/arrow_next.png',
-                      width: 24,
-                      height: 24,
-                      fit: BoxFit.contain,
-                    ),
+              child: const Icon(
+                Icons.arrow_forward,
+                color: Colors.white,
+                size: 20,
+              ),
             ),
           ],
         ),
