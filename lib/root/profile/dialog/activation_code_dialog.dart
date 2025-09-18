@@ -1,0 +1,119 @@
+import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/fonts.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/route_manager.dart';
+
+class ActivationCodeDialog extends StatefulWidget {
+  const ActivationCodeDialog({super.key});
+
+  @override
+  ActivationCodeDialogState createState() => ActivationCodeDialogState();
+}
+
+class ActivationCodeDialogState extends State<ActivationCodeDialog> {
+  var textEditingController = TextEditingController();
+  bool isAllowed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Color(0xFF1C1D21),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          10.heightSpace(),
+          Container(
+            height: 48,
+            padding: EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Activation Code', style: inter500_20),
+                GestureDetector(
+                  onTap: () => Get.back(),
+                  child: Container(
+                    width: 32,
+                    height: 32,
+                    color: Colors.transparent,
+                    child: Image.asset('assets/images/utils/icon_close.png'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          7.heightSpace(),
+
+          Image.asset('assets/images/profile/icon_bonus_83.png'),
+          4.heightSpace(),
+          Container(
+            height: 44,
+            margin: EdgeInsets.symmetric(horizontal: 24),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: TextField(
+              controller: textEditingController,
+              decoration: InputDecoration(
+                hintText: 'Please enter the redemption code',
+                hintStyle: interStyle(w400, 12, color: Color(0xFFB4B4B4)),
+                border: InputBorder.none,
+                counterText: '',
+              ),
+              textAlign: TextAlign.center,
+              style: interStyle(w400, 12, color: Colors.black),
+              keyboardType: TextInputType.text,
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+              ],
+              maxLength: 8,
+
+              onChanged: (value) {
+                setState(() {
+                  isAllowed = value.length == 8;
+                });
+
+                textEditingController.text = value.toLowerCase();
+              },
+            ),
+          ),
+          12.heightSpace(),
+          GestureDetector(
+            onTap: () {
+              if (!isAllowed) return;
+
+              print('did pressed submit');
+              print('最多八位，只允許小寫字母和數字');
+
+              print('數據不正確，清空輸入框');
+              print('數據正確，介面變成會員狀態');
+            },
+            child: Opacity(
+              opacity: isAllowed ? 1.0 : 0.5,
+              child: Container(
+                height: 44,
+                margin: EdgeInsets.symmetric(horizontal: 24),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xFF5718CC), Color(0xFF9459FF)],
+                    begin: AlignmentGeometry.centerLeft,
+                    end: AlignmentGeometry.centerRight,
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                alignment: Alignment.center,
+                child: Text('Submit', style: inter700_16),
+              ),
+            ),
+          ),
+          28.heightSpace(),
+        ],
+      ),
+    );
+  }
+}

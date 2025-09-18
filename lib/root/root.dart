@@ -1,11 +1,10 @@
-import 'package:dashflix/apis/interface.dart';
 import 'package:dashflix/utils/colors.dart';
-import 'package:dashflix/root/shorts/shorts.dart';
+import 'package:dashflix/root/short/short_page.dart';
 import 'package:flutter/material.dart';
 
-import 'package:dashflix/root/home/home.dart';
+import 'package:dashflix/root/home/home_page.dart';
 import 'package:dashflix/root/profile/profile.dart';
-import 'package:dashflix/root/store/store.dart';
+import 'package:dashflix/root/store/store_page.dart';
 import 'package:dashflix/root/reward/reward.dart';
 import 'package:dashflix/root/test/test.dart';
 import 'package:dashflix/utils/utils.dart';
@@ -21,15 +20,6 @@ class RootPageState extends State<RootPage> {
   bool didInit = false;
   int pageIndex = 0;
 
-  final List<Widget> pages = [
-    HomePage(), // 首頁
-    StortsPage(), // 短視頻
-    RewardPage(), // 獎勵
-    StorePage(), // 商店
-    ProfilePage(), // 個人訊息
-    TestPage(), // 測試
-  ];
-
   final icons = [
     'navigation_bar_home',
     'navigation_bar_shorts',
@@ -38,10 +28,24 @@ class RootPageState extends State<RootPage> {
     'navigation_bar_mine',
   ];
 
+  final List<Widget> pages = [
+    HomePage(), // 首頁
+    StortPage(), // 短視頻
+    RewardPage(), // 獎勵
+    StorePage(), // 商店
+    ProfilePage(), // 個人訊息
+    TestPage(), // 測試
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Nothing
+  }
+
   @override
   Widget build(BuildContext context) {
-    init();
-
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: pages.elementAt(pageIndex),
@@ -89,14 +93,6 @@ class RootPageState extends State<RootPage> {
       width: 26,
       height: 26,
     );
-  }
-
-  // 啟動初始化
-  void init() {
-    if (didInit) return;
-
-    doDeviceLogin();
-    didInit = true;
   }
 
   // 點擊: 底部分頁

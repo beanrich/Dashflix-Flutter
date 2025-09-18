@@ -1,0 +1,245 @@
+import 'dart:math';
+
+import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/fonts.dart';
+import 'package:flutter/material.dart';
+import 'package:get/route_manager.dart';
+
+class EpisodesDialog extends StatefulWidget {
+  List<int> items = []; // 影集數據
+  int currentIndex; // 當前集數索引
+  int pageSize; // 每頁展示的影集數量, 預設 30
+  Function(int index)? didPressedAt;
+
+  EpisodesDialog(
+    this.items, {
+    super.key,
+    this.currentIndex = 0,
+    this.pageSize = 30,
+    this.didPressedAt,
+  });
+
+  @override
+  EpisodesDialogState createState() => EpisodesDialogState();
+}
+
+class EpisodesDialogState extends State<EpisodesDialog> {
+  int lockIndex = 15;
+  int pageIndex = 0; // 頁面索引
+  int pageSize = 0; // 每頁展示的影集數量, 等同於 widget.pageSize
+
+  @override
+  void initState() {
+    super.initState();
+
+    pageIndex = (widget.currentIndex / widget.pageSize).floor();
+    pageSize = widget.pageSize;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Color(0xFF1C1D21),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 右上關閉按鈕
+          initNavigationBar(),
+
+          // 影集名稱
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 18),
+            child: Text('The Missing Daughter', style: inter500_18),
+          ),
+
+          // 分頁
+          initSerialView(),
+
+          // 分頁對應的集數
+          initEpisodesView(),
+          20.heightSpace(),
+        ],
+      ),
+    );
+  }
+
+  //
+  Widget initNavigationBar() {
+    return Container(
+      height: 44,
+      padding: EdgeInsets.symmetric(horizontal: 18),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          GestureDetector(
+            onTap: () {
+              Get.back();
+            },
+            child: SizedBox(
+              width: 32,
+              height: 32,
+              child: Image.asset('assets/images/utils/icon_close.png'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  //
+  Widget initSerialView() {
+    List<Widget> widgets = [];
+    int loopCount = (widget.items.length / pageSize).ceil();
+
+    for (var i = 0; i < loopCount; i += 1) {
+      // 分隔線
+      if (widgets.isNotEmpty) {
+        widgets.add(
+          Center(child: Container(width: 1, height: 16, color: Colors.white)),
+        );
+      }
+
+      int minValue = i * pageSize + 1;
+      int maxValue = min(i * pageSize + pageSize, widget.items.length);
+
+      // 分頁標題
+      widgets.add(
+        initSerialViewCell(
+          i,
+          '$minValue-$maxValue',
+          isSelected: i == pageIndex,
+        ),
+      );
+    }
+
+    return SizedBox(
+      height: 52,
+      child: ListView(scrollDirection: Axis.horizontal, children: widgets),
+    );
+  }
+
+  Widget initSerialViewCell(
+    int pageIndex,
+    String title, {
+    required bool isSelected,
+  }) {
+    return GestureDetector(
+      onTap: () {
+        if (this.pageIndex == pageIndex) return;
+
+        setState(() {
+          this.pageIndex = pageIndex;
+        });
+      },
+      child: Container(
+        height: 52,
+        padding: EdgeInsets.symmetric(horizontal: 16),
+        color: Colors.transparent,
+        alignment: Alignment.center,
+        child: Text(
+          title,
+          style: interStyle(
+            w400,
+            14,
+            color: Color(isSelected ? 0xFF0BE1AF : 0xFFFFFFFF),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // 分頁對應的集數
+  Widget initEpisodesView() {
+    int itemCount = min(pageSize, widget.items.length - pageIndex * pageSize);
+
+    //
+    double screenWidth = MediaQuery.of(context).size.width - 2 * 18;
+    double itemWidth = (screenWidth - 5.0 * 8.0) / 6.0;
+    double itemHeight = itemWidth / 1.2;
+    double totalHeight = 5.0 * itemHeight + 4.0 * 8.0;
+
+    //
+    return SizedBox(
+      height: widget.items.length > pageSize ? totalHeight : null,
+      child: GridView.builder(
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 6,
+          mainAxisSpacing: 8.0,
+          crossAxisSpacing: 8.0,
+          childAspectRatio: 1.2,
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 18),
+        physics: const NeverScrollableScrollPhysics(),
+        shrinkWrap: true,
+        itemCount: itemCount,
+        itemBuilder: (context, index) {
+          int mediaIndex = pageIndex * pageSize + index;
+
+          return initCell(
+            mediaIndex,
+            isViewed: mediaIndex < widget.currentIndex,
+            isLock: mediaIndex >= lockIndex,
+          );
+        },
+      ),
+    );
+  }
+
+  Widget initCell(int index, {bool isViewed = false, bool isLock = false}) {
+    return GestureDetector(
+      onTap: () {
+        // 防呆: 點擊已看過的 或 未解鎖的
+        if (isViewed || isLock) return;
+
+        //
+        setState(() {
+          widget.currentIndex = index;
+        });
+
+        // 回調
+        if (widget.didPressedAt != null) {
+          widget.didPressedAt!(index);
+        }
+
+        // 關閉彈窗
+        Get.back();
+      },
+      child: Stack(
+        children: [
+          Opacity(
+            opacity: isViewed || isLock ? 0.5 : 1.0,
+            child: Container(
+              height: 41,
+              decoration: BoxDecoration(
+                border: Border.all(color: Color(0xFF0BE1AF), width: 1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              alignment: Alignment.center,
+              child: index == widget.currentIndex
+                  ? Container(
+                      width: 18,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        border: BoxBorder.all(
+                          color: Color(0xFF0BE1AF),
+                          width: 1,
+                        ),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                    )
+                  : Text((index + 1).toString(), style: inter700_18),
+            ),
+          ),
+
+          // 未解鎖的影集
+          if (isLock)
+            Center(child: Image.asset('assets/images/utils/icon_lock.png')),
+        ],
+      ),
+    );
+  }
+}

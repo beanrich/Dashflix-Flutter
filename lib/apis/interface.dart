@@ -4,6 +4,7 @@ import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/episode_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
 import 'package:dashflix/models/user_info_model.dart';
+import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/apis/base.dart';
 import 'package:logger/web.dart';
 
@@ -207,6 +208,22 @@ Future<UserInfoModel?> doCollectEpisodes({
       // var item = APIBaseModel.fromJson(value, UserInfoModel);
 
       // return item.code == 200 ? item.data : null;
+    } catch (e) {
+      Logger().e(e.toString());
+      return null;
+    }
+  });
+}
+
+// 操作:
+Future<NewsModel?> loadNews({String newsId = ''}) async {
+  return await post('/news/newsDetail', body: {'news_id': newsId}).then((
+    value,
+  ) {
+    try {
+      var item = APIBaseModel.fromJson(value, model: NewsModel);
+
+      return item.code == 200 ? item.data : null;
     } catch (e) {
       Logger().e(e.toString());
       return null;

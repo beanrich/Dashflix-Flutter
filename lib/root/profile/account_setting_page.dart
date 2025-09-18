@@ -1,9 +1,16 @@
+import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/root/profile/delete_account_page.dart';
+import 'package:dashflix/root/profile/feedback_page.dart';
+import 'package:dashflix/root/profile/simple_web_page.dart';
+import 'package:dashflix/root/profile/user_agreement_page.dart';
 import 'package:dashflix/utils/color_border_button.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
-import 'package:dashflix/utils/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/instance_manager.dart';
 
 class AccountSettingPage extends StatefulWidget {
   const AccountSettingPage({super.key});
@@ -87,10 +94,35 @@ class AccountSettingPageState extends State<AccountSettingPage> {
               Expanded(
                 child: Column(
                   children: [
-                    initCell('Privacy Policy', style: 1),
-                    initCell('User Agreement', style: 1),
-                    initCell('Feedback', style: 1),
-                    initCell('Delete Account'),
+                    initCell(
+                      'Privacy Policy',
+                      style: 1,
+                      onTap: () => Get.to(
+                        SimpleWebPage(
+                          'Privacy Policy',
+                          content: newsPrivacyPolicy.n_content,
+                        ),
+                      ),
+                    ),
+                    initCell(
+                      'User Agreement',
+                      style: 1,
+                      onTap: () => Get.to(
+                        SimpleWebPage(
+                          'User Agreement',
+                          content: newsUserAgreement.n_content,
+                        ),
+                      ),
+                    ),
+                    initCell(
+                      'Feedback',
+                      style: 1,
+                      onTap: () => Get.to(FeedbackPage()),
+                    ),
+                    initCell(
+                      'Delete Account',
+                      onTap: () => Get.to(DeleteAccountPage()),
+                    ),
                     initCell(
                       'Enable Push Notifications',
                       style: 2,
@@ -127,14 +159,14 @@ class AccountSettingPageState extends State<AccountSettingPage> {
     String title, {
     int style = 0,
     bool switchValue = false,
+    Function()? onTap,
     Function(bool value)? onChanged,
   }) {
     return GestureDetector(
-      onTap: () {
-        print(123);
-      },
-      child: SizedBox(
+      onTap: onTap,
+      child: Container(
         height: 48,
+        color: Colors.transparent,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

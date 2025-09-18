@@ -1,11 +1,14 @@
 import 'dart:io';
 
+import 'package:dashflix/root/profile/dialog/activation_code_dialog.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:dashflix/utils/extension/int.dart';
-import 'package:dashflix/utils/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/instance_manager.dart';
 
 class MyAccountPage extends StatelessWidget {
   const MyAccountPage({super.key});
@@ -19,7 +22,19 @@ class MyAccountPage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            DigiPlusNavigationBar('My Account', showBack: true),
+            DigiPlusNavigationBar(
+              'My Account',
+              showBack: true,
+              rightWidget: GestureDetector(
+                onTap: () {
+                  Get.bottomSheet(ActivationCodeDialog());
+                },
+                child: Text(
+                  'Activation Code',
+                  style: interStyle(w400, 14, color: Color(0xFFB27CFF)),
+                ),
+              ),
+            ),
 
             // 擁有的 Bonus 數量
             Row(
@@ -112,8 +127,8 @@ class MyAccountPage extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(title, style: inter700_18),
-            Image.asset('assets/images/profile/ic_arrow_forward_24.png'),
+            Text(title, style: inter400_14),
+            Image.asset('assets/images/utils/icon_arrow_forward_24.png'),
           ],
         ),
       ),

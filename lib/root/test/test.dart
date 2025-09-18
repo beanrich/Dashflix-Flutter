@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:dashflix/config.dart';
 import 'package:dashflix/apis/interface.dart';
+import 'package:dashflix/models/news_model.dart';
+import 'package:dashflix/root/home/search_page.dart';
 import 'package:dashflix/root/profile/account_setting_page.dart';
 import 'package:dashflix/root/profile/delete_account_page.dart';
 import 'package:dashflix/root/profile/feedback_page.dart';
@@ -35,9 +37,11 @@ class TestPage extends StatelessWidget {
           initCell('API: /theater/theaterDetailNew', didPressedTheaterDetail),
           initCell('API: /theater/toCollect', didPressedCollect),
           initCell('API: /theater/cancelCollect', didPressedCancelCollect),
+          initCell('API: /news/newsDetail', didPressedLoadNews),
           initCell('Delete Account', () => Get.to(DeleteAccountPage())),
           initCell('Feedback', () => Get.to(FeedbackPage())),
           initCell('Account Setting', () => Get.to(AccountSettingPage())),
+          initCell('Search', () => Get.to(SearchPage())),
         ],
       ),
     );
@@ -223,6 +227,16 @@ class TestPage extends StatelessWidget {
   // 操作: 取消收藏劇集
   void didPressedCancelCollect() {
     doCollectEpisodes(isCollect: false, theaterId: '1041');
+  }
+
+  //
+  void didPressedLoadNews() {
+    // 3007: 隱私政策
+    // 3008: 用戶協議
+    loadNews(newsId: '3008').then((item) {
+      if (item == null) return;
+      print(item.n_content);
+    });
   }
 
   // 接口測試: deviceLogin

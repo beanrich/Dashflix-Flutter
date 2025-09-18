@@ -24,3 +24,18 @@ class GradientText extends StatelessWidget {
     );
   }
 }
+
+extension DigiplusString on String {
+  // 計算文字尺寸
+  Size size(TextStyle style, {double maxWidth = double.infinity}) {
+    final TextPainter textPainter = TextPainter(
+      text: TextSpan(text: this, style: style),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    );
+
+    textPainter.layout(maxWidth: maxWidth);
+
+    return textPainter.size;
+  }
+}

@@ -1,6 +1,7 @@
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/api_device_login_model.dart';
 import 'package:dashflix/models/episode_model.dart';
+import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
 import 'package:dashflix/models/user_info_model.dart';
 import 'package:logger/logger.dart';
@@ -48,6 +49,13 @@ class APIBaseModel {
       // 劇集詳情
       try {
         data = TheaterDetailModel.fromJson(dataMap);
+      } catch (e) {
+        print(e);
+      }
+    } else if (model == NewsModel) {
+      // 劇集詳情
+      try {
+        data = NewsModel.fromJson(dataMap);
       } catch (e) {
         print(e);
       }

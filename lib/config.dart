@@ -6,8 +6,8 @@ String APP_NAME = 'Dashflix';
 bool IS_UAT_MODE = true; // 是否為 UAT 環境
 
 // 配置相關
-String URL_DOMAIN_UAT = 'http://c66-dashflix-api.dgfat.com/'; // UAT 環境
-// String URL_DOMAIN_UAT = 'https://api.going-mars.com/apis'; // UAT 環境
+// String URL_DOMAIN_UAT = 'http://c66-dashflix-api.dgfat.com/'; // UAT 環境
+String URL_DOMAIN_UAT = 'https://api.going-mars.com/apis'; // UAT 環境
 String URL_DOMAIN_ONLINE = 'https://api.going-mars.com/apis'; // 線上環境
 String URL_APP_ID = '8000';
 String URL_CHANNEL_ID = '500007';

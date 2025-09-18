@@ -1,12 +1,16 @@
 import 'package:dashflix/root/profile/feedback_page.dart';
+import 'package:dashflix/root/profile/inbox_page.dart';
+import 'package:dashflix/root/profile/setting_page.dart';
+import 'package:dashflix/root/profile/version_info_page.dart';
+import 'package:dashflix/root/profile/watch_history_page.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/root/profile/my_account_page.dart';
 import 'package:dashflix/root/profile/my_list_page.dart';
-import 'package:dashflix/root/profile/signin.dart';
+import 'package:dashflix/root/profile/signin_page.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:dashflix/utils/extension/int.dart';
-import 'package:dashflix/utils/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -95,7 +99,7 @@ class ProfilePage extends StatelessWidget {
                           children: [
                             Text('Details', style: inter500_16),
                             Image.asset(
-                              'assets/images/profile/ic_arrow_forward_24.png',
+                              'assets/images/utils/icon_arrow_forward_24.png',
                             ),
                           ],
                         ),
@@ -146,47 +150,51 @@ class ProfilePage extends StatelessWidget {
           Column(
             children: [
               initCell(
-                '',
+                'menu_clock_24',
                 local(context).watch_history,
-                onTap: () {
-                  print(22);
-                },
+                onTap: () => Get.to(WatchHistoryPage()),
               ),
               initCell(
-                '',
+                'menu_eyes_24',
                 local(context).my_list,
-                onTap: () {
-                  print(22);
-                  Get.to(MyListPage());
-                },
+                onTap: () => Get.to(MyListPage()),
               ),
+              // initCell(
+              //   'menu_headphone_24',
+              //   local(context).ep_unlock_history,
+              //   onTap: () {
+              //     print(22);
+              //   },
+              // ),
               initCell(
-                '',
-                local(context).ep_unlock_history,
-                onTap: () {
-                  print(22);
-                },
-              ),
-              initCell(
-                '',
+                'menu_headphone_24',
                 local(context).feedback,
                 onTap: () {
-                  Get.to(FeedbackPage());
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    backgroundColor: Colors.transparent,
+                    builder: (context) {
+                      return FeedbackPage();
+                    },
+                  );
                 },
               ),
               initCell(
-                '',
+                'menu_mail_24',
                 local(context).inbox,
-                onTap: () {
-                  print(22);
-                },
+                onTap: () => Get.to(InboxPage()),
               ),
               initCell(
-                '',
+                'menu_gear_24',
                 local(context).settings,
-                onTap: () {
-                  print(22);
-                },
+                onTap: () => Get.to(SettingPage()),
+              ),
+              initCell(
+                'menu_info_24',
+                local(context).version_info,
+                description: 'V1.0.0',
+                onTap: () => Get.to(VersionInfoPage()),
               ),
             ],
           ),
@@ -196,7 +204,12 @@ class ProfilePage extends StatelessWidget {
   }
 
   // 底部功能列
-  Widget initCell(String logo, String title, {Function()? onTap}) {
+  Widget initCell(
+    String logo,
+    String title, {
+    Function()? onTap,
+    String? description,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -207,13 +220,19 @@ class ProfilePage extends StatelessWidget {
           children: [
             Row(
               children: [
-                // Image.asset(logo),
-                Container(width: 24, height: 24, color: Colors.red),
+                Image.asset('assets/images/profile/$logo.png'),
                 12.widthSpace(),
                 Text(title, style: inter500_14),
               ],
             ),
-            Image.asset('assets/images/profile/ic_arrow_forward_24.png'),
+            Row(
+              children: [
+                if (description != null)
+                  Text(description, style: inter400_12_50),
+                if (description != null) 4.widthSpace(),
+                Image.asset('assets/images/utils/icon_arrow_forward_24.png'),
+              ],
+            ),
           ],
         ),
       ),
