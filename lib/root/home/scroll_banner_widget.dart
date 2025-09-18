@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:flutter/material.dart';
 
@@ -72,8 +73,9 @@ class ScrollBannerWidgetState extends State<ScrollBannerWidget> {
             borderRadius: BorderRadius.circular(20),
           ),
           clipBehavior: Clip.hardEdge,
-          child: Image.network(
-            'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1458152028i/27282454.jpg',
+          child: CachedNetworkImage(
+            imageUrl:
+                'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1458152028i/27282454.jpg',
             fit: BoxFit.cover,
           ),
         ),

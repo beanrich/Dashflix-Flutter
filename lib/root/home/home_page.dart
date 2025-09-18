@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/root/home/home_channel.dart';
 import 'package:dashflix/root/home/search_page.dart';
+import 'package:dashflix/root/short/short_detail_page.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -215,8 +217,9 @@ class HomePageState extends State<HomePage>
                     borderRadius: BorderRadius.circular(6),
                   ),
                   clipBehavior: Clip.hardEdge,
-                  child: Image.network(
-                    'https://deslivresdeslivres.wordpress.com/wp-content/uploads/2016/02/zootopia.jpg',
+                  child: CachedNetworkImage(
+                    imageUrl:
+                        'https://deslivresdeslivres.wordpress.com/wp-content/uploads/2016/02/zootopia.jpg',
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -263,7 +266,7 @@ class HomePageState extends State<HomePage>
                   children: [
                     GestureDetector(
                       onTap: () {
-                        print('Go On');
+                        Get.to(ShortDetailPage());
                       },
                       child: Container(
                         width: 72,

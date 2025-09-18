@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
 
@@ -19,8 +20,9 @@ class DramaCover extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
               clipBehavior: Clip.hardEdge,
-              child: Image.network(
-                'https://lumiere-a.akamaihd.net/v1/images/hoppers-teaserposter-ph_33738603.jpeg',
+              child: CachedNetworkImage(
+                imageUrl:
+                    'https://lumiere-a.akamaihd.net/v1/images/hoppers-teaserposter-ph_33738603.jpeg',
                 fit: BoxFit.cover,
               ),
             ),

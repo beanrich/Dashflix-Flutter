@@ -36,6 +36,7 @@ class DramaDetailDialogState extends State<DramaDetailDialog> {
         color: COLOR_PRIMARY,
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
+      clipBehavior: Clip.hardEdge,
       child: Stack(
         children: [
           // 漸變背景
@@ -111,8 +112,7 @@ class DramaDetailDialogState extends State<DramaDetailDialog> {
         Row(
           children: [
             // 封面圖
-            DramaCover(isHot: true),
-
+            SizedBox(width: 108, height: 143, child: DramaCover(isHot: true)),
             16.widthSpace(),
 
             // 名稱與描述

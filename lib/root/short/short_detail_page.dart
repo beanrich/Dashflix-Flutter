@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/root/short/dialog/drama_detail_dialog.dart';
 import 'package:dashflix/root/short/dialog/episodes_dialog.dart';
 import 'package:dashflix/root/short/dialog/unlock_drama_dialog.dart';
@@ -56,8 +57,9 @@ class ShortDetailPageState extends State<ShortDetailPage> {
       children: [
         // 視頻封面
         Positioned.fill(
-          child: Image.network(
-            'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
+          child: CachedNetworkImage(
+            imageUrl:
+                'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
             fit: BoxFit.cover,
           ),
         ),

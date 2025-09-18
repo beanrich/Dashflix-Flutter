@@ -39,7 +39,7 @@ class TestPage extends StatelessWidget {
           initCell('API: /theater/cancelCollect', didPressedCancelCollect),
           initCell('API: /news/newsDetail', didPressedLoadNews),
           initCell('Delete Account', () => Get.to(DeleteAccountPage())),
-          initCell('Feedback', () => Get.to(FeedbackPage())),
+          // initCell('Feedback', () => Get.to(FeedbackPage())),
           initCell('Account Setting', () => Get.to(AccountSettingPage())),
           initCell('Search', () => Get.to(SearchPage())),
         ],

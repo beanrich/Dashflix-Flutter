@@ -20,7 +20,7 @@ class FeedbackPage extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             color: COLOR_PRIMARY,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
           ),
           child: Column(
             children: [

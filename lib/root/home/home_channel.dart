@@ -1,8 +1,11 @@
 import 'package:dashflix/root/home/drama_cover.dart';
 import 'package:dashflix/root/home/scroll_banner_widget.dart';
+import 'package:dashflix/root/short/short_detail_page.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
+import 'package:get/route_manager.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class HomeChannel extends StatefulWidget {
@@ -21,6 +24,7 @@ class HomeChannelState extends State<HomeChannel> {
       controller: refreshController,
       onRefresh: onRefresh,
       onLoading: onLoading,
+      header: DigiplusRefreshHeader(),
       child: ListView.builder(
         itemCount: 10,
         itemBuilder: (context, index) {
@@ -52,7 +56,7 @@ class HomeChannelState extends State<HomeChannel> {
   Widget initCell(int index) {
     return GestureDetector(
       onTap: () {
-        print(index);
+        Get.to(ShortDetailPage());
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/root/short/short_detail_page.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -43,8 +44,9 @@ class StortPageState extends State<StortPage> {
     return Stack(
       children: [
         Positioned.fill(
-          child: Image.network(
-            'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
+          child: CachedNetworkImage(
+            imageUrl:
+                'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
             fit: BoxFit.cover,
           ),
         ),

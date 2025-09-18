@@ -63,6 +63,9 @@ class DigiPlusNavigationBar extends StatelessWidget {
                             fontWeight: FontWeight.w900,
                           ),
                         ),
+
+                  // 撐高度
+                  48.heightSpace(),
                 ],
               ),
 

@@ -10,29 +10,31 @@ class DigiplusRefreshHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomHeader(
       builder: (context, mode) {
-        Widget body;
+        String title = '';
+
         if (mode == RefreshStatus.idle) {
-          body = Text("pull down refresh");
+          title = "pull down refresh";
         } else if (mode == RefreshStatus.refreshing) {
-          body = CupertinoActivityIndicator();
+          // title = CupertinoActivityIndicator();
+          title = 'refreshing';
         } else if (mode == RefreshStatus.canRefresh) {
-          body = Text("release to refresh");
+          title = "release to refresh";
         } else if (mode == RefreshStatus.completed) {
-          body = Text("refreshCompleted!");
+          title = "refresh completed!";
         }
-        return initView();
+        return initView(title);
       },
     );
   }
 
   //
-  Widget initView() {
+  Widget initView(String title) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         Image.asset('assets/images/logo/logo_refresh.png'),
         16.heightSpace(),
-        Text('loading......', style: inter400_12_50),
+        Text(title, style: inter400_12_50),
         16.heightSpace(),
       ],
     );

@@ -1,6 +1,8 @@
 import 'package:dashflix/root/profile/sdfowo.dart';
+import 'package:dashflix/root/store/store_info_dialog.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
+import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -307,56 +309,12 @@ class StorePageState extends State<StorePage> {
 
   // 點擊: 導航列右側的信息按鈕
   void didPressedInfo() {
-    showDialog(
+    showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
       builder: (context) {
-        return Container(
-          color: Colors.black.withAlpha(128),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: Color(0xFF1C1D21),
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    SizedBox(
-                      height: 48,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('Information', style: inter700_20),
-                          GestureDetector(
-                            onTap: () {
-                              Get.back();
-                            },
-                            child: Container(
-                              width: 32,
-                              height: 32,
-                              color: Colors.transparent,
-                              child: Image.asset(
-                                'assets/images/utils/icon_close.png',
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Text(
-                      'datadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadata',
-                      style: inter400_14_50,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
+        return StoreInfoDialog();
       },
     );
   }

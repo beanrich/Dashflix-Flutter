@@ -25,8 +25,12 @@
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_secure_storage-9.2.4/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/fluttertoast-8.2.12/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/google_sign_in_android-7.0.5/android" />
+            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/open_mail-1.2.0/android" />
+            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/open_mail_launcher-0.1.1/android" />
+            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/open_settings_plus-0.4.0/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/path_provider_android-2.2.18/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/sign_in_with_apple-7.0.1/android" />
+            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.22/android" />
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/app" />
             <option value="/usr/local/flutter/packages/flutter_tools/gradle" />

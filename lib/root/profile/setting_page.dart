@@ -37,7 +37,7 @@ class SettingPageState extends State<SettingPage> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 12),
                 child: DigiPlusNavigationBar(
-                  'Account Setting(待完善)',
+                  'Account Setting',
                   showBack: true,
                   titleTextAlign: TextAlign.center,
                   // rightWidget: GestureDetector(
