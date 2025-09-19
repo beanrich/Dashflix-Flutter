@@ -1,4 +1,5 @@
 import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -70,7 +71,11 @@ class DigiPlusNavigationBar extends StatelessWidget {
               ),
 
               // 右側: 關閉按鈕
-              if (showRightClose == true) initCloseButton(),
+              if (showRightClose == true)
+                Size32Button(
+                  assets: 'assets/images/utils/icon_close.png',
+                  onTap: () => Get.back(),
+                ),
 
               // 右側: 自定義組件
               if (rightWidget != null) Container(child: rightWidget),
@@ -91,22 +96,6 @@ class DigiPlusNavigationBar extends StatelessWidget {
         ),
         16.widthSpace(),
       ],
-    );
-  }
-
-  // 右上: 關閉按鈕
-  Widget initCloseButton() {
-    return GestureDetector(
-      onTap: () => Get.back(),
-      child: SizedBox(
-        width: 32,
-        height: 32,
-        child: Image.asset(
-          'assets/images/utils/icon_close.png',
-          width: 24,
-          height: 24,
-        ),
-      ),
     );
   }
 }

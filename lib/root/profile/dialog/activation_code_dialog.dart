@@ -1,5 +1,6 @@
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/route_manager.dart';
@@ -34,14 +35,9 @@ class ActivationCodeDialogState extends State<ActivationCodeDialog> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('Activation Code', style: inter500_20),
-                GestureDetector(
+                Size32Button(
+                  assets: 'assets/images/utils/icon_close.png',
                   onTap: () => Get.back(),
-                  child: Container(
-                    width: 32,
-                    height: 32,
-                    color: Colors.transparent,
-                    child: Image.asset('assets/images/utils/icon_close.png'),
-                  ),
                 ),
               ],
             ),

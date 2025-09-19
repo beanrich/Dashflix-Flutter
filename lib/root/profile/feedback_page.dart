@@ -3,6 +3,7 @@ import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/color_border_button.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -32,16 +33,9 @@ class FeedbackPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Feedback', style: inter700_20),
-                    GestureDetector(
+                    Size32Button(
+                      assets: 'assets/images/utils/icon_close.png',
                       onTap: () => Get.back(),
-                      child: Container(
-                        width: 32,
-                        height: 32,
-                        color: Colors.transparent,
-                        child: Image.asset(
-                          'assets/images/utils/icon_close.png',
-                        ),
-                      ),
                     ),
                   ],
                 ),

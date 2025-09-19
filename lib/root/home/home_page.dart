@@ -4,13 +4,16 @@ import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/root/home/home_channel.dart';
 import 'package:dashflix/root/home/search_page.dart';
+import 'package:dashflix/root/home/update_dialog.dart';
 import 'package:dashflix/root/short/short_detail_page.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class HomePage extends StatefulWidget {
@@ -105,7 +108,10 @@ class HomePageState extends State<HomePage>
       child: Row(
         mainAxisSize: MainAxisSize.max,
         children: [
-          Image.asset('assets/images/logo/logo_horizontal.png'),
+          GestureDetector(
+            onTap: () => didPressedLogo(),
+            child: Image.asset('assets/images/logo/logo_horizontal.png'),
+          ),
           15.widthSpace(),
           Expanded(
             child: GestureDetector(
@@ -290,22 +296,13 @@ class HomePageState extends State<HomePage>
           // 右上: 關閉按鈕
           Positioned(
             right: 0,
-            child: GestureDetector(
+            child: Size32Button(
+              assets: 'assets/images/utils/icon_close.png',
               onTap: () {
                 setState(() {
                   isDisplayWatchedView = false;
                 });
               },
-              child: Container(
-                width: 32,
-                height: 32,
-                color: Colors.transparent,
-                child: Image.asset(
-                  'assets/images/utils/icon_close.png',
-                  width: 10,
-                  height: 10,
-                ),
-              ),
             ),
           ),
         ],
@@ -402,5 +399,17 @@ class HomePageState extends State<HomePage>
       smileOffset = offset;
       channelIndex = index;
     });
+  }
+
+  // 點擊: 左上 Logo
+  void didPressedLogo() {
+    // 顯示升級彈窗
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return UpdateDialog();
+      },
+    );
   }
 }

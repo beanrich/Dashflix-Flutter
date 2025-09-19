@@ -4,6 +4,7 @@ import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
@@ -143,34 +144,20 @@ class WatchHistoryPageState extends State<WatchHistoryPage> {
                         isSelected: isSelectAll(),
                         didPressed: didPressedBackButton,
                       )
-                    : GestureDetector(
+                    : Size32Button(
+                        assets: 'assets/images/utils/icon_left_arrow_24.png',
                         onTap: () => Get.back(),
-                        child: Container(
-                          width: 32,
-                          height: 32,
-                          color: Colors.transparent,
-                          alignment: Alignment.center,
-                          child: Image.asset(
-                            'assets/images/utils/icon_left_arrow_24.png',
-                          ),
-                        ),
                       ),
 
                 // 右側: 編輯按鈕
-                GestureDetector(
+                Size32Button(
+                  assets: 'assets/images/home/icon_edit_24.png',
                   onTap: () {
                     setState(() {
                       isEditedMode = !isEditedMode;
                       selectedItems = [];
                     });
                   },
-                  child: Container(
-                    width: 32,
-                    height: 32,
-                    color: Colors.transparent,
-                    alignment: Alignment.center,
-                    child: Image.asset('assets/images/home/icon_edit_24.png'),
-                  ),
                 ),
               ],
             ),

@@ -5,6 +5,7 @@ import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -104,18 +105,13 @@ class SearchPageState extends State<SearchPage> {
       padding: EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          GestureDetector(
-            onTap: () => Get.back(),
-            child: Container(
-              width: 32,
-              height: 32,
-              alignment: Alignment.center,
-              child: Icon(
-                Icons.arrow_back_ios_new,
-                color: Colors.white,
-                size: 24,
-              ),
+          Size32Button(
+            child: Icon(
+              Icons.arrow_back_ios_new,
+              color: Colors.white,
+              size: 24,
             ),
+            onTap: () => Get.back(),
           ),
           12.widthSpace(),
           Expanded(

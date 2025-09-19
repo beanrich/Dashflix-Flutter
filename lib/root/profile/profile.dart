@@ -187,7 +187,7 @@ class ProfilePage extends StatelessWidget {
               ),
               initCell(
                 'menu_gear_24',
-                'Settings(50%, 待设计图完善后继续)',
+                'Settings',
                 onTap: () => Get.to(SettingPage()),
               ),
               initCell(

@@ -4,6 +4,7 @@ import 'package:dashflix/root/root.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class WelcomePage extends StatefulWidget {
@@ -65,52 +66,56 @@ class WelcomePageState extends State<WelcomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          Positioned(
-            left: 0,
-            top: 0,
-            right: 0,
-            bottom: 0,
-            child: Image.asset(
-              'assets/images/welcome/welcome.png',
-              fit: BoxFit.fill,
+    return AnnotatedRegion(
+      value: SystemUiOverlayStyle.light, // 狀態列改為白色
+      child: Scaffold(
+        body: Stack(
+          children: [
+            Positioned(
+              left: 0,
+              top: 0,
+              right: 0,
+              bottom: 0,
+              child: Image.asset(
+                'assets/images/welcome/welcome.png',
+                fit: BoxFit.fill,
+              ),
             ),
-          ),
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset('assets/images/logo/logo_horizontal.png'),
-                24.heightSpace(),
-                Text('Loading', style: inter400_12),
-                8.heightSpace(),
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(2),
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset('assets/images/logo/logo_horizontal.png'),
+                  24.heightSpace(),
+                  Text('Loading', style: inter400_12),
+                  8.heightSpace(),
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                    clipBehavior: Clip.hardEdge,
+                    child: Stack(
+                      children: [
+                        Container(
+                          width: 144,
+                          height: 4,
+                          color: Colors.white.withAlpha(128),
+                        ),
+                        Container(
+                          width:
+                              (stepCount.toDouble() / stepTotal.toDouble()) *
+                              144,
+                          height: 4,
+                          color: Colors.white,
+                        ),
+                      ],
+                    ),
                   ),
-                  clipBehavior: Clip.hardEdge,
-                  child: Stack(
-                    children: [
-                      Container(
-                        width: 144,
-                        height: 4,
-                        color: Colors.white.withAlpha(128),
-                      ),
-                      Container(
-                        width:
-                            (stepCount.toDouble() / stepTotal.toDouble()) * 144,
-                        height: 4,
-                        color: Colors.white,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

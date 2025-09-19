@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
@@ -75,15 +76,9 @@ class EpisodesDialogState extends State<EpisodesDialog> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          GestureDetector(
-            onTap: () {
-              Get.back();
-            },
-            child: SizedBox(
-              width: 32,
-              height: 32,
-              child: Image.asset('assets/images/utils/icon_close.png'),
-            ),
+          Size32Button(
+            assets: 'assets/images/utils/icon_close.png',
+            onTap: () => Get.back(),
           ),
         ],
       ),

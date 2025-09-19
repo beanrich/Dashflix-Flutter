@@ -23,15 +23,19 @@ Future post(
   bool isPrintError = true,
 }) async {
   var domain = IS_UAT_MODE ? URL_DOMAIN_UAT : URL_DOMAIN_ONLINE;
+  String url = '$domain/$URL_APP_ID/$URL_CHANNEL_ID$path';
 
   //
   body ??= {};
   body = await fillBasicInfo(body); // 填充基礎訊息
   body = localSign(body); // 本地簽名
 
+  Logger().i(url);
+  Logger().i(body);
+
   //
   final response = await http.post(
-    Uri.parse('$domain/$URL_APP_ID/$URL_CHANNEL_ID$path'),
+    Uri.parse(url),
     headers: {'app-version': APP_VERSION},
     body: body,
   );
@@ -45,6 +49,7 @@ Future post(
 
       return body;
     } catch (e) {
+      Logger().e(url);
       throw (e.toString());
     }
   } else {

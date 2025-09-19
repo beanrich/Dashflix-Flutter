@@ -5,6 +5,7 @@ import 'package:dashflix/root/profile/sdfowo.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/utils.dart';
@@ -88,16 +89,9 @@ class DramaDetailDialogState extends State<DramaDetailDialog> {
           Positioned(
             top: 12,
             right: 12,
-            child: GestureDetector(
-              onTap: () {
-                Get.back();
-              },
-              child: Container(
-                width: 32,
-                height: 32,
-                color: Colors.transparent,
-                child: Image.asset('assets/images/utils/icon_close.png'),
-              ),
+            child: Size32Button(
+              assets: 'assets/images/utils/icon_close.png',
+              onTap: () => Get.back(),
             ),
           ),
         ],

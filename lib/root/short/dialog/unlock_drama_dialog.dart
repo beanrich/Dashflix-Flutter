@@ -4,6 +4,7 @@ import 'package:dashflix/utils/digiplus_checkbox.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
@@ -157,16 +158,9 @@ class UnlockDramaDialogState extends State<UnlockDramaDialog> {
         Positioned(
           top: 42,
           right: 13,
-          child: GestureDetector(
+          child: Size32Button(
+            assets: 'assets/images/utils/icon_close_circle_26.png',
             onTap: () => Get.back(),
-            child: Container(
-              width: 32,
-              height: 32,
-              color: Colors.transparent,
-              child: Image.asset(
-                'assets/images/utils/icon_close_circle_26.png',
-              ),
-            ),
           ),
         ),
       ],

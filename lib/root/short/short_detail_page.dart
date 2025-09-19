@@ -1,13 +1,14 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/root/short/dialog/drama_detail_dialog.dart';
 import 'package:dashflix/root/short/dialog/episodes_dialog.dart';
 import 'package:dashflix/root/short/dialog/unlock_drama_dialog.dart';
+import 'package:dashflix/root/short/playback_progress_bar.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class ShortDetailPage extends StatefulWidget {
   const ShortDetailPage({super.key});
@@ -16,9 +17,69 @@ class ShortDetailPage extends StatefulWidget {
   ShortDetailPageState createState() => ShortDetailPageState();
 }
 
-class ShortDetailPageState extends State<ShortDetailPage> {
+class ShortDetailPageState extends State<ShortDetailPage>
+    with SingleTickerProviderStateMixin {
   int currentIndex = 0;
   bool isPlaying = true;
+  late Animation<double> visAnimation;
+  late AnimationController visController;
+  Timer? timer;
+
+  @override
+  void initState() {
+    super.initState();
+
+    //
+    visController = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
+    visAnimation = Tween<double>(begin: 1, end: 0).animate(visController)
+      ..addListener(listenerAnimation);
+
+    // 自動隱藏控制層
+    autoHideControl();
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    visAnimation.removeListener(listenerAnimation);
+    super.dispose();
+  }
+
+  // 延遲 N 秒後隱藏
+  void autoHideControl({int seconds = 3}) {
+    timer?.cancel();
+    timer = Timer.periodic(Duration(seconds: seconds), (_) {
+      timer?.cancel();
+      hideControl();
+    });
+  }
+
+  // 取消自動隱藏控制層
+  void stopAutoHideControl() {
+    timer?.cancel();
+  }
+
+  // 展示控制層
+  void showControl() {
+    print('showControl');
+    visController.reverse();
+    autoHideControl();
+  }
+
+  // 隱藏控制層
+  void hideControl() {
+    print('hideControl');
+    timer?.cancel();
+    visController.forward();
+  }
+
+  //
+  void listenerAnimation() {
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +94,8 @@ class ShortDetailPageState extends State<ShortDetailPage> {
               return initCell(index);
             },
             onPageChanged: (value) {
-              print(value);
+              showControl();
               setState(() {
-                // isPlaying = true;
                 currentIndex = value;
               });
             },
@@ -44,7 +104,13 @@ class ShortDetailPageState extends State<ShortDetailPage> {
           // 頂部導航
           Positioned(
             left: 12,
-            child: DigiPlusNavigationBar('EP 1/256', showBack: true),
+            child: Opacity(
+              opacity: visAnimation.value,
+              child: DigiPlusNavigationBar(
+                'EP ${currentIndex + 1}/256',
+                showBack: true,
+              ),
+            ),
           ),
         ],
       ),
@@ -53,6 +119,8 @@ class ShortDetailPageState extends State<ShortDetailPage> {
 
   //
   Widget initCell(int index) {
+    var bottom = MediaQuery.of(context).padding.bottom;
+
     return Stack(
       children: [
         // 視頻封面
@@ -68,16 +136,32 @@ class ShortDetailPageState extends State<ShortDetailPage> {
         Positioned.fill(child: initControlView()),
 
         // 右側: 觀影數、影集清單
-        Positioned(right: 18, bottom: 160, child: initRightView(context)),
+        Positioned(
+          right: 18,
+          bottom: 160,
+          child: Opacity(
+            opacity: visAnimation.value,
+            child: initRightView(context),
+          ),
+        ),
 
         // 底部: 劇集訊息和播放進度
-        Positioned(bottom: 40, left: 0, right: 0, child: initBottonView()),
+        Positioned(
+          bottom: bottom + 82,
+          left: 0,
+          right: 0,
+          child: initBottonView(),
+        ),
+
+        // 底部: 劇集訊息和播放進度
+        Positioned(bottom: bottom, left: 0, right: 0, child: initProgressBar()),
       ],
     );
   }
 
   // 右側: 觀影數、影集清單
   Widget initRightView(BuildContext context) {
+    // 假數據，影集列表
     List<int> items = [];
     for (var i = 0; i < 10; i++) {
       items.add(i);
@@ -85,44 +169,19 @@ class ShortDetailPageState extends State<ShortDetailPage> {
 
     return Column(
       children: [
-        // 收藏數
+        // 詳情
         initRightViewCell(
           'icon_save_48',
           '12.6k',
-          onTap: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (_) {
-                return DramaDetailDialog(
-                  statusBarHeight: MediaQuery.of(context).padding.top,
-                );
-              },
-            );
-          },
+          onTap: () => didPressedDetail(),
         ),
         17.heightSpace(),
+
         // 影集列表
         initRightViewCell(
           'icon_episodes_48',
           'Episodes',
-          onTap: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) {
-                return EpisodesDialog(
-                  items,
-                  currentIndex: currentIndex,
-                  didPressedAt: (index) {
-                    print(index);
-                  },
-                );
-              },
-            );
-          },
+          onTap: () => didPressedList(items),
         ),
 
         // 測試
@@ -130,18 +189,7 @@ class ShortDetailPageState extends State<ShortDetailPage> {
         initRightViewCell(
           'icon_save_48',
           '解鎖彈窗',
-          onTap: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (_) {
-                return UnlockDramaDialog(
-                  // statusBarHeight: MediaQuery.of(context).padding.top,
-                );
-              },
-            );
-          },
+          onTap: () => didPressedUnlockSuccessed(),
         ),
       ],
     );
@@ -173,120 +221,48 @@ class ShortDetailPageState extends State<ShortDetailPage> {
 
   // 底部: 劇集訊息和播放進度
   Widget initBottonView() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Crown of the Burning Winter Queen',
-            style: inter500_14,
-            maxLines: 1,
-          ),
-          7.heightSpace(),
-          Text(
-            'You need to play 1 first and then 2 to win. There is no skill in this game, as long as you dare to bet Come and place …',
-            style: inter400_12,
-            maxLines: 2,
-          ),
-          18.heightSpace(),
-
-          // 播放訊息和進度條
-          initPlayBarView(),
-        ],
+    return Opacity(
+      opacity: visAnimation.value,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Crown of the Burning Winter Queen',
+              style: inter500_14,
+              maxLines: 1,
+            ),
+            7.heightSpace(),
+            Text(
+              'You need to play 1 first and then 2 to win. There is no skill in this game, as long as you dare to bet Come and place …',
+              style: inter400_12,
+              maxLines: 2,
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  // 播放訊息和進度條
-  Widget initPlayBarView() {
-    return Container(
-      height: 32,
-      child: Row(
-        children: [
-          // 當前進度
-          Text('00:30', style: inter300_12),
-          10.widthSpace(),
-
-          // 進度條
-          Expanded(
-            child: Container(
-              height: 32,
-              child: Stack(
-                children: [
-                  // 進度條的底
-                  Positioned.fill(
-                    child: Center(
-                      child: Container(
-                        height: 2,
-                        // margin: EdgeInsets.only(top: 6),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withAlpha(128),
-                          borderRadius: BorderRadius.circular(1),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // 當前播放進度
-                  Positioned(
-                    left: 0,
-                    top: 15,
-                    child: Container(
-                      width: 100,
-                      height: 2,
-                      decoration: BoxDecoration(
-                        color: Color(0xFF0BE1AF),
-                        borderRadius: BorderRadius.circular(1),
-                      ),
-                    ),
-                  ),
-
-                  // 小圓球
-                  Positioned(
-                    left: 80,
-                    child: GestureDetector(
-                      // onTap: () {
-                      //   print(222);
-                      // },
-                      onHorizontalDragStart: (details) {
-                        print('onHorizontalDragStart');
-                      },
-                      onHorizontalDragUpdate: (details) {
-                        print('onHorizontalDragUpdate');
-                      },
-                      onHorizontalDragCancel: () {
-                        print('onHorizontalDragCancel');
-                      },
-                      onHorizontalDragEnd: (details) {
-                        print('onHorizontalDragEnd');
-                      },
-                      child: Container(
-                        width: 32,
-                        height: 32,
-                        color: Colors.transparent,
-                        alignment: Alignment.center,
-                        child: Container(
-                          width: 14,
-                          height: 14,
-                          decoration: BoxDecoration(
-                            color: Color(0xFF0BE1AF),
-                            borderRadius: BorderRadius.circular(7),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // 總片長
-          10.widthSpace(),
-          Text('02:35', style: inter300_12),
-        ],
+  // 底部: 播放進度
+  Widget initProgressBar() {
+    return Opacity(
+      opacity: visAnimation.value,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16),
+        child: PlaybackProgressBar(
+          currentSeconds: 34,
+          totalSeconds: 500,
+          didStartDrag: () {
+            stopAutoHideControl();
+          },
+          didFinishedDrag: (seconds) {
+            autoHideControl();
+            print('跳轉到 $seconds 秒');
+          },
+        ),
       ),
     );
   }
@@ -295,7 +271,12 @@ class ShortDetailPageState extends State<ShortDetailPage> {
   Widget initControlView() {
     return GestureDetector(
       onTap: () {
+        visController.isForwardOrCompleted ? showControl() : hideControl();
+
+        return;
         if (isPlaying) {
+          showControl();
+          // } else {
           setState(() {
             isPlaying = false;
           });
@@ -317,5 +298,60 @@ class ShortDetailPageState extends State<ShortDetailPage> {
               ),
       ),
     );
+  }
+
+  // 點擊: 影集詳情
+  void didPressedDetail() {
+    stopAutoHideControl();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return DramaDetailDialog(
+          statusBarHeight: MediaQuery.of(context).padding.top,
+        );
+      },
+    ).then((_) {
+      autoHideControl();
+    });
+  }
+
+  // 點擊: 影集列表
+  void didPressedList(List<int> items) {
+    stopAutoHideControl();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return EpisodesDialog(
+          items,
+          currentIndex: currentIndex,
+          didPressedAt: (index) {
+            print(index);
+          },
+        );
+      },
+    ).then((_) {
+      autoHideControl();
+    });
+  }
+
+  // 點擊: 解鎖成功
+  void didPressedUnlockSuccessed() {
+    stopAutoHideControl();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return UnlockDramaDialog(
+          // statusBarHeight: MediaQuery.of(context).padding.top,
+        );
+      },
+    ).then((_) {
+      autoHideControl();
+    });
   }
 }

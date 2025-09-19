@@ -6,6 +6,7 @@ import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/utils.dart';
@@ -39,17 +40,9 @@ class StorePageState extends State<StorePage> {
               children: [
                 SizedBox(
                   height: 48,
-                  child: GestureDetector(
+                  child: Size32Button(
+                    assets: 'assets/images/utils/icon_info_24.png',
                     onTap: () => didPressedInfo(),
-                    child: Container(
-                      width: 32,
-                      height: 32,
-                      color: Colors.transparent,
-                      alignment: Alignment.center,
-                      child: Image.asset(
-                        'assets/images/utils/icon_info_24.png',
-                      ),
-                    ),
                   ),
                 ),
               ],
