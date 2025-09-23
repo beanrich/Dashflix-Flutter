@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'dart:ui';
 
@@ -578,15 +580,16 @@ class RewardPage extends StatelessWidget {
             //   ],
             // ),
             // const SizedBox(height: 32),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            //   children: [
-            //     _buildBonusReward('+1', false),
-            //     _buildBonusReward('+2', false),
-            //     _buildBonusReward('+3', false),
-            //     _buildBonusReward('+5', true),
-            //   ],
-            // ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                _buildBonusReward(1, false),
+                _buildBonusReward(1, false),
+                _buildBonusReward(2, false),
+                _buildBonusReward(3, false),
+                _buildBonusReward(5, true),
+              ],
+            ),
             const SizedBox(height: 60),
             Center(
               child: Container(
@@ -595,11 +598,31 @@ class RewardPage extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
                   image: const DecorationImage(
-                    image: AssetImage('assets/images/reward/extra_bonus_button_bg.png'),
+                    image: AssetImage('assets/images/rewards/extra_bonus_button_bg.png'),
                     fit: BoxFit.cover,
                   ),
                 ),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () {
+                      // Handle button tap
+                    },
+                    child: const Center(
+                      child: Text(
+                        '+5 Extra Bonus!',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
                   ),
+                ),
+              ),
             ),
             const SizedBox(height: 16),
             // Center(
@@ -692,57 +715,27 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildBonusReward(String bonus, bool isActive) {
+  Widget _buildBonusReward(int bonus, bool isActive) {
+    String bonusNumber = bonus.toString();
+    String imagePath = 'assets/images/rewards/bonus$bonusNumber.png';
     return Container(
       width: 50,
       height: 58,
-      decoration: BoxDecoration(
-        color: isActive ? const Color(0xFF6B28FC) : Colors.transparent,
-        border: Border.all(
-          color: const Color(0xFF0BE1AF),
-          width: 1,
-        ),
-        borderRadius: BorderRadius.circular(4),
-        boxShadow: isActive
-            ? [
-                BoxShadow(
-                  color: const Color(0xFF0BE1AF).withValues(alpha: 0.3),
-                  blurRadius: 9,
-                ),
-              ]
-            : null,
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              gradient: const LinearGradient(
-                colors: [Color(0xFFFF2EA4), Color(0xFF852EFF)],
-              ),
-            ),
-            child: Image.asset(
-              'assets/images/rewards/mid_tier_reward.png',
+      child: Image.asset(
+              imagePath,
               width: 16,
               height: 16,
               fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) {
+                // Fallback to default image if specific bonus image not found
+                return Image.asset(
+                  'assets/images/rewards/mid_tier_reward.png',
+                  width: 16,
+                  height: 16,
+                  fit: BoxFit.contain,
+                );
+              },
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            bonus,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        ],
-      ),
     );
   }
 
