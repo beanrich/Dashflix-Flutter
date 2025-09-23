@@ -3,6 +3,8 @@ import 'dart:ffi';
 import 'package:flutter/material.dart';
 import 'dart:ui';
 
+/// 獎勵頁面主頁面
+/// 包含用戶獎勵資訊、簽到系統、每日任務等功能
 class RewardPage extends StatelessWidget {
   const RewardPage({super.key});
 
@@ -70,20 +72,20 @@ class RewardPage extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  _buildBonusSection(),
+                  _buildUserBonusDisplay(),
                   const SizedBox(height: 24),
-                  _buildCheckInSection(),
+                  _buildDailyCheckInCard(),
                   const SizedBox(height: 32),
-                  _buildNewUserBenefits(),
+                  _buildNewUserTitle(),
                   const SizedBox(height: 24),
-                  _buildSocialRewards(),
+                  _buildSocialMediaTasks(),
                   const SizedBox(height: 24),
-                  _buildDailyWatchingRewardsTitle(),
+                  _buildWatchingRewardsTitle(),
                   const SizedBox(height: 32),
-                  _buildSpecialCheckIn(),
+                  _buildProgressRewardsCard(),
                   // _buildDailyProgressRewards(),
                   const SizedBox(height: 16),
-                  _buildDailyTasks(),
+                  _buildWatchingTasksList(),
                   const SizedBox(height: 120),
                 ],
               ),
@@ -94,7 +96,9 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildBonusSection() {
+  /// 構建獎勵積分顯示區域
+  /// 顯示用戶當前擁有的獎勵積分數量和到期時間
+  Widget _buildUserBonusDisplay() {
     return SizedBox(
       width: 375,
       child: Column(
@@ -203,7 +207,9 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildCheckInSection() {
+  /// 構建簽到區域
+  /// 包含連續簽到天數、每日簽到獎勵和第7天特殊獎勵
+  Widget _buildDailyCheckInCard() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 18),
       padding: const EdgeInsets.all(20),
@@ -227,7 +233,7 @@ class RewardPage extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: List.generate(6, (index) {
-              return _buildDayCheckIn(index + 1, index == 0);
+              return _buildSingleCheckInDay(index + 1, index == 0);
             }),
           ),
           const SizedBox(height: 16),
@@ -283,7 +289,10 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildDayCheckIn(int day, bool isActive) {
+  /// 構建單個簽到日期項目
+  /// [day] 簽到天數
+  /// [isActive] 是否為當前活躍天數
+  Widget _buildSingleCheckInDay(int day, bool isActive) {
     return Column(
       children: [
         Container(
@@ -340,7 +349,9 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildNewUserBenefits() {
+  /// 構建新用戶福利標題
+  /// 顯示新用戶專屬福利的標題文字
+  Widget _buildNewUserTitle() {
     return const Padding(
       padding: EdgeInsets.symmetric(horizontal: 18),
       child: Align(
@@ -357,24 +368,26 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSocialRewards() {
+  /// 構建社交媒體獎勵區域
+  /// 包含Facebook、Google登入和TikTok關注等社交任務獎勵
+  Widget _buildSocialMediaTasks() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Column(
         children: [
-          _buildSocialRewardItem(
+          _buildSocialTaskItem(
             '2 Bonus',
             'Login with your FB/Google account.',
             Icons.login,
           ),
           const SizedBox(height: 8),
-          _buildSocialRewardItem(
+          _buildSocialTaskItem(
             '2 Bonus',
             'Thumbs up to Dashflix on Facebook.',
             Icons.thumb_up,
           ),
           const SizedBox(height: 8),
-          _buildSocialRewardItem(
+          _buildSocialTaskItem(
             '2 Bonus',
             'Follow Dashflix on Tiktok.',
             Icons.follow_the_signs,
@@ -384,7 +397,11 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSocialRewardItem(
+  /// 構建單個社交媒體獎勵項目
+  /// [bonus] 獎勵積分文字
+  /// [description] 任務描述
+  /// [icon] 顯示圖標（目前未使用）
+  Widget _buildSocialTaskItem(
     String bonus,
     String description,
     IconData icon,
@@ -452,7 +469,10 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildProgressConnectionLine({required bool isActive}) {
+  /// 構建進度條連接線
+  /// 用於連接進度點的橫線，根據狀態顯示不同顏色
+  /// [isActive] true顯示綠色（已完成），false顯示灰色（未完成）
+  Widget _buildProgressLine({required bool isActive}) {
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Container(
@@ -466,7 +486,9 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildDailyWatchingRewardsTitle() {
+  /// 構建每日觀看獎勵標題
+  /// 獨立的widget，可重複使用的標題組件
+  Widget _buildWatchingRewardsTitle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Align(
@@ -483,26 +505,32 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildDailyTasks() {
+  /// 構建每日觀看任務列表
+  /// 顯示不同觀看次數的獎勵任務（1次、5次、10次、30次、50次）
+  Widget _buildWatchingTasksList() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Column(
         children: [
-          _buildTaskItem('20 Points', 'Watch 1 episodes (0/1)', false),
+          _buildWatchingTaskItem('20 Points', 'Watch 1 episodes (0/1)', false),
           const SizedBox(height: 8),
-          _buildTaskItem('20 Points', 'Watch 5 episodes (0/5)', false),
+          _buildWatchingTaskItem('20 Points', 'Watch 5 episodes (0/5)', false),
           const SizedBox(height: 8),
-          _buildTaskItem('20 Points', 'Watch 10 episodes (0/10)', false),
+          _buildWatchingTaskItem('20 Points', 'Watch 10 episodes (0/10)', false),
           const SizedBox(height: 8),
-          _buildTaskItem('20 Points', 'Watch 30 episodes (0/30)', false),
+          _buildWatchingTaskItem('20 Points', 'Watch 30 episodes (0/30)', false),
           const SizedBox(height: 8),
-          _buildTaskItem('20 Points', 'Watch 50 episodes (0/50)', false),
+          _buildWatchingTaskItem('20 Points', 'Watch 50 episodes (0/50)', false),
         ],
       ),
     );
   }
 
-  Widget _buildTaskItem(String points, String description, bool isCompleted) {
+  /// 構建單個任務項目
+  /// [points] 獎勵積分文字
+  /// [description] 任務描述和進度
+  /// [isCompleted] 是否已完成（目前未使用）
+  Widget _buildWatchingTaskItem(String points, String description, bool isCompleted) {
     return Container(
       height: 72,
       decoration: BoxDecoration(
@@ -561,7 +589,9 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSpecialCheckIn() {
+  /// 構建特殊簽到區域
+  /// 包含每日任務進度條、獎勵展示和額外獎勵按鈕
+  Widget _buildProgressRewardsCard() {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16),
       padding: EdgeInsets.symmetric(horizontal: 16),
@@ -591,11 +621,11 @@ class RewardPage extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildBonusReward(1, false),
-              _buildBonusReward(1, false),
-              _buildBonusReward(2, false),
-              _buildBonusReward(3, false),
-              _buildBonusReward(5, true),
+              _buildRewardIcon(1, false),
+              _buildRewardIcon(1, false),
+              _buildRewardIcon(2, false),
+              _buildRewardIcon(3, false),
+              _buildRewardIcon(5, true),
             ],
           ),
           const SizedBox(height: 24),
@@ -604,15 +634,15 @@ class RewardPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                _buildProgressToken(20, true),
-                _buildProgressConnectionLine(isActive: true),
-                _buildProgressToken(40, true),
-                _buildProgressConnectionLine(isActive: true),
-                _buildProgressToken(60, false),
-                _buildProgressConnectionLine(isActive: true),
-                _buildProgressToken(80, false),
-                _buildProgressConnectionLine(isActive: true),
-                _buildProgressToken(100, false),
+                _buildProgressCircle(20, true),
+                _buildProgressLine(isActive:true),
+                _buildProgressCircle(40, true),
+                _buildProgressLine(isActive:true),
+                _buildProgressCircle(60, false),
+                _buildProgressLine(isActive:true),
+                _buildProgressCircle(80, false),
+                _buildProgressLine(isActive:true),
+                _buildProgressCircle(100, false),
               ],
             ),
           ),
@@ -624,7 +654,11 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildProgressToken(int value, bool isActive) {
+  /// 構建進度條節點
+  /// 顯示進度值的圓形節點，包含代幣圖標和數值
+  /// [value] 進度值（20、40、60、80、100）
+  /// [isActive] 是否為已達成狀態
+  Widget _buildProgressCircle(int value, bool isActive) {
     return Column(
       children: [
         Image.asset('assets/images/rewards/dashflix_token.png'),
@@ -643,7 +677,11 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildBonusReward(int bonus, bool isActive) {
+  /// 構建獎勵積分展示
+  /// 顯示不同等級的獎勵積分圖標
+  /// [bonus] 獎勵積分數量（1、2、3、5）
+  /// [isActive] 是否為高亮狀態（目前未使用）
+  Widget _buildRewardIcon(int bonus, bool isActive) {
     String bonusNumber = bonus.toString();
     String imagePath = 'assets/images/rewards/bonus$bonusNumber.png';
     return Container(
