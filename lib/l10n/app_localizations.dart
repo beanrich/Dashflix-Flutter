@@ -238,6 +238,12 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get sign_in;
 
+  /// No description provided for @sign_out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get sign_out;
+
   /// No description provided for @my_account.
   ///
   /// In en, this message translates to:
@@ -357,6 +363,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete Account'**
   String get delete_account;
+
+  /// No description provided for @delete_account_count.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account ({count}s)'**
+  String delete_account_count(int count);
 
   /// No description provided for @enable_push_notifications.
   ///

@@ -1,3 +1,4 @@
+import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:flutter/material.dart';
@@ -13,38 +14,33 @@ class SimpleWebPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
-      body: SafeArea(
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 12),
-          child: Column(
-            children: [
-              DigiPlusNavigationBar(title, showRightClose: true),
-              Expanded(
-                child: ListView(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 14,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Color(0xFF292A30),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Html(
+      body: Stack(
+        children: [
+          BackgroundTopImage(),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              children: [
+                DigiPlusNavigationBar(title, showBack: true),
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.only(
+                      bottom: MediaQuery.of(context).padding.bottom,
+                    ),
+                    children: [
+                      Html(
                         data: content,
                         style: {
                           "div": Style(color: Colors.white.withAlpha(128)),
                         },
                       ),
-                      // child: Text.rich(textSpan),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

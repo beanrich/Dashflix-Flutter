@@ -78,6 +78,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sign_in => 'Sign in';
 
   @override
+  String get sign_out => 'Sign out';
+
+  @override
   String get my_account => 'My Account';
 
   @override
@@ -137,6 +140,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete_account => 'Delete Account';
+
+  @override
+  String delete_account_count(int count) {
+    return 'Delete Account (${count}s)';
+  }
 
   @override
   String get enable_push_notifications => 'Enable Push Notifications';

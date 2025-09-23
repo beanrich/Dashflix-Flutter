@@ -1,5 +1,8 @@
+import 'dart:async';
+
+import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
-import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:dashflix/utils/color_border_button.dart';
@@ -14,31 +17,49 @@ class DeleteAccountPage extends StatefulWidget {
 }
 
 class DeleteAccountPageState extends State<DeleteAccountPage> {
-  bool isAgree = false;
+  int seconds = 7;
+  Timer? timer;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // 預設倒數 10 秒
+    seconds = 10;
+    timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      setState(() {
+        seconds -= 1;
+      });
+      if (seconds <= 0) timer.cancel();
+    });
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    timer = null;
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
-      body: SafeArea(
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              DigiPlusNavigationBar(
-                local(context).delete_account,
-                showRightClose: true,
-              ),
-              16.heightSpace(),
+      body: Stack(
+        children: [
+          BackgroundTopImage(),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: [
+                DigiPlusNavigationBar(
+                  local(context).delete_account,
+                  showBack: true,
+                ),
+                16.heightSpace(),
 
-              // 文本訊息
-              Expanded(
-                child: Container(
-                  padding: EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: Color(0xFF292A30),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                // 文本訊息
+                Expanded(
                   child: ListView(
                     padding: EdgeInsets.zero,
                     children: [
@@ -54,67 +75,32 @@ class DeleteAccountPageState extends State<DeleteAccountPage> {
                       ),
                     ],
                   ),
+                  // ),
                 ),
-              ),
 
-              // 同意/不同意提示訊息
-              26.heightSpace(),
-              initAgreeRow(),
-              34.heightSpace(),
-
-              // 刪除按鈕
-              ColorBorderButton(
-                local(context).delete_account,
-                isEnabled: isAgree,
-                onTap: didPressedDelete,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  // 同意/不同意提示訊息
-  Widget initAgreeRow() {
-    return GestureDetector(
-      onTap: didPressedConfirm,
-      child: Container(
-        height: 36,
-        color: Colors.transparent,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 16,
-              height: 16,
-              decoration: BoxDecoration(
-                color: isAgree ? Color(0xFF0BE1AF) : Colors.transparent,
-                borderRadius: BorderRadius.circular(1),
-                border: BoxBorder.all(color: Color(0xFF0BE1AF), width: 1),
-              ),
-              child: isAgree
-                  ? Icon(Icons.check, size: 12, color: COLOR_PRIMARY)
-                  : null,
+                // 刪除按鈕
+                16.heightSpace(),
+                ColorBorderButton(
+                  seconds > 0
+                      ? local(context).delete_account_count(seconds)
+                      : local(context).delete_account,
+                  // isEnabled: seconds <= 0,
+                  onTap: didPressedDelete,
+                ),
+                MediaQuery.of(context).padding.bottom.heightSpace(),
+              ],
             ),
-            12.widthSpace(),
-            Text(local(context).delete_account_tip, style: inter400_10),
-          ],
-        ),
+          ),
+        ],
       ),
     );
-  }
-
-  // 點擊: 確認/取消確認
-  void didPressedConfirm() {
-    print('didPressedConfirm');
-    setState(() {
-      isAgree = !isAgree;
-    });
   }
 
   // 點擊: 刪除
   void didPressedDelete() {
+    // 防呆
+    if (seconds > 0) return;
+
     print('didPressedDelete');
   }
 }

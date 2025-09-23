@@ -45,6 +45,8 @@
     "@guest": {},
     "sign_in": "Sign in",
     "@sign_in": {},
+    "sign_out": "Sign out",
+    "@sign_out": {},
     "my_account": "My Account",
     "@my_account": {},
     "select_all": "Select All",
@@ -85,6 +87,14 @@
     "@clear": {},
     "delete_account": "Delete Account",
     "@delete_account": {},
+    "delete_account_count": "Delete Account ({count}s)",
+    "@delete_account_count": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
     "enable_push_notifications": "Enable Push Notifications",
     "@enable_push_notifications": {},
     "my_plan": "My Play",

@@ -78,6 +78,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sign_in => '登入';
 
   @override
+  String get sign_out => '登出';
+
+  @override
   String get my_account => '我的帐号';
 
   @override
@@ -136,6 +139,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get delete_account => '删除账号';
+
+  @override
+  String delete_account_count(int count) {
+    return '删除账号 ($count秒)';
+  }
 
   @override
   String get enable_push_notifications => '启用推播';
@@ -347,6 +355,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get sign_in => '登入';
 
   @override
+  String get sign_out => '登出';
+
+  @override
   String get my_account => '我的帐号';
 
   @override
@@ -405,6 +416,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get delete_account => '删除账号';
+
+  @override
+  String delete_account_count(int count) {
+    return '删除账号 ($count秒)';
+  }
 
   @override
   String get enable_push_notifications => '启用推播';
@@ -616,6 +632,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get sign_in => '登入';
 
   @override
+  String get sign_out => '登出';
+
+  @override
   String get my_account => '我的帳號';
 
   @override
@@ -674,6 +693,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get delete_account => '刪除賬號';
+
+  @override
+  String delete_account_count(int count) {
+    return '刪除賬號 ($count秒)';
+  }
 
   @override
   String get enable_push_notifications => '啟用推播';
