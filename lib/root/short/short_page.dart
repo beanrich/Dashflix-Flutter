@@ -1,26 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:dashflix/root/short/short_detail_page.dart';
+import 'package:dashflix/root/short/short_provider.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 
-class StortPage extends StatefulWidget {
-  const StortPage({super.key});
+class StortPage extends StatelessWidget {
+  StortPage({super.key});
 
-  @override
-  StortPageState createState() => StortPageState();
-}
-
-class StortPageState extends State<StortPage> {
   var pageController = PageController();
-
-  @override
-  void initState() {
-    super.initState();
-
-    // pageController.addListener(() {});
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +22,14 @@ class StortPageState extends State<StortPage> {
         scrollDirection: Axis.vertical,
         itemCount: 10,
         itemBuilder: (context, index) {
-          return initCell(index);
+          return initCell(context, index);
         },
       ),
     );
   }
 
   //
-  Widget initCell(int index) {
+  Widget initCell(BuildContext context, int index) {
     return Stack(
       children: [
         Positioned.fill(
@@ -51,21 +40,25 @@ class StortPageState extends State<StortPage> {
           ),
         ),
 
-        Positioned(left: 12, right: 12, bottom: 12, child: initBottomView()),
+        Positioned(
+          left: 12,
+          right: 12,
+          bottom: 12,
+          child: initBottomView(context),
+        ),
       ],
     );
   }
 
   // 底部: 劇集訊息
-  Widget initBottomView() {
+  Widget initBottomView(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Center(
           child: GestureDetector(
             onTap: () {
-              print('Watch All 56 Episodes');
-              Get.to(ShortDetailPage());
+              context.read<ShortProvider>().didPressedWatchAll();
             },
             child: Container(
               width: 184,
@@ -79,7 +72,11 @@ class StortPageState extends State<StortPage> {
                 children: [
                   Image.asset('assets/images/short/icon_media.png'),
                   8.widthSpace(),
-                  Text('Watch All 56 Episodes', style: inter500_12),
+
+                  Text(
+                    local(context).watch_all_n_episodes(56),
+                    style: inter500_12,
+                  ),
                 ],
               ),
             ),

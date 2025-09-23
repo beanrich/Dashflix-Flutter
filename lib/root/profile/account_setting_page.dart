@@ -1,6 +1,7 @@
 import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/root/profile/delete_account_page.dart';
 import 'package:dashflix/root/profile/feedback_page.dart';
+import 'package:dashflix/root/profile/feedback_provider.dart';
 import 'package:dashflix/root/profile/simple_web_page.dart';
 import 'package:dashflix/root/profile/user_agreement_page.dart';
 import 'package:dashflix/utils/color_border_button.dart';
@@ -11,6 +12,7 @@ import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/instance_manager.dart';
+import 'package:provider/provider.dart';
 
 class AccountSettingPage extends StatefulWidget {
   const AccountSettingPage({super.key});
@@ -117,7 +119,14 @@ class AccountSettingPageState extends State<AccountSettingPage> {
                     initCell(
                       'Feedback',
                       style: 1,
-                      onTap: () => Get.to(FeedbackPage()),
+                      onTap: () {
+                        Get.to(
+                          ChangeNotifierProvider(
+                            create: (_) => FeedbackProvider(),
+                            child: FeedbackPage(),
+                          ),
+                        );
+                      },
                     ),
                     initCell(
                       'Delete Account',

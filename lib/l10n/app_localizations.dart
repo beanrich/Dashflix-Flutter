@@ -166,12 +166,6 @@ abstract class AppLocalizations {
   /// **'Logout'**
   String get logout;
 
-  /// No description provided for @user_agreement_tip1.
-  ///
-  /// In en, this message translates to:
-  /// **'If you continue, we will assume you have read and agreed to the User Agreement and Privacy Policy'**
-  String get user_agreement_tip1;
-
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:
@@ -249,36 +243,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My Account'**
   String get my_account;
-
-  /// No description provided for @unlock_all_series.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock All Series'**
-  String get unlock_all_series;
-
-  /// No description provided for @find_your_perfect_plan.
-  ///
-  /// In en, this message translates to:
-  /// **'Find Your Perfect Plan'**
-  String get find_your_perfect_plan;
-
-  /// No description provided for @auto_renew_cancel_anytime.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto renew. Cancel anytime'**
-  String get auto_renew_cancel_anytime;
-
-  /// No description provided for @remark_general.
-  ///
-  /// In en, this message translates to:
-  /// **'這是註解: 通用套餐相關'**
-  String get remark_general;
-
-  /// No description provided for @remark_home.
-  ///
-  /// In en, this message translates to:
-  /// **'這是註解: 以下為首頁相關'**
-  String get remark_home;
 
   /// No description provided for @package_tip1.
   ///
@@ -369,6 +333,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your Dashflix is the latest version'**
   String get update_tip1;
+
+  /// No description provided for @go_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Go On'**
+  String get go_on;
+
+  /// No description provided for @visitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get visitor;
+
+  /// No description provided for @bonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus'**
+  String get bonus;
+
+  /// No description provided for @results.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get results;
+
+  /// No description provided for @feedback_tip1.
+  ///
+  /// In en, this message translates to:
+  /// **'WE WANT TO HEAR\nFROM YOU!!!'**
+  String get feedback_tip1;
+
+  /// No description provided for @feedback_tip2.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have any questions or comments\n about our app, please write to us at'**
+  String get feedback_tip2;
+
+  /// No description provided for @feedback_tip3.
+  ///
+  /// In en, this message translates to:
+  /// **'We will respond as soon as possible.'**
+  String get feedback_tip3;
+
+  /// No description provided for @or.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get or;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @delete_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get delete_account;
+
+  /// No description provided for @enable_push_notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Push Notifications'**
+  String get enable_push_notifications;
+
+  /// No description provided for @my_plan.
+  ///
+  /// In en, this message translates to:
+  /// **'My Play'**
+  String get my_plan;
+
+  /// No description provided for @store_tip1.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock All Series!'**
+  String get store_tip1;
+
+  /// No description provided for @store_tip2.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Your Perfect Plan'**
+  String get store_tip2;
+
+  /// No description provided for @store_tip3.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto renew, Cancel anytime'**
+  String get store_tip3;
+
+  /// No description provided for @store_tip4.
+  ///
+  /// In en, this message translates to:
+  /// **'To change plans, cancel your current subscription in the Google Play first.'**
+  String get store_tip4;
+
+  /// No description provided for @weekly_pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Pass'**
+  String get weekly_pass;
+
+  /// No description provided for @monthly_pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Pass'**
+  String get monthly_pass;
+
+  /// No description provided for @annual_pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Pass'**
+  String get annual_pass;
+
+  /// No description provided for @renewal_data_at.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal Date'**
+  String get renewal_data_at;
+
+  /// No description provided for @information.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get information;
+
+  /// No description provided for @congratulations.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations!'**
+  String get congratulations;
+
+  /// No description provided for @subscription_success_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'You successfully purchased the MONTHLY PASS.\n\nThe renewal date will be on'**
+  String get subscription_success_tip;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @episodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Episodes'**
+  String get episodes;
+
+  /// No description provided for @watch_all_n_episodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch All {count} episodes'**
+  String watch_all_n_episodes(int count);
+
+  /// No description provided for @more_like_this.
+  ///
+  /// In en, this message translates to:
+  /// **'More Like This'**
+  String get more_like_this;
+
+  /// No description provided for @episode_n_unlock_price.
+  ///
+  /// In en, this message translates to:
+  /// **'Episode {count} unlock price'**
+  String episode_n_unlock_price(int count);
+
+  /// No description provided for @your_bonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Bonus'**
+  String get your_bonus;
+
+  /// No description provided for @unlock_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Now'**
+  String get unlock_now;
+
+  /// No description provided for @unlock_episode_tip1.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashflix will prioritize using bonuses to unlock episodes.'**
+  String get unlock_episode_tip1;
+
+  /// No description provided for @unlock_episode_tip2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the next episode automatically'**
+  String get unlock_episode_tip2;
+
+  /// No description provided for @unlock_episode_tip3.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch {ad_count} Ads and unlock {unlock_count} Episodes'**
+  String unlock_episode_tip3(int ad_count, int unlock_count);
+
+  /// No description provided for @search_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Drama, Actor...'**
+  String get search_tip;
+
+  /// No description provided for @activation_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Activation Code'**
+  String get activation_code;
+
+  /// No description provided for @activation_code_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the activation code'**
+  String get activation_code_tip;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @quit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get quit;
+
+  /// No description provided for @upgrade_title.
+  ///
+  /// In en, this message translates to:
+  /// **'New Version\nAvailable'**
+  String get upgrade_title;
+
+  /// No description provided for @upgrade_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get upgrade_now;
+
+  /// No description provided for @continue_with_facebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue With Facebook'**
+  String get continue_with_facebook;
+
+  /// No description provided for @continue_with_apple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue With Apple'**
+  String get continue_with_apple;
+
+  /// No description provided for @continue_with_google.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue With Google'**
+  String get continue_with_google;
+
+  /// No description provided for @pull_down_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull Down Refresh'**
+  String get pull_down_refresh;
+
+  /// No description provided for @refreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing'**
+  String get refreshing;
+
+  /// No description provided for @release_to_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Release To Refresh'**
+  String get release_to_refresh;
+
+  /// No description provided for @refresh_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Completed!'**
+  String get refresh_completed;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
 }
 
 class _AppLocalizationsDelegate

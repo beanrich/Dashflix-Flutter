@@ -1,6 +1,7 @@
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/route_manager.dart';
@@ -34,7 +35,7 @@ class ActivationCodeDialogState extends State<ActivationCodeDialog> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Activation Code', style: inter500_20),
+                Text(local(context).activation_code, style: inter500_20),
                 Size32Button(
                   assets: 'assets/images/utils/icon_close.png',
                   onTap: () => Get.back(),
@@ -56,7 +57,7 @@ class ActivationCodeDialogState extends State<ActivationCodeDialog> {
             child: TextField(
               controller: textEditingController,
               decoration: InputDecoration(
-                hintText: 'Please enter the redemption code',
+                hintText: local(context).activation_code_tip,
                 hintStyle: interStyle(w400, 12, color: Color(0xFFB4B4B4)),
                 border: InputBorder.none,
                 counterText: '',
@@ -68,7 +69,6 @@ class ActivationCodeDialogState extends State<ActivationCodeDialog> {
                 FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
               ],
               maxLength: 8,
-
               onChanged: (value) {
                 setState(() {
                   isAllowed = value.length == 8;
@@ -103,7 +103,7 @@ class ActivationCodeDialogState extends State<ActivationCodeDialog> {
                   borderRadius: BorderRadius.circular(22),
                 ),
                 alignment: Alignment.center,
-                child: Text('Submit', style: inter700_16),
+                child: Text(local(context).submit, style: inter700_16),
               ),
             ),
           ),

@@ -1,20 +1,17 @@
-import 'package:dashflix/root/profile/sdfowo.dart';
-import 'package:dashflix/utils/color_border_button.dart';
+import 'package:dashflix/root/profile/inbox_provider.dart';
+import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class InboxPage extends StatefulWidget {
-  const InboxPage({super.key});
+class InboxPage extends StatelessWidget {
+  InboxPage({super.key});
 
-  @override
-  InboxPageState createState() => InboxPageState();
-}
-
-class InboxPageState extends State<InboxPage> {
   var refreshController = RefreshController();
 
   @override
@@ -33,7 +30,7 @@ class InboxPageState extends State<InboxPage> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 12),
                   child: DigiPlusNavigationBar(
-                    'Inbox',
+                    local(context).inbox,
                     showBack: true,
                     titleTextAlign: TextAlign.center,
                   ),
@@ -42,11 +39,13 @@ class InboxPageState extends State<InboxPage> {
                 // 數據列表
                 Expanded(
                   child: SmartRefresher(
+                    onRefresh: onRefresh,
+                    onLoading: onLoading,
                     controller: refreshController,
                     child: ListView.builder(
                       itemCount: 10,
                       itemBuilder: (context, index) {
-                        return initCell(index);
+                        return initCell(context, index);
                       },
                     ),
                   ),
@@ -60,10 +59,10 @@ class InboxPageState extends State<InboxPage> {
   }
 
   //
-  Widget initCell(int index) {
+  Widget initCell(BuildContext context, int index) {
     return GestureDetector(
       onTap: () {
-        print(index);
+        context.read<InboxProvider>().didPressedAt(index);
       },
       child: Container(
         height: 72,
@@ -92,5 +91,20 @@ class InboxPageState extends State<InboxPage> {
         ),
       ),
     );
+  }
+
+  //
+  void onRefresh() {
+    endRefresh();
+  }
+
+  //
+  void onLoading() {
+    endRefresh();
+  }
+
+  void endRefresh() {
+    if (refreshController.isRefresh) refreshController.refreshCompleted();
+    if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

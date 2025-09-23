@@ -1,11 +1,12 @@
 import 'package:dashflix/root/home/drama_cover.dart';
-import 'package:dashflix/root/profile/sdfowo.dart';
+import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -130,7 +131,7 @@ class SearchPageState extends State<SearchPage> {
                       controller: textController,
                       style: inter400_16,
                       decoration: InputDecoration(
-                        hintText: 'do re me',
+                        hintText: local(context).search_tip,
                         hintStyle: inter400_16_50,
                         border: InputBorder.none,
                       ),

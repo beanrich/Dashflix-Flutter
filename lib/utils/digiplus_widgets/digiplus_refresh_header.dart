@@ -1,5 +1,6 @@
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -13,14 +14,14 @@ class DigiplusRefreshHeader extends StatelessWidget {
         String title = '';
 
         if (mode == RefreshStatus.idle) {
-          title = "pull down refresh";
+          title = local(context).pull_down_refresh;
         } else if (mode == RefreshStatus.refreshing) {
           // title = CupertinoActivityIndicator();
-          title = 'refreshing';
+          title = local(context).refreshing;
         } else if (mode == RefreshStatus.canRefresh) {
-          title = "release to refresh";
+          title = local(context).release_to_refresh;
         } else if (mode == RefreshStatus.completed) {
-          title = "refresh completed!";
+          title = local(context).refresh_completed;
         }
         return initView(title);
       },

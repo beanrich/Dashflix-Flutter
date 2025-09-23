@@ -26,6 +26,8 @@ class TestPage extends StatelessWidget {
       appBar: AppBar(title: Text('臨時性功能列表')),
       body: ListView(
         children: [
+          initCell('版本升級判斷', didPressedVersion),
+          initCell('判斷本地語言', checkLocalLanguage),
           initCell('Facebook Login', didPressedFacebookLogin),
           initCell('Google Login', didPressedGoogleLogin),
           if (Platform.isIOS) initCell('Apple Login', didPressedAppleLogin),
@@ -61,6 +63,57 @@ class TestPage extends StatelessWidget {
         child: Text(title),
       ),
     );
+  }
+
+  // 點擊: 版本升級判斷
+  void didPressedVersion() {
+    print('didPressedVersion');
+
+    var text = 'v3.9.9';
+    text = text.replaceAll('v', '');
+    text = text.replaceAll('V', '');
+
+    var result = isNeedUpgrade(text);
+
+    print(result ? '需要升級' : '不需升級');
+  }
+
+  // 判斷: 是否需要升級
+  bool isNeedUpgrade(String targetVersion) {
+    // 轉化本地版本號為 List<int>
+    var currentSplit = APP_VERSION.split('.');
+    List<int> currentValue = [];
+    for (var i = 0; i < currentSplit.length; i++) {
+      currentValue.add(int.tryParse(currentSplit[i]) ?? 0);
+    }
+
+    // 轉化目標版本號為 List<int>
+    var targetSplit = targetVersion.split('.');
+    List<int> targetValues = [];
+    for (var i = 0; i < targetSplit.length; i++) {
+      targetValues.add(int.tryParse(targetSplit[i]) ?? 0);
+    }
+
+    // 比較最高位
+    if (targetValues[0] > currentValue[0]) {
+      return true;
+    }
+
+    // 比較中間位
+    if (targetValues[0] == currentValue[0]) {
+      if (targetValues[1] > currentValue[1]) {
+        return true;
+      }
+
+      // 比較最末位
+      if (targetValues[1] == currentValue[1]) {
+        if (targetValues[2] > currentValue[2]) {
+          return true;
+        }
+      }
+    }
+
+    return false;
   }
 
   // 點擊: 蘋果登錄
@@ -270,4 +323,17 @@ class TestPage extends StatelessWidget {
   //     // print(item.en.updateContent.first.imageUrl);
   //   });
   // }
+
+  // 檢查系統語言
+  void checkLocalLanguage() {
+    var localName = Platform.localeName;
+    print(Platform.localeName);
+
+    if (localName.startsWith('zh_')) {
+      localName = 'CN';
+    } else {
+      localName = 'EN';
+    }
+    print(localName);
+  }
 }

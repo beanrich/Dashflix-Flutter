@@ -1,11 +1,12 @@
 import 'dart:ui';
 
 import 'package:dashflix/root/home/drama_cover.dart';
-import 'package:dashflix/root/profile/sdfowo.dart';
+import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/utils.dart';
@@ -54,7 +55,7 @@ class DramaDetailDialogState extends State<DramaDetailDialog> {
                 24.heightSpace(),
 
                 //
-                Text('More Like This', style: inter700_16),
+                Text(local(context).more_like_this, style: inter700_16),
                 16.heightSpace(),
 
                 // 影集列表
@@ -114,7 +115,7 @@ class DramaDetailDialogState extends State<DramaDetailDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Thetwo Faces of the gingss ',
+                  'The two Faces of the gingss',
                   style: inter500_16,
                   maxLines: 2,
                 ),

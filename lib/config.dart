@@ -1,14 +1,14 @@
-// 應用相關
-String APP_VERSION = '1.0.0';
-String APP_NAME = 'Dashflix';
-
 //
 bool IS_UAT_MODE = true; // 是否為 UAT 環境
+
+// 應用相關
+String APP_VERSION = '3.0.0';
+String APP_NAME = 'Dashflix';
 
 // 配置相關
 // 開發中測試用
 // String URL_DOMAIN_UAT = 'http://c66-dashflix-api.dgfat.com/apis'; // UAT 環境
-// String URL_DOMAIN_UAT = 'http://10.28.3.196:8080/apis'; // UAT 環境
+// String URL_DOMAIN_UAT = 'http://10.28.3.196:8080/apis'; // Lewis 環境
 
 // 穩定環境
 String URL_DOMAIN_UAT = 'https://api.going-mars.com/apis'; // UAT 環境

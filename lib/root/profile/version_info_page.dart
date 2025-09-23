@@ -1,4 +1,5 @@
-import 'package:dashflix/root/profile/sdfowo.dart';
+import 'package:dashflix/config.dart';
+import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -45,7 +46,7 @@ class VersionInfoPageState extends State<VersionInfoPage> {
                   style: inter500_16,
                 ),
                 12.heightSpace(),
-                Text('V1.5.0', style: inter500_14_50),
+                Text('V$APP_VERSION', style: inter500_14_50),
                 46.heightSpace(),
                 if (isNeedUpdate)
                   GestureDetector(

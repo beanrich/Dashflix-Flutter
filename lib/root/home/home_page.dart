@@ -1,60 +1,23 @@
-import 'dart:async';
 import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/root/home/home_channel.dart';
+import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/home/search_page.dart';
-import 'package:dashflix/root/home/update_dialog.dart';
-import 'package:dashflix/root/short/short_detail_page.dart';
 import 'package:dashflix/utils/colors.dart';
-import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:provider/provider.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  @override
-  HomePageState createState() => HomePageState();
-}
-
-class HomePageState extends State<HomePage>
-    with SingleTickerProviderStateMixin {
-  var refreshController = RefreshController();
-
-  // 頻道相關
-  var channelItems = ['For You', 'New', 'Original', 'Revenger', 'Kin'];
-  int channelIndex = 0;
-  var channelItemWidth = [];
-  bool isAnimation = false;
-  double smileOffset = 0;
-
-  //
-  late PageController? pageController;
-  bool isDisplayWatchedView = true;
-
-  @override
-  void initState() {
-    super.initState();
-
-    //
-    pageController = PageController(initialPage: 0);
-
-    // 臨時
-    initSmileLocation();
-  }
-
-  // 臨時
-  void initSmileLocation() {
-    Timer(Duration(seconds: 1), () {
-      moveSmileToPage(channelIndex);
-    });
-  }
+  watchProvider(BuildContext context) => context.watch<HomeProvider>();
+  readProvider(BuildContext context) => context.read<HomeProvider>();
 
   @override
   Widget build(BuildContext context) {
@@ -66,18 +29,20 @@ class HomePageState extends State<HomePage>
             Column(
               children: [
                 // 搜索條
-                initSearchView(),
+                initSearchView(context),
                 12.heightSpace(),
 
                 // 頻道切換
-                initChannelSwitchView(),
+                initChannelSwitchView(context),
 
                 //
                 Expanded(
                   child: PageView.builder(
-                    controller: pageController,
-                    onPageChanged: didChangedPage,
-                    itemCount: channelItems.length,
+                    controller: context.read<HomeProvider>().pageController,
+                    onPageChanged: (index) {
+                      context.read<HomeProvider>().didChangedPage(index);
+                    },
+                    itemCount: watchProvider(context).channelItems.length,
                     itemBuilder: (context, index) {
                       return HomeChannel();
                     },
@@ -87,12 +52,12 @@ class HomePageState extends State<HomePage>
             ),
 
             // 底部提示框: 最近看過的影集
-            if (isDisplayWatchedView)
+            if (context.watch<HomeProvider>().isDisplayWatchedView)
               Positioned(
                 bottom: 8,
                 left: 0,
                 right: 0,
-                child: initWatchedView(),
+                child: initWatchedView(context),
               ),
           ],
         ),
@@ -101,7 +66,7 @@ class HomePageState extends State<HomePage>
   }
 
   // 頂部: Logo + 搜索條
-  Widget initSearchView() {
+  Widget initSearchView(BuildContext context) {
     return Container(
       height: 48,
       padding: EdgeInsets.symmetric(horizontal: 16),
@@ -109,7 +74,9 @@ class HomePageState extends State<HomePage>
         mainAxisSize: MainAxisSize.max,
         children: [
           GestureDetector(
-            onTap: () => didPressedLogo(),
+            onTap: () {
+              readProvider(context).didPressedLogo(context);
+            },
             child: Image.asset('assets/images/logo/logo_horizontal.png'),
           ),
           15.widthSpace(),
@@ -129,7 +96,7 @@ class HomePageState extends State<HomePage>
                   children: [
                     Expanded(
                       child: Text(
-                        'Search Drama,r234234...',
+                        local(context).search_tip,
                         style: inter400_16_50,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -148,14 +115,14 @@ class HomePageState extends State<HomePage>
   }
 
   // 頻道切換
-  Widget initChannelSwitchView() {
+  Widget initChannelSwitchView(BuildContext context) {
     return SizedBox(
       height: 50,
       child: Stack(
         children: [
           // 微笑圖示
           Positioned(
-            left: smileOffset,
+            left: watchProvider(context).smileOffset,
             top: 27,
             child: Image.asset('assets/images/home/icon_smile.png'),
           ),
@@ -163,9 +130,9 @@ class HomePageState extends State<HomePage>
           // 頻道標題列表
           ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: channelItems.length,
+            itemCount: watchProvider(context).channelItems.length,
             itemBuilder: (context, index) {
-              return initChannelTitleView(index);
+              return initChannelTitleView(context, index);
             },
           ),
         ],
@@ -174,17 +141,20 @@ class HomePageState extends State<HomePage>
   }
 
   // 初始化: 頻道標題
-  Widget initChannelTitleView(int index) {
-    String title = channelItems[index];
-    TextStyle style = index == channelIndex ? inter600_18 : inter400_14_50;
+  Widget initChannelTitleView(BuildContext context, int index) {
+    String title = readProvider(context).channelItems[index];
+    TextStyle style = index == readProvider(context).channelIndex
+        ? inter600_18
+        : inter400_14_50;
 
     return GestureDetector(
-      onTap: () => didPressedChannel(index),
+      onTap: () {
+        context.read<HomeProvider>().didPressedChannel(index);
+      },
       child: Column(
         children: [
           Container(
             height: 30,
-            // color: Colors.red.withAlpha(30 * (index + 1)),
             padding: EdgeInsets.symmetric(horizontal: 12),
             alignment: Alignment.center,
             child: Text(title, style: style),
@@ -195,7 +165,7 @@ class HomePageState extends State<HomePage>
   }
 
   // 底部提示框: 最近看過的影集
-  Widget initWatchedView() {
+  Widget initWatchedView(BuildContext context) {
     return Center(
       child: Stack(
         children: [
@@ -272,7 +242,7 @@ class HomePageState extends State<HomePage>
                   children: [
                     GestureDetector(
                       onTap: () {
-                        Get.to(ShortDetailPage());
+                        readProvider(context).didPressedMedia();
                       },
                       child: Container(
                         width: 72,
@@ -284,7 +254,7 @@ class HomePageState extends State<HomePage>
                           borderRadius: BorderRadius.circular(12),
                         ),
                         alignment: Alignment.center,
-                        child: Text('Go On', style: inter500_12),
+                        child: Text(local(context).go_on, style: inter500_12),
                       ),
                     ),
                   ],
@@ -299,9 +269,7 @@ class HomePageState extends State<HomePage>
             child: Size32Button(
               assets: 'assets/images/utils/icon_close.png',
               onTap: () {
-                setState(() {
-                  isDisplayWatchedView = false;
-                });
+                readProvider(context).didPressedCoseWatchedView();
               },
             ),
           ),
@@ -321,95 +289,8 @@ class HomePageState extends State<HomePage>
   }
 
   void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
-  }
-
-  // 點擊: 頻道標題
-  void didPressedChannel(int index) {
-    // 防呆: 點擊同一頁
-    if (index == channelIndex) return;
-
-    // 移動微笑符號到指定頁面
-    moveSmileToPage(index);
-
-    isAnimation = true;
-
-    // 動畫滾到選中頁面
-    pageController
-        ?.animateToPage(
-          index,
-          duration: Duration(milliseconds: 500),
-          curve: Curves.fastOutSlowIn,
-        )
-        .then((value) {
-          isAnimation = false;
-        });
-  }
-
-  // 切換頻道列表
-  void didChangedPage(int index) {
-    // 動畫中不觸發
-    if (isAnimation) return;
-
-    // 移動微笑符號到指定頁面
-    moveSmileToPage(index);
-
-    setState(() {
-      channelIndex = index;
-    });
-  }
-
-  // 計算: 各頻道標題所佔用的寬度
-  void calculateAllChannelsTitleWidth(int targetPageIndex) {
-    channelItemWidth.clear();
-    for (var i = 0; i < channelItems.length; i++) {
-      TextStyle style = i == targetPageIndex ? inter600_18 : inter400_14_50;
-
-      Size textSize = channelItems[i].size(style);
-
-      channelItemWidth.add(12 + textSize.width + 12);
-    }
-  }
-
-  // 移動微笑符號到指定頁面
-  void moveSmileToPage(int index) {
-    // 防呆: 動畫滾動中
-    if (isAnimation) return;
-
-    double offset = 0;
-
-    // 每次皆重新計算各頻道標題所佔用的寬度，因為選中的頻道文字會被放大
-    calculateAllChannelsTitleWidth(index);
-
-    // 計算偏移量
-    for (var i = 0; i < channelItems.length; i++) {
-      if (i == index) {
-        offset += 0.5 * channelItemWidth[i];
-        break;
-      } else {
-        offset += channelItemWidth[i];
-      }
-    }
-
-    // 微笑符號寬 16
-    offset -= index == channelItems.length - 1 ? 0 : 8;
-
-    setState(() {
-      smileOffset = offset;
-      channelIndex = index;
-    });
-  }
-
-  // 點擊: 左上 Logo
-  void didPressedLogo() {
-    // 顯示升級彈窗
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) {
-        return UpdateDialog();
-      },
-    );
+    // readProvider(context)
+    // if (refreshController.isRefresh) refreshController.refreshCompleted();
+    // if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

@@ -1,9 +1,10 @@
 import 'dart:io';
 
-import 'package:dashflix/root/profile/sdfowo.dart';
+import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/property_declaration.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 
 class SignInPage extends StatelessWidget {
@@ -22,10 +23,12 @@ class SignInPage extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Column(
-              // mainAxisSize: MainAxisSize.min,
               children: [
                 //
-                DigiPlusNavigationBar('Sign in', showRightClose: true),
+                DigiPlusNavigationBar(
+                  local(context).sign_in,
+                  showRightClose: true,
+                ),
 
                 // 內容區塊
                 Column(
@@ -45,7 +48,7 @@ class SignInPage extends StatelessWidget {
                       children: [
                         initCell(
                           'icon_facebook_24',
-                          'Continue with Facebook',
+                          local(context).continue_with_facebook,
                           titleColor: const Color(0xFF1877F2),
 
                           () => didPressedFacebookLogin(),
@@ -53,14 +56,14 @@ class SignInPage extends StatelessWidget {
                         SizedBox(height: 12),
                         initCell(
                           'icon_google_24',
-                          'Continue with Google',
+                          local(context).continue_with_google,
                           () => didPressedGooglekLogin(),
                         ),
                         SizedBox(height: 12),
                         if (Platform.isIOS)
                           initCell(
                             'icon_apple_24',
-                            'Continue with Apple',
+                            local(context).continue_with_apple,
                             () => didPressedAppleLogin(),
                           ),
                       ],
@@ -101,6 +104,9 @@ class SignInPage extends StatelessWidget {
           borderRadius: BorderRadius.all(Radius.circular(4)),
         ),
         child: Row(
+          mainAxisAlignment: getLocalLanguage() == 'EN'
+              ? MainAxisAlignment.start
+              : MainAxisAlignment.center,
           children: [
             Image.asset('assets/images/signin/$image.png'),
             SizedBox(width: 12),

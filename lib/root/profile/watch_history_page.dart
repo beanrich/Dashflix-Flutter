@@ -1,52 +1,24 @@
-import 'package:dashflix/root/profile/sdfowo.dart';
+import 'package:dashflix/root/profile/background_top_image.dart';
+import 'package:dashflix/root/profile/watch_history_provider.dart';
 import 'package:dashflix/utils/digiplus_checkbox.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/state_manager.dart';
+import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class WatchHistoryPage extends StatefulWidget {
-  const WatchHistoryPage({super.key});
+class WatchHistoryPage extends StatelessWidget {
+  WatchHistoryPage({super.key});
 
-  @override
-  WatchHistoryPageState createState() => WatchHistoryPageState();
-}
-
-class WatchHistoryPageState extends State<WatchHistoryPage> {
   final refreshController = RefreshController();
-  bool isEditedMode = false; // 是否為編輯模式
-  List<int> items = [];
-  List<int> selectedItems = [];
-  bool isSelectAll() => selectedItems.length == items.length; // 是否為全選模式
 
-  @override
-  void initState() {
-    super.initState();
-
-    // 填充假數據
-    for (var i = 0; i < 10; i++) {
-      items.add(i);
-    }
-  }
-
-  //
-  void onRefresh() {
-    endRefresh();
-  }
-
-  void onLoading() {
-    endRefresh();
-  }
-
-  void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
-  }
+  watchProvider(BuildContext context) => context.watch<WatchHistoryProvider>();
+  readProvider(BuildContext context) => context.read<WatchHistoryProvider>();
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +36,7 @@ class WatchHistoryPageState extends State<WatchHistoryPage> {
               MediaQuery.of(context).padding.top.heightSpace(),
 
               // 導航列
-              initNavigationBar(),
+              initNavigationBar(context),
 
               // 數據列表
               Expanded(
@@ -75,32 +47,30 @@ class WatchHistoryPageState extends State<WatchHistoryPage> {
                   child: ListView.separated(
                     padding: EdgeInsets.all(12),
                     separatorBuilder: (context, index) => 12.heightSpace(),
-                    itemCount: items.length,
+                    itemCount: watchProvider(context).items.length,
                     itemBuilder: (context, index) {
-                      return initCell(index);
+                      return initCell(context, index);
                     },
                   ),
                 ),
               ),
 
               // 刪除按鈕
-              if (isEditedMode)
+              if (watchProvider(context).isEditedMode)
                 Column(
                   children: [
                     20.heightSpace(),
 
                     GestureDetector(
                       onTap: () {
-                        if (selectedItems.isEmpty) return;
-
-                        print('did pressed delete');
+                        readProvider(context).didPressedDelete();
                       },
                       child: Container(
                         height: 44,
                         margin: EdgeInsets.symmetric(horizontal: 24),
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: selectedItems.isEmpty
+                            colors: watchProvider(context).selectedItems.isEmpty
                                 ? [Color(0xFF4B4B4B), Color(0xFF7D7D7D)]
                                 : [Color(0xFF5718CC), Color(0xFF9459FF)],
                             begin: AlignmentGeometry.centerLeft,
@@ -109,7 +79,7 @@ class WatchHistoryPageState extends State<WatchHistoryPage> {
                           borderRadius: BorderRadius.circular(22),
                         ),
                         alignment: Alignment.center,
-                        child: Text('Delete', style: inter700_16),
+                        child: Text(local(context).delete, style: inter700_16),
                       ),
                     ),
 
@@ -124,7 +94,7 @@ class WatchHistoryPageState extends State<WatchHistoryPage> {
   }
 
   // 頂部導航列
-  Widget initNavigationBar() {
+  Widget initNavigationBar(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       height: 48,
@@ -139,10 +109,12 @@ class WatchHistoryPageState extends State<WatchHistoryPage> {
               children: [
                 // 左側: 返回按鈕/全選按鈕
                 // isEditedMode true: 全選按鈕, false: 返回按鈕
-                isEditedMode
+                watchProvider(context).isEditedMode
                     ? DigiplusCheckBox(
-                        isSelected: isSelectAll(),
-                        didPressed: didPressedBackButton,
+                        isSelected: watchProvider(context).isSelectedAll,
+                        didPressed: (value) {
+                          readProvider(context).didPressedBack();
+                        },
                       )
                     : Size32Button(
                         assets: 'assets/images/utils/icon_left_arrow_24.png',
@@ -153,26 +125,23 @@ class WatchHistoryPageState extends State<WatchHistoryPage> {
                 Size32Button(
                   assets: 'assets/images/home/icon_edit_24.png',
                   onTap: () {
-                    setState(() {
-                      isEditedMode = !isEditedMode;
-                      selectedItems = [];
-                    });
+                    context.read<WatchHistoryProvider>().didPressedPen();
                   },
                 ),
               ],
             ),
           ),
-          Center(child: Text('Watch History', style: inter500_20)),
+          Center(child: Text(local(context).watch_history, style: inter500_20)),
         ],
       ),
     );
   }
 
   // 數據單元
-  Widget initCell(int index) {
+  Widget initCell(BuildContext context, int index) {
     return GestureDetector(
       onTap: () {
-        print(index);
+        readProvider(context).didPressedItem(index);
       },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -199,13 +168,15 @@ class WatchHistoryPageState extends State<WatchHistoryPage> {
                         Text('12sdf', style: inter500_14),
 
                         // 標題右側的勾選按鈕
-                        isEditedMode
+                        readProvider(context).isEditedMode
                             ? DigiplusCheckBox(
                                 boxSize: 12,
                                 symbolkSize: 10,
-                                isSelected: isSelectedItem(index),
+                                isSelected: watchProvider(
+                                  context,
+                                ).isSelectedItem(index),
                                 didPressed: (isSelected) {
-                                  didSelectedItem(index);
+                                  readProvider(context).didSelectedItem(index);
                                 },
                               )
                             : Container(),
@@ -269,44 +240,16 @@ class WatchHistoryPageState extends State<WatchHistoryPage> {
   }
 
   //
-  bool isSelectedItem(int index) {
-    for (var i = 0; i < selectedItems.length; i++) {
-      if (selectedItems[i] == index) {
-        return true;
-      }
-    }
-    return false;
+  void onRefresh() {
+    endRefresh();
   }
 
-  // 點擊: 返回按鈕
-  void didPressedBackButton(bool isSelected) {
-    if (isEditedMode) {
-      selectedItems.clear();
-      if (isSelected) {
-        for (var i = 0; i < items.length; i++) {
-          selectedItems.add(i);
-        }
-      }
-
-      setState(() {});
-    } else {
-      Get.back();
-    }
+  void onLoading() {
+    endRefresh();
   }
 
-  // 點擊: 選擇/取消選擇 特定劇集
-  void didSelectedItem(int index) {
-    // 先判斷是否已選擇 => 刪除
-    for (var i = 0; i < selectedItems.length; i++) {
-      if (selectedItems[i] == index) {
-        selectedItems.removeAt(i);
-        setState(() {});
-        return;
-      }
-    }
-
-    // 未選擇 => 添加
-    selectedItems.add(index);
-    setState(() {});
+  void endRefresh() {
+    if (refreshController.isRefresh) refreshController.refreshCompleted();
+    if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

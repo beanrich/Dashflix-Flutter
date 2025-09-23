@@ -90,9 +90,9 @@ class DigiPlusNavigationBar extends StatelessWidget {
   Widget initBackButton() {
     return Row(
       children: [
-        GestureDetector(
+        Size32Button(
+          assets: 'assets/images/utils/icon_left_arrow_24.png',
           onTap: () => Get.back(),
-          child: Icon(Icons.arrow_back, color: Colors.white, size: 24),
         ),
         16.widthSpace(),
       ],

@@ -1,10 +1,11 @@
-import 'package:dashflix/root/profile/sdfowo.dart';
+import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_checkbox.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
@@ -47,20 +48,29 @@ class UnlockDramaDialogState extends State<UnlockDramaDialog> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           22.heightSpace(),
-                          Text('Unlock Episode', style: inter500_18),
+                          Text(
+                            local(context).unlock_episode,
+                            style: inter500_18,
+                          ),
                           25.heightSpace(),
                           Row(
                             children: [
                               Text(
-                                'Episode 6 unlock price:',
+                                local(context).episode_n_unlock_price(6),
                                 style: inter400_16_50,
                               ),
                               7.widthSpace(),
-                              Text('3 Bonus ', style: inter400_16),
+                              Text(
+                                '3 ${local(context).bonus}',
+                                style: inter400_16,
+                              ),
                             ],
                           ),
                           30.heightSpace(),
-                          Text('Your Bonus:', style: inter400_12),
+                          Text(
+                            '${local(context).your_bonus}:',
+                            style: inter400_12,
+                          ),
                           12.heightSpace(),
                           Row(
                             children: [
@@ -77,7 +87,7 @@ class UnlockDramaDialogState extends State<UnlockDramaDialog> {
                       ),
                       44.heightSpace(),
                       Text(
-                        'Dashflix will prioritize using bonuses to unlock episodes.',
+                        local(context).unlock_episode_tip1,
                         style: inter300_10_50,
                       ),
                       13.heightSpace(),
@@ -107,7 +117,7 @@ class UnlockDramaDialogState extends State<UnlockDramaDialog> {
                               ),
                               8.widthSpace(),
                               Text(
-                                'Unlock the next episode automatically',
+                                local(context).unlock_episode_tip2,
                                 style: inter400_10,
                               ),
                             ],
@@ -127,7 +137,7 @@ class UnlockDramaDialogState extends State<UnlockDramaDialog> {
                               ),
                             ),
                             12.widthSpace(),
-                            Text('OR', style: inter500_12),
+                            Text(local(context).or, style: inter500_12),
                             12.widthSpace(),
                             Expanded(
                               child: Container(
@@ -188,7 +198,7 @@ class UnlockDramaDialogState extends State<UnlockDramaDialog> {
           children: [
             Image.asset('assets/images/utils/icon_unlock_24.png'),
             8.widthSpace(),
-            Text('Unlock Now', style: inter500_14),
+            Text(local(context).unlock_now, style: inter500_14),
           ],
         ),
       ),
@@ -223,7 +233,10 @@ class UnlockDramaDialogState extends State<UnlockDramaDialog> {
             children: [
               Image.asset('assets/images/short/icon_videocam_24.png'),
               8.widthSpace(),
-              Text('Watch 1 Ads and unlock 3 Episodes', style: inter500_12),
+              Text(
+                local(context).unlock_episode_tip3(1, 3),
+                style: inter500_12,
+              ),
             ],
           ),
         ),

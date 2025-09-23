@@ -2,6 +2,7 @@ import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 
 //
@@ -17,13 +18,13 @@ class MyListPage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.max,
           children: [
-            DigiPlusNavigationBar('My List', showBack: true),
+            DigiPlusNavigationBar(local(context).my_list, showBack: true),
             Expanded(
               child: ListView(
                 children: [
                   24.heightSpace(),
                   Text(
-                    '1724 Results',
+                    '1724 ${local(context).results}',
                     style: interStyle(
                       w400,
                       12,

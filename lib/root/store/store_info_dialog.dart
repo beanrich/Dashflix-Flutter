@@ -1,6 +1,7 @@
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -24,7 +25,7 @@ class StoreInfoDialog extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Information', style: inter700_20),
+                Text(local(context).information, style: inter700_20),
                 Size32Button(
                   assets: 'assets/images/utils/icon_close.png',
                   onTap: () => Get.back(),

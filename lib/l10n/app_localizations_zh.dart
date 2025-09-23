@@ -42,9 +42,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get logout => '登出';
 
   @override
-  String get user_agreement_tip1 => '如果您继续操作，我们将视为您已阅读并同意 用户协议 和 隐私政策';
-
-  @override
   String get settings => '设定';
 
   @override
@@ -82,21 +79,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get my_account => '我的帐号';
-
-  @override
-  String get unlock_all_series => '解锁全部剧集!';
-
-  @override
-  String get find_your_perfect_plan => '挑选您的最佳方案';
-
-  @override
-  String get auto_renew_cancel_anytime => '自动续订，可随时取消';
-
-  @override
-  String get remark_general => '這是註解: 通用套餐相關';
-
-  @override
-  String get remark_home => '這是註解: 以下為首頁相關';
 
   @override
   String get package_tip1 =>
@@ -148,6 +130,156 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get update_tip1 => '你的Dashflix目前已是最新版本啰';
+
+  @override
+  String get go_on => '继续';
+
+  @override
+  String get visitor => '访客';
+
+  @override
+  String get bonus => 'Bonus';
+
+  @override
+  String get results => '个结果';
+
+  @override
+  String get feedback_tip1 => '我们想听听您的意见！';
+
+  @override
+  String get feedback_tip2 => '如果您对我们的应用程序有任何问题或意见，\n请写信给我们';
+
+  @override
+  String get feedback_tip3 => '我们将尽快回复。';
+
+  @override
+  String get or => '或';
+
+  @override
+  String get clear => '清除';
+
+  @override
+  String get delete_account => '删除账号';
+
+  @override
+  String get enable_push_notifications => '启用推播';
+
+  @override
+  String get my_plan => '我的方案';
+
+  @override
+  String get store_tip1 => '解锁所有系列！';
+
+  @override
+  String get store_tip2 => '找到您的完美计划';
+
+  @override
+  String get store_tip3 => '自动续订，随时取消';
+
+  @override
+  String get store_tip4 => '要更改计划，请先在 Google Play 中取消您当前的订阅。';
+
+  @override
+  String get weekly_pass => '周票';
+
+  @override
+  String get monthly_pass => '月票';
+
+  @override
+  String get annual_pass => '年票';
+
+  @override
+  String get renewal_data_at => '自动更新于';
+
+  @override
+  String get information => '信息';
+
+  @override
+  String get congratulations => '恭喜!';
+
+  @override
+  String get subscription_success_tip => '您已成功购买月票。\n\n续订日期为';
+
+  @override
+  String get confirm => '确认';
+
+  @override
+  String get episodes => '剧集';
+
+  @override
+  String watch_all_n_episodes(int count) {
+    return '观看全部 $count 个剧集';
+  }
+
+  @override
+  String get more_like_this => '更多类似影集';
+
+  @override
+  String episode_n_unlock_price(int count) {
+    return '第 $count 集解锁价格';
+  }
+
+  @override
+  String get your_bonus => '你的 Bonus';
+
+  @override
+  String get unlock_now => '立即解锁';
+
+  @override
+  String get unlock_episode_tip1 => 'Dashflix 将优先使用奖励来解锁剧集。';
+
+  @override
+  String get unlock_episode_tip2 => '自动解锁下一集';
+
+  @override
+  String unlock_episode_tip3(int ad_count, int unlock_count) {
+    return '观看 $ad_count 个广告并解锁 $unlock_count 集';
+  }
+
+  @override
+  String get search_tip => '搜索戏剧、演员...';
+
+  @override
+  String get activation_code => '激活码';
+
+  @override
+  String get activation_code_tip => '请输入激活码';
+
+  @override
+  String get submit => '提交';
+
+  @override
+  String get quit => '离开';
+
+  @override
+  String get upgrade_title => '有新版本\n可用';
+
+  @override
+  String get upgrade_now => '立即更新';
+
+  @override
+  String get continue_with_facebook => '脸书登录';
+
+  @override
+  String get continue_with_apple => '苹果登录';
+
+  @override
+  String get continue_with_google => '谷歌登录';
+
+  @override
+  String get pull_down_refresh => '下拉刷新';
+
+  @override
+  String get refreshing => '刷新中';
+
+  @override
+  String get release_to_refresh => '释放以刷新';
+
+  @override
+  String get refresh_completed => '刷新完成!';
+
+  @override
+  String get loading => '加载中';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -186,9 +318,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get logout => '登出';
-
-  @override
-  String get user_agreement_tip1 => '如果您继续操作，我们将视为您已阅读并同意 用户协议 和 隐私政策';
 
   @override
   String get settings => '设定';
@@ -230,15 +359,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get my_account => '我的帐号';
 
   @override
-  String get unlock_all_series => '解锁全部剧集!';
-
-  @override
-  String get find_your_perfect_plan => '挑选您的最佳方案';
-
-  @override
-  String get auto_renew_cancel_anytime => '自动续订，可随时取消';
-
-  @override
   String get select_all => '全选';
 
   @override
@@ -264,6 +384,156 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get update_tip1 => '你的Dashflix目前已是最新版本啰';
+
+  @override
+  String get go_on => '继续';
+
+  @override
+  String get visitor => '访客';
+
+  @override
+  String get bonus => 'Bonus';
+
+  @override
+  String get results => '个结果';
+
+  @override
+  String get feedback_tip1 => '我们想听听您的意见！';
+
+  @override
+  String get feedback_tip2 => '如果您对我们的应用程序有任何问题或意见，\n请写信给我们';
+
+  @override
+  String get feedback_tip3 => '我们将尽快回复。';
+
+  @override
+  String get or => '或';
+
+  @override
+  String get clear => '清除';
+
+  @override
+  String get delete_account => '删除账号';
+
+  @override
+  String get enable_push_notifications => '启用推播';
+
+  @override
+  String get my_plan => '我的方案';
+
+  @override
+  String get store_tip1 => '解锁所有系列！';
+
+  @override
+  String get store_tip2 => '找到您的完美计划';
+
+  @override
+  String get store_tip3 => '自动续订，随时取消';
+
+  @override
+  String get store_tip4 => '要更改计划，请先在 Google Play 中取消您当前的订阅。';
+
+  @override
+  String get weekly_pass => '周票';
+
+  @override
+  String get monthly_pass => '月票';
+
+  @override
+  String get annual_pass => '年票';
+
+  @override
+  String get renewal_data_at => '自动更新于';
+
+  @override
+  String get information => '信息';
+
+  @override
+  String get congratulations => '恭喜!';
+
+  @override
+  String get subscription_success_tip => '您已成功购买月票。\n\n续订日期为';
+
+  @override
+  String get confirm => '确认';
+
+  @override
+  String get episodes => '剧集';
+
+  @override
+  String watch_all_n_episodes(int count) {
+    return '观看全部 $count 个剧集';
+  }
+
+  @override
+  String get more_like_this => '更多类似影集';
+
+  @override
+  String episode_n_unlock_price(int count) {
+    return '第 $count 集解锁价格';
+  }
+
+  @override
+  String get your_bonus => '你的 Bonus';
+
+  @override
+  String get unlock_now => '立即解锁';
+
+  @override
+  String get unlock_episode_tip1 => 'Dashflix 将优先使用奖励来解锁剧集。';
+
+  @override
+  String get unlock_episode_tip2 => '自动解锁下一集';
+
+  @override
+  String unlock_episode_tip3(int ad_count, int unlock_count) {
+    return '观看 $ad_count 个广告并解锁 $unlock_count 集';
+  }
+
+  @override
+  String get search_tip => '搜索戏剧、演员...';
+
+  @override
+  String get activation_code => '激活码';
+
+  @override
+  String get activation_code_tip => '请输入激活码';
+
+  @override
+  String get submit => '提交';
+
+  @override
+  String get quit => '离开';
+
+  @override
+  String get upgrade_title => '有新版本\n可用';
+
+  @override
+  String get upgrade_now => '立即更新';
+
+  @override
+  String get continue_with_facebook => '脸书登录';
+
+  @override
+  String get continue_with_apple => '苹果登录';
+
+  @override
+  String get continue_with_google => '谷歌登录';
+
+  @override
+  String get pull_down_refresh => '下拉刷新';
+
+  @override
+  String get refreshing => '刷新中';
+
+  @override
+  String get release_to_refresh => '释放以刷新';
+
+  @override
+  String get refresh_completed => '刷新完成!';
+
+  @override
+  String get loading => '加载中';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -302,9 +572,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get logout => '登出';
-
-  @override
-  String get user_agreement_tip1 => '如果您繼續操作，我們將視為您已閱讀並同意 用戶協議 和 隱私政策';
 
   @override
   String get settings => '設定';
@@ -346,15 +613,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get my_account => '我的帳號';
 
   @override
-  String get unlock_all_series => '解鎖全部劇集!';
-
-  @override
-  String get find_your_perfect_plan => '挑選您的最佳方案';
-
-  @override
-  String get auto_renew_cancel_anytime => '自動續訂，可隨時取消';
-
-  @override
   String get select_all => '全選';
 
   @override
@@ -380,4 +638,154 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get update_tip1 => '你的Dashflix目前已是最新版本囉';
+
+  @override
+  String get go_on => '繼續';
+
+  @override
+  String get visitor => '訪客';
+
+  @override
+  String get bonus => 'Bonus';
+
+  @override
+  String get results => '個結果';
+
+  @override
+  String get feedback_tip1 => '我們想聽聽您的意見！';
+
+  @override
+  String get feedback_tip2 => '如果您對我們的應用程序有任何問題或意見，\n請寫信給我們';
+
+  @override
+  String get feedback_tip3 => '我们将尽快回复。';
+
+  @override
+  String get or => '或';
+
+  @override
+  String get clear => '清除';
+
+  @override
+  String get delete_account => '刪除賬號';
+
+  @override
+  String get enable_push_notifications => '啟用推播';
+
+  @override
+  String get my_plan => '我的方案';
+
+  @override
+  String get store_tip1 => '解鎖所有系列！';
+
+  @override
+  String get store_tip2 => '找到您的完美計劃';
+
+  @override
+  String get store_tip3 => '自動續訂，隨時取消';
+
+  @override
+  String get store_tip4 => '要更改計劃，請先在 Google Play 中取消您當前的訂閱。';
+
+  @override
+  String get weekly_pass => '週票';
+
+  @override
+  String get monthly_pass => '月票';
+
+  @override
+  String get annual_pass => '年票';
+
+  @override
+  String get renewal_data_at => '自動更新於';
+
+  @override
+  String get information => '資訊';
+
+  @override
+  String get congratulations => '恭喜!';
+
+  @override
+  String get subscription_success_tip => '您已成功購買月票。\n\n續訂日期為';
+
+  @override
+  String get confirm => '確認';
+
+  @override
+  String get episodes => '劇集';
+
+  @override
+  String watch_all_n_episodes(int count) {
+    return '觀看全部 $count 個劇集';
+  }
+
+  @override
+  String get more_like_this => '更多類似影集';
+
+  @override
+  String episode_n_unlock_price(int count) {
+    return '第 $count 集解鎖價格';
+  }
+
+  @override
+  String get your_bonus => '你的 Bonus';
+
+  @override
+  String get unlock_now => '立即解鎖';
+
+  @override
+  String get unlock_episode_tip1 => 'Dashflix 將優先使用獎勵來解鎖劇集。';
+
+  @override
+  String get unlock_episode_tip2 => '自動解鎖下一集';
+
+  @override
+  String unlock_episode_tip3(int ad_count, int unlock_count) {
+    return '觀看 $ad_count 個廣告並解鎖 $unlock_count 集';
+  }
+
+  @override
+  String get search_tip => '搜索戲劇、演員...';
+
+  @override
+  String get activation_code => '激活碼';
+
+  @override
+  String get activation_code_tip => '請輸入激活碼';
+
+  @override
+  String get submit => '提交';
+
+  @override
+  String get quit => '離開';
+
+  @override
+  String get upgrade_title => '有新版本\n可用';
+
+  @override
+  String get upgrade_now => '立即更新';
+
+  @override
+  String get continue_with_facebook => '臉書登錄';
+
+  @override
+  String get continue_with_apple => '蘋果登錄';
+
+  @override
+  String get continue_with_google => '谷歌登錄';
+
+  @override
+  String get pull_down_refresh => '下拉刷新';
+
+  @override
+  String get refreshing => '刷新中';
+
+  @override
+  String get release_to_refresh => '釋放以刷新';
+
+  @override
+  String get refresh_completed => '刷新完成!';
+
+  @override
+  String get loading => '加載中';
 }

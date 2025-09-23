@@ -1,18 +1,13 @@
-import 'package:dashflix/root/profile/feedback_page.dart';
-import 'package:dashflix/root/profile/inbox_page.dart';
-import 'package:dashflix/root/profile/setting_page.dart';
-import 'package:dashflix/root/profile/version_info_page.dart';
-import 'package:dashflix/root/profile/watch_history_page.dart';
+import 'package:dashflix/config.dart';
+import 'package:dashflix/root/profile/profile_provider.dart';
+import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
-import 'package:dashflix/root/profile/my_account_page.dart';
-import 'package:dashflix/root/profile/my_list_page.dart';
-import 'package:dashflix/root/profile/signin_page.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -24,54 +19,46 @@ class ProfilePage extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16),
         children: [
-          // GestureDetector(
-          //   onTap: () {
-          //     print(200);
-          //     Get.to(() => SignInPage());
-          //   },
-          //   child: Container(color: Colors.red, height: 44),
-          // ),
-
           //
-          DigiPlusNavigationBar('Profile'),
+          DigiPlusNavigationBar(local(context).profile),
           16.heightSpace(),
 
           //
-          Container(
-            child: Row(
-              children: [
-                Container(
+          Row(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(8)),
+                ),
+                clipBehavior: Clip.hardEdge,
+                child: Image.asset('assets/images/logo/logo_app.png'),
+              ),
+              SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(local(context).visitor, style: inter500_16),
+                  8.heightSpace(),
+                  Text('ID: 123123123', style: inter400_10),
+                ],
+              ),
+              Spacer(),
+              GestureDetector(
+                onTap: () {
+                  context.read<ProfileProvider>().didPressedSignIn();
+                },
+                child: Container(
+                  width: 94,
+                  height: 36,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: Color(0xFF3A3A3A), width: 1),
                   ),
-                  clipBehavior: Clip.hardEdge,
-                  child: Image.asset('assets/images/logo/logo_app.png'),
+                  alignment: Alignment.center,
+                  child: Text(local(context).sign_in, style: inter500_14),
                 ),
-                SizedBox(width: 8),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Guest', style: inter500_16),
-                    8.heightSpace(),
-                    Text('ID: 123123123', style: inter400_10),
-                  ],
-                ),
-                Spacer(),
-                GestureDetector(
-                  onTap: () => Get.to(SignInPage()),
-                  child: Container(
-                    width: 94,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: Color(0xFF3A3A3A), width: 1),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(local(context).sign_in, style: inter500_14),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
           SizedBox(height: 24),
 
@@ -89,15 +76,14 @@ class ProfilePage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('My Account', style: inter900_20),
+                      Text(local(context).my_account, style: inter900_20),
                       GestureDetector(
                         onTap: () {
-                          print('details');
-                          Get.to(MyAccountPage());
+                          context.read<ProfileProvider>().didPressedDetail();
                         },
                         child: Row(
                           children: [
-                            Text('Details', style: inter500_16),
+                            Text(local(context).details, style: inter500_16),
                             Image.asset(
                               'assets/images/utils/icon_arrow_forward_24.png',
                             ),
@@ -120,12 +106,12 @@ class ProfilePage extends StatelessWidget {
                             1234.formatThousandsPlaceholder(),
                             style: inter700_18,
                           ),
-                          Text('Bonus', style: inter400_10),
+                          Text(local(context).bonus, style: inter400_10),
                         ],
                       ),
                       GestureDetector(
                         onTap: () {
-                          print('top up');
+                          context.read<RootProvider>().changePage(3);
                         },
                         child: Container(
                           width: 100,
@@ -135,7 +121,10 @@ class ProfilePage extends StatelessWidget {
                             color: COLOR_SECONDARY,
                           ),
                           alignment: Alignment.center,
-                          child: Text('TOP UP', style: inter500_14),
+                          child: Text(
+                            local(context).top_up,
+                            style: inter500_14,
+                          ),
                         ),
                       ),
                     ],
@@ -152,49 +141,45 @@ class ProfilePage extends StatelessWidget {
               initCell(
                 'menu_clock_24',
                 local(context).watch_history,
-                onTap: () => Get.to(WatchHistoryPage()),
+                onTap: () {
+                  context.read<ProfileProvider>().didPressedWatchHistory();
+                },
               ),
               initCell(
                 'menu_eyes_24',
                 local(context).my_list,
-                onTap: () => Get.to(MyListPage()),
+                onTap: () {
+                  context.read<ProfileProvider>().didPressedMyList();
+                },
               ),
-              // initCell(
-              //   'menu_headphone_24',
-              //   local(context).ep_unlock_history,
-              //   onTap: () {
-              //     print(22);
-              //   },
-              // ),
               initCell(
                 'menu_headphone_24',
                 local(context).feedback,
                 onTap: () {
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (context) {
-                      return FeedbackPage();
-                    },
-                  );
+                  context.read<ProfileProvider>().didPressedFeedback(context);
                 },
               ),
               initCell(
                 'menu_mail_24',
                 local(context).inbox,
-                onTap: () => Get.to(InboxPage()),
+                onTap: () {
+                  context.read<ProfileProvider>().didPressedInbox();
+                },
               ),
               initCell(
                 'menu_gear_24',
-                'Settings',
-                onTap: () => Get.to(SettingPage()),
+                local(context).settings,
+                onTap: () {
+                  context.read<ProfileProvider>().didPressedSetting();
+                },
               ),
               initCell(
                 'menu_info_24',
                 local(context).version_info,
-                description: 'V1.0.0',
-                onTap: () => Get.to(VersionInfoPage()),
+                description: 'V$APP_VERSION',
+                onTap: () {
+                  context.read<ProfileProvider>().didPressedVersionInfo();
+                },
               ),
             ],
           ),

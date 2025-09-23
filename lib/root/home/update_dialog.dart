@@ -4,6 +4,7 @@ import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
@@ -47,8 +48,7 @@ class UpdateDialogState extends State<UpdateDialog> {
                 Positioned(
                   left: 16,
                   child: GradientText(
-                    'New Version\nAvailable',
-                    // style: interStyle(w700, 28),
+                    local(context).upgrade_title,
                     style: TextStyle(
                       fontWeight: w800,
                       fontSize: 28,
@@ -123,10 +123,14 @@ class UpdateDialogState extends State<UpdateDialog> {
     return isForceUpdate
         ? Row(
             children: [
-              initBtton('Quit', style: 1, onTap: () => exit(1)), // 關閉 App
+              initBtton(
+                local(context).quit,
+                style: 1,
+                onTap: () => exit(1),
+              ), // 關閉 App
               16.widthSpace(),
               initBtton(
-                'Update Now',
+                local(context).upgrade_now,
                 onTap: () {
                   setState(() {
                     isForceUpdate = false;
@@ -136,7 +140,7 @@ class UpdateDialogState extends State<UpdateDialog> {
             ],
           )
         : initBtton(
-            'Updated Now',
+            local(context).upgrade_now,
             onTap: () {
               Get.back();
             },

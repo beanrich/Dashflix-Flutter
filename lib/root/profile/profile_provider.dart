@@ -1,0 +1,98 @@
+import 'package:dashflix/root/profile/feedback_page.dart';
+import 'package:dashflix/root/profile/feedback_provider.dart';
+import 'package:dashflix/root/profile/inbox_page.dart';
+import 'package:dashflix/root/profile/inbox_provider.dart';
+import 'package:dashflix/root/profile/my_account_page.dart';
+import 'package:dashflix/root/profile/my_account_provider.dart';
+import 'package:dashflix/root/profile/my_list_page.dart';
+import 'package:dashflix/root/profile/setting_page.dart';
+import 'package:dashflix/root/profile/setting_provider.dart';
+import 'package:dashflix/root/profile/signin_page.dart';
+import 'package:dashflix/root/profile/version_info_page.dart';
+import 'package:dashflix/root/profile/watch_history_page.dart';
+import 'package:dashflix/root/profile/watch_history_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get_core/get_core.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:provider/provider.dart';
+
+class ProfileProvider extends ChangeNotifier {
+  //
+  // 已切換到當前分頁
+  void didSwitchToCurrentTab() {
+    print('load data');
+  }
+
+  // 點擊: 登錄
+  void didPressedSignIn() {
+    Get.to(SignInPage());
+  }
+
+  // 點擊: 個人信息
+  void didPressedDetail() {
+    Get.to(
+      ChangeNotifierProvider(
+        create: (_) => MyAccountProvider(),
+        child: MyAccountPage(),
+      ),
+    );
+  }
+
+  // 點擊: 充值
+  void didPressedTopUp() {}
+
+  // 點擊: 觀影歷史
+  void didPressedWatchHistory() {
+    Get.to(
+      ChangeNotifierProvider(
+        create: (context) => WatchHistoryProvider(),
+        child: WatchHistoryPage(),
+      ),
+    );
+  }
+
+  // 點擊: 我的清單
+  void didPressedMyList() {
+    Get.to(MyListPage());
+  }
+
+  // 點擊: 反饋
+  void didPressedFeedback(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return ChangeNotifierProvider(
+          create: (_) => FeedbackProvider(),
+          child: FeedbackPage(),
+        );
+      },
+    );
+  }
+
+  // 點擊: 郵箱
+  void didPressedInbox() {
+    Get.to(
+      ChangeNotifierProvider(
+        create: (_) => InboxProvider(),
+        child: InboxPage(),
+      ),
+    );
+  }
+
+  // 點擊: 設置
+  void didPressedSetting() {
+    Get.to(
+      ChangeNotifierProvider(
+        create: (_) => SettingProvider(),
+        child: SettingPage(),
+      ),
+    );
+  }
+
+  // 點擊: 版本訊息
+  void didPressedVersionInfo() {
+    Get.to(VersionInfoPage());
+  }
+}

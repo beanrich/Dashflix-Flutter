@@ -1,17 +1,13 @@
-import 'dart:io';
-
-import 'package:dashflix/manager/news_manager.dart';
-import 'package:dashflix/root/profile/delete_account_page.dart';
-import 'package:dashflix/root/profile/sdfowo.dart';
-import 'package:dashflix/root/profile/simple_web_page.dart';
+import 'package:dashflix/root/profile/background_top_image.dart';
+import 'package:dashflix/root/profile/setting_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:open_settings_plus/core/open_settings_plus.dart';
+import 'package:provider/provider.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
@@ -20,9 +16,20 @@ class SettingPage extends StatefulWidget {
   SettingPageState createState() => SettingPageState();
 }
 
-class SettingPageState extends State<SettingPage> {
-  bool isEnableNotification = false;
-  double cacheSize = 3900000;
+class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
+    // 當 App 回到前景: 檢查推播設置是否已發生改變
+    if (state == AppLifecycleState.resumed) {
+      context.read<SettingProvider>().appDidAppear();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +44,7 @@ class SettingPageState extends State<SettingPage> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 12),
                 child: DigiPlusNavigationBar(
-                  'Setting',
+                  local(context).settings,
                   showBack: true,
                   titleTextAlign: TextAlign.center,
                   // rightWidget: GestureDetector(
@@ -57,59 +64,43 @@ class SettingPageState extends State<SettingPage> {
                 shrinkWrap: true,
                 children: [
                   initCell(
-                    'Privacy Policy',
+                    local(context).privacy_policy,
                     style: 0,
                     onTap: () {
-                      Get.to(
-                        SimpleWebPage(
-                          'Privacy Policy',
-                          content: newsPrivacyPolicy.n_content,
-                        ),
-                      );
+                      context.read<SettingProvider>().didPressedPrivacyPolicy();
                     },
                   ),
                   initCell(
-                    'User Agreement',
+                    local(context).user_agreement,
                     style: 0,
                     onTap: () {
-                      Get.to(
-                        SimpleWebPage(
-                          'Privacy Policy',
-                          content: newsUserAgreement.n_content,
-                        ),
-                      );
+                      context.read<SettingProvider>().didPressedUserAgreement();
                     },
                   ),
                   initCell(
-                    'Feedback',
+                    local(context).feedback,
                     style: 2,
                     onTap: () {
-                      setState(() {
-                        cacheSize = 0;
-                      });
+                      context.read<SettingProvider>().didPressedFeedback();
                     },
                   ),
                   initCell(
-                    'Delete Account',
+                    local(context).delete_account,
                     style: 0,
                     onTap: () {
-                      Get.to(DeleteAccountPage());
+                      context.read<SettingProvider>().didPressedDeleteAccount();
                     },
                   ),
                   initCell(
-                    'Enable Push Notifications',
+                    local(context).enable_push_notifications,
                     style: 1,
-                    switchValue: isEnableNotification,
+                    switchValue: context
+                        .watch<SettingProvider>()
+                        .isEnableNotification,
                     onTap: () {
-                      // 防呆: 已啟用通知的就不再跳轉
-                      if (isEnableNotification) return;
-
-                      // 開啟通知中心
-                      if (Platform.isAndroid) {
-                        OpenSettingsPlusAndroid().notification();
-                      } else if (Platform.isIOS) {
-                        OpenSettingsPlusIOS().settings();
-                      }
+                      context
+                          .read<SettingProvider>()
+                          .didPressedPushNotification();
                     },
                   ),
                 ],
@@ -171,7 +162,7 @@ class SettingPageState extends State<SettingPage> {
                         ),
                       ),
                       alignment: Alignment.center,
-                      child: Text('Clear', style: inter400_14),
+                      child: Text(local(context).clear, style: inter400_14),
                     ),
                   ),
                 ],
@@ -184,6 +175,8 @@ class SettingPageState extends State<SettingPage> {
 
   // 格式化輸出: 緩存大小
   String formatCacheSizeString() {
+    var cacheSize = context.read<SettingProvider>().cacheSize;
+
     return cacheSize == 0
         ? ''
         : NumberFormat.compactCurrency(

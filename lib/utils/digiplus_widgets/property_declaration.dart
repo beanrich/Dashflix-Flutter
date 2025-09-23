@@ -1,4 +1,5 @@
 import 'package:dashflix/utils/colors.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 
 // App 版權宣告
@@ -22,7 +23,7 @@ class DigiPlusPropertyDeclaration extends StatelessWidget {
             ),
           ),
           Text(
-            '@Dashflix all rights reserved',
+            '@Dashflix ${local(context).all_rights_reserved}',
             style: TextStyle(color: COLOR_ACCENT, fontSize: 10),
           ),
           // SizedBox(height: 36),

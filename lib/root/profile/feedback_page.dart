@@ -1,14 +1,14 @@
+import 'package:dashflix/root/profile/feedback_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/color_border_button.dart';
 import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:open_mail/open_mail.dart';
-import 'package:open_mail_launcher/open_mail_launcher.dart' as MailLauncher;
+import 'package:provider/provider.dart';
 
 class FeedbackPage extends StatelessWidget {
   FeedbackPage({super.key});
@@ -32,7 +32,7 @@ class FeedbackPage extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Feedback', style: inter700_20),
+                    Text(local(context).feedback, style: inter700_20),
                     Size32Button(
                       assets: 'assets/images/utils/icon_close.png',
                       onTap: () => Get.back(),
@@ -44,7 +44,7 @@ class FeedbackPage extends StatelessWidget {
 
               //
               GradientText(
-                'WE WANT TO HEAR\nFROM YOU!!!',
+                local(context).feedback_tip1,
                 style: interStyle(w900, 24),
                 gradient: LinearGradient(
                   colors: [
@@ -60,7 +60,7 @@ class FeedbackPage extends StatelessWidget {
 
               24.heightSpace(),
               Text(
-                'If you have any questions or comments\n about our app, please write to us at',
+                local(context).feedback_tip2,
                 style: grayTextStyle,
                 textAlign: TextAlign.center,
               ),
@@ -71,7 +71,9 @@ class FeedbackPage extends StatelessWidget {
                 child: ColorBorderButton(
                   'dashflix@spicychiliti.com',
                   titleTextStyle: inter400_14,
-                  onTap: () => didPressedMail(context),
+                  onTap: () {
+                    context.read<FeedbackProvider>().didPressedMail(context);
+                  },
                 ),
               ),
               16.heightSpace(),
@@ -87,7 +89,7 @@ class FeedbackPage extends StatelessWidget {
                       ),
                     ),
                     12.widthSpace(),
-                    Text('OR', style: inter500_12),
+                    Text(local(context).or, style: inter500_12),
                     12.widthSpace(),
                     Expanded(
                       child: Container(
@@ -101,7 +103,7 @@ class FeedbackPage extends StatelessWidget {
               16.heightSpace(),
               GestureDetector(
                 onTap: () {
-                  print('did pressed facebook');
+                  context.read<FeedbackProvider>().didPressedFacebookFanClub();
                 },
                 child: SizedBox(
                   width: 256,
@@ -128,65 +130,12 @@ class FeedbackPage extends StatelessWidget {
                 ),
               ),
               24.heightSpace(),
-              Text(
-                'We will respond as soon as possible.',
-                style: grayTextStyle,
-              ),
+              Text(local(context).feedback_tip3, style: grayTextStyle),
               50.heightSpace(),
             ],
           ),
         ),
       ],
-    );
-  }
-
-  // 點擊: 郵箱
-  void didPressedMail(BuildContext context) async {
-    // 嘗試拉起郵箱軟件
-    var result = await OpenMail.openMailApp();
-
-    // 異常: context 未掛載
-    if (!context.mounted) {
-      Fluttertoast.showToast(msg: 'Launch mail apps failed!');
-      return;
-    }
-
-    // 異常: 沒有安裝任何郵箱軟件
-    if (!result.didOpen && !result.canOpen) {
-      showNoMailAppsDialog(context);
-      return;
-    }
-
-    // 異常: 安裝了多個郵箱軟件
-    if (!result.didOpen && result.canOpen) {
-      showDialog(
-        context: context,
-        builder: (_) {
-          return MailLauncher.MailAppPickerDialog(
-            mailApps: result.options as List<MailLauncher.MailApp>,
-          );
-        },
-      );
-    }
-  }
-
-  void showNoMailAppsDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text("No Mail Apps Found"),
-          content: Text("There are no email apps installed on your device."),
-          actions: [
-            TextButton(
-              child: Text("OK"),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
-          ],
-        );
-      },
     );
   }
 

@@ -1,24 +1,18 @@
+import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/root/short/short_page.dart';
 import 'package:flutter/material.dart';
 
 import 'package:dashflix/root/home/home_page.dart';
-import 'package:dashflix/root/profile/profile.dart';
+import 'package:dashflix/root/profile/profile_page.dart';
 import 'package:dashflix/root/store/store_page.dart';
 import 'package:dashflix/root/reward/reward.dart';
 import 'package:dashflix/root/test/test.dart';
 import 'package:dashflix/utils/utils.dart';
+import 'package:provider/provider.dart';
 
-class RootPage extends StatefulWidget {
-  const RootPage({super.key});
-
-  @override
-  RootPageState createState() => RootPageState();
-}
-
-class RootPageState extends State<RootPage> {
-  bool didInit = false;
-  int pageIndex = 0;
+class RootPage extends StatelessWidget {
+  RootPage({super.key});
 
   final icons = [
     'navigation_bar_home',
@@ -38,14 +32,9 @@ class RootPageState extends State<RootPage> {
   ];
 
   @override
-  void initState() {
-    super.initState();
-
-    // Nothing
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final pageIndex = context.watch<RootProvider>().pageIndex;
+
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: pages.elementAt(pageIndex),
@@ -80,25 +69,19 @@ class RootPageState extends State<RootPage> {
           BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Test'),
         ],
         currentIndex: pageIndex,
-        onTap: didPressedAt,
+        onTap: (index) => context.read<RootProvider>().didPressedAt(index),
       ),
     );
   }
 
+  // 讀取: 底部導航列的圖片
   Widget loadImage(String name, bool isSelected) {
-    String suffix = isSelected ? '_purple.png' : '_grey.png';
+    String suffix = isSelected ? 'purple' : 'grey';
 
     return Image.asset(
-      'assets/images/navigation_bar/$name$suffix',
+      'assets/images/navigation_bar/${name}_$suffix.png',
       width: 26,
       height: 26,
     );
-  }
-
-  // 點擊: 底部分頁
-  void didPressedAt(int index) {
-    setState(() {
-      pageIndex = index;
-    });
   }
 }

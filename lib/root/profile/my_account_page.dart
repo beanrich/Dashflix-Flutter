@@ -1,14 +1,13 @@
-import 'dart:io';
-
 import 'package:dashflix/root/profile/dialog/activation_code_dialog.dart';
+import 'package:dashflix/root/profile/my_account_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
-import 'package:dashflix/utils/utils.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/instance_manager.dart';
+import 'package:provider/provider.dart';
 
 class MyAccountPage extends StatelessWidget {
   const MyAccountPage({super.key});
@@ -23,7 +22,7 @@ class MyAccountPage extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             DigiPlusNavigationBar(
-              'My Account',
+              local(context).my_account,
               showBack: true,
               rightWidget: GestureDetector(
                 onTap: () {
@@ -70,7 +69,7 @@ class MyAccountPage extends StatelessWidget {
             //
             GestureDetector(
               onTap: () {
-                print('TOP UP');
+                context.read<MyAccountProvider>().didPressedTopUp();
               },
               child: Container(
                 height: 40,
@@ -79,7 +78,7 @@ class MyAccountPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 alignment: Alignment.center,
-                child: Text('TOP UP', style: inter700_16),
+                child: Text(local(context).top_up, style: inter700_16),
               ),
             ),
             24.heightSpace(),
@@ -89,25 +88,29 @@ class MyAccountPage extends StatelessWidget {
                 initCell(
                   'Top-up History',
                   onTap: () {
-                    print(100);
+                    context.read<MyAccountProvider>().didPressedTopUpHistory();
                   },
                 ),
                 initCell(
                   'EP Unlock History',
                   onTap: () {
-                    print(200);
+                    context
+                        .read<MyAccountProvider>()
+                        .didPressedDramaUnlockHistory();
                   },
                 ),
                 initCell(
                   'Auto Unlock History',
                   onTap: () {
-                    print(300);
+                    context
+                        .read<MyAccountProvider>()
+                        .didPressedAutoLockHistory();
                   },
                 ),
                 initCell(
                   'Bonus Acquisition History',
                   onTap: () {
-                    print(400);
+                    context.read<MyAccountProvider>().didPressedBonusHistory();
                   },
                 ),
               ],

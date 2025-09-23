@@ -42,10 +42,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'Logout';
 
   @override
-  String get user_agreement_tip1 =>
-      'If you continue, we will assume you have read and agreed to the User Agreement and Privacy Policy';
-
-  @override
   String get settings => 'Settings';
 
   @override
@@ -83,21 +79,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get my_account => 'My Account';
-
-  @override
-  String get unlock_all_series => 'Unlock All Series';
-
-  @override
-  String get find_your_perfect_plan => 'Find Your Perfect Plan';
-
-  @override
-  String get auto_renew_cancel_anytime => 'Auto renew. Cancel anytime';
-
-  @override
-  String get remark_general => '這是註解: 通用套餐相關';
-
-  @override
-  String get remark_home => '這是註解: 以下為首頁相關';
 
   @override
   String get package_tip1 =>
@@ -149,4 +130,158 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get update_tip1 => 'Your Dashflix is the latest version';
+
+  @override
+  String get go_on => 'Go On';
+
+  @override
+  String get visitor => 'Guest';
+
+  @override
+  String get bonus => 'Bonus';
+
+  @override
+  String get results => 'Results';
+
+  @override
+  String get feedback_tip1 => 'WE WANT TO HEAR\nFROM YOU!!!';
+
+  @override
+  String get feedback_tip2 =>
+      'If you have any questions or comments\n about our app, please write to us at';
+
+  @override
+  String get feedback_tip3 => 'We will respond as soon as possible.';
+
+  @override
+  String get or => 'OR';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get delete_account => 'Delete Account';
+
+  @override
+  String get enable_push_notifications => 'Enable Push Notifications';
+
+  @override
+  String get my_plan => 'My Play';
+
+  @override
+  String get store_tip1 => 'Unlock All Series!';
+
+  @override
+  String get store_tip2 => 'Find Your Perfect Plan';
+
+  @override
+  String get store_tip3 => 'Auto renew, Cancel anytime';
+
+  @override
+  String get store_tip4 =>
+      'To change plans, cancel your current subscription in the Google Play first.';
+
+  @override
+  String get weekly_pass => 'Weekly Pass';
+
+  @override
+  String get monthly_pass => 'Monthly Pass';
+
+  @override
+  String get annual_pass => 'Annual Pass';
+
+  @override
+  String get renewal_data_at => 'Renewal Date';
+
+  @override
+  String get information => 'Information';
+
+  @override
+  String get congratulations => 'Congratulations!';
+
+  @override
+  String get subscription_success_tip =>
+      'You successfully purchased the MONTHLY PASS.\n\nThe renewal date will be on';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get episodes => 'Episodes';
+
+  @override
+  String watch_all_n_episodes(int count) {
+    return 'Watch All $count episodes';
+  }
+
+  @override
+  String get more_like_this => 'More Like This';
+
+  @override
+  String episode_n_unlock_price(int count) {
+    return 'Episode $count unlock price';
+  }
+
+  @override
+  String get your_bonus => 'Your Bonus';
+
+  @override
+  String get unlock_now => 'Unlock Now';
+
+  @override
+  String get unlock_episode_tip1 =>
+      'Dashflix will prioritize using bonuses to unlock episodes.';
+
+  @override
+  String get unlock_episode_tip2 => 'Unlock the next episode automatically';
+
+  @override
+  String unlock_episode_tip3(int ad_count, int unlock_count) {
+    return 'Watch $ad_count Ads and unlock $unlock_count Episodes';
+  }
+
+  @override
+  String get search_tip => 'Search Drama, Actor...';
+
+  @override
+  String get activation_code => 'Activation Code';
+
+  @override
+  String get activation_code_tip => 'Please enter the activation code';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get quit => 'Quit';
+
+  @override
+  String get upgrade_title => 'New Version\nAvailable';
+
+  @override
+  String get upgrade_now => 'Update Now';
+
+  @override
+  String get continue_with_facebook => 'Continue With Facebook';
+
+  @override
+  String get continue_with_apple => 'Continue With Apple';
+
+  @override
+  String get continue_with_google => 'Continue With Google';
+
+  @override
+  String get pull_down_refresh => 'Pull Down Refresh';
+
+  @override
+  String get refreshing => 'Refreshing';
+
+  @override
+  String get release_to_refresh => 'Release To Refresh';
+
+  @override
+  String get refresh_completed => 'Refresh Completed!';
+
+  @override
+  String get loading => 'Loading';
 }
