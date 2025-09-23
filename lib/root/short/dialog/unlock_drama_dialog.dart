@@ -10,7 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
 class UnlockDramaDialog extends StatefulWidget {
-  const UnlockDramaDialog({super.key});
+  int index;
+
+  UnlockDramaDialog({super.key, required this.index});
 
   @override
   UnlockDramaDialogState createState() => UnlockDramaDialogState();
@@ -56,7 +58,9 @@ class UnlockDramaDialogState extends State<UnlockDramaDialog> {
                           Row(
                             children: [
                               Text(
-                                local(context).episode_n_unlock_price(6),
+                                local(
+                                  context,
+                                ).episode_n_unlock_price(widget.index),
                                 style: inter400_16_50,
                               ),
                               7.widthSpace(),
@@ -126,7 +130,6 @@ class UnlockDramaDialogState extends State<UnlockDramaDialog> {
                       ),
                       20.heightSpace(),
                       Container(
-                        height: 14,
                         padding: EdgeInsets.symmetric(horizontal: 36),
                         child: Row(
                           children: [

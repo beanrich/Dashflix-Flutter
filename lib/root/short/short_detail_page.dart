@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/root/short/dialog/drama_detail_dialog.dart';
 import 'package:dashflix/root/short/dialog/episodes_dialog.dart';
 import 'package:dashflix/root/short/dialog/unlock_drama_dialog.dart';
+import 'package:dashflix/root/short/digiPlus_network_image.dart';
 import 'package:dashflix/root/short/playback_progress_bar.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
@@ -85,6 +85,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color(0xFF4E4E4E),
       body: Stack(
         children: [
           // 數據列表
@@ -110,6 +111,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
               child: DigiPlusNavigationBar(
                 'EP ${currentIndex + 1}/256',
                 showBack: true,
+                isEnabled: visController.value <= 0.0,
               ),
             ),
           ),
@@ -126,10 +128,12 @@ class ShortDetailPageState extends State<ShortDetailPage>
       children: [
         // 視頻封面
         Positioned.fill(
-          child: CachedNetworkImage(
-            imageUrl:
-                'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
-            fit: BoxFit.cover,
+          child: Container(
+            color: Color(0xFF4E4E4E),
+            child: DigiplusNetworkImage(
+              'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
+              fit: BoxFit.contain,
+            ),
           ),
         ),
 
@@ -256,6 +260,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
         child: PlaybackProgressBar(
           currentSeconds: 34,
           totalSeconds: 500,
+          isEnabled: visController.value <= 0.0,
           didStartDrag: () {
             stopAutoHideControl();
           },
@@ -303,6 +308,10 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   // 點擊: 影集詳情
   void didPressedDetail() {
+    print(visController.value);
+    // 防呆: 避免控制層在隱藏狀態下被點擊
+    if (visController.value >= 1.0) return;
+
     stopAutoHideControl();
     showModalBottomSheet(
       context: context,
@@ -320,6 +329,9 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   // 點擊: 影集列表
   void didPressedList(List<int> items) {
+    // 防呆: 避免控制層在隱藏狀態下被點擊
+    if (visController.value >= 1.0) return;
+
     stopAutoHideControl();
     showModalBottomSheet(
       context: context,
@@ -341,6 +353,9 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   // 點擊: 解鎖成功
   void didPressedUnlockSuccessed() {
+    // 防呆: 避免控制層在隱藏狀態下被點擊
+    if (visController.value >= 1.0) return;
+
     stopAutoHideControl();
     showModalBottomSheet(
       context: context,
@@ -348,6 +363,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
       backgroundColor: Colors.transparent,
       builder: (_) {
         return UnlockDramaDialog(
+          index: currentIndex + 1,
           // statusBarHeight: MediaQuery.of(context).padding.top,
         );
       },

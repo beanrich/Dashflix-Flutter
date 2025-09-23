@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 class Size32Button extends StatelessWidget {
-  String assets;
-  Widget? child;
-  Function()? onTap;
+  final String assets;
+  final Widget? child;
+  final Function()? onTap;
 
-  Size32Button({super.key, this.assets = '', this.child, this.onTap});
+  const Size32Button({super.key, this.assets = '', this.child, this.onTap});
 
   @override
   Widget build(BuildContext context) {

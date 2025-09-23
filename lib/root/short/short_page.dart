@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dashflix/root/short/digiPlus_network_image.dart';
 import 'package:dashflix/root/short/short_provider.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -9,7 +9,7 @@ import 'package:provider/provider.dart';
 class StortPage extends StatelessWidget {
   StortPage({super.key});
 
-  var pageController = PageController();
+  final PageController pageController = PageController();
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +33,12 @@ class StortPage extends StatelessWidget {
     return Stack(
       children: [
         Positioned.fill(
-          child: CachedNetworkImage(
-            imageUrl:
-                'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
-            fit: BoxFit.cover,
+          child: Container(
+            color: Color(0xFF4E4E4E),
+            child: DigiplusNetworkImage(
+              'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
+              fit: BoxFit.contain,
+            ),
           ),
         ),
 

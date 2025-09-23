@@ -3,7 +3,6 @@ import 'package:dashflix/root/profile/delete_account_page.dart';
 import 'package:dashflix/root/profile/feedback_page.dart';
 import 'package:dashflix/root/profile/feedback_provider.dart';
 import 'package:dashflix/root/profile/simple_web_page.dart';
-import 'package:dashflix/root/profile/user_agreement_page.dart';
 import 'package:dashflix/utils/color_border_button.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
@@ -11,7 +10,6 @@ import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/instance_manager.dart';
 import 'package:provider/provider.dart';
 
 class AccountSettingPage extends StatefulWidget {

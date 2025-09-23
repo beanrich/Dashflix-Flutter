@@ -7,12 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
 class EpisodesDialog extends StatefulWidget {
-  List<int> items = []; // 影集數據
-  int currentIndex; // 當前集數索引
-  int pageSize; // 每頁展示的影集數量, 預設 30
-  Function(int index)? didPressedAt;
+  final List<int> items; // 影集數據
+  final int currentIndex; // 當前集數索引
+  final int pageSize; // 每頁展示的影集數量, 預設 30
+  final Function(int index)? didPressedAt;
 
-  EpisodesDialog(
+  const EpisodesDialog(
     this.items, {
     super.key,
     this.currentIndex = 0,
@@ -25,6 +25,7 @@ class EpisodesDialog extends StatefulWidget {
 }
 
 class EpisodesDialogState extends State<EpisodesDialog> {
+  int currentIndex = 0;
   int lockIndex = 15;
   int pageIndex = 0; // 頁面索引
   int pageSize = 0; // 每頁展示的影集數量, 等同於 widget.pageSize
@@ -33,7 +34,8 @@ class EpisodesDialogState extends State<EpisodesDialog> {
   void initState() {
     super.initState();
 
-    pageIndex = (widget.currentIndex / widget.pageSize).floor();
+    currentIndex = widget.currentIndex;
+    pageIndex = (currentIndex / widget.pageSize).floor();
     pageSize = widget.pageSize;
   }
 
@@ -176,7 +178,7 @@ class EpisodesDialogState extends State<EpisodesDialog> {
 
           return initCell(
             mediaIndex,
-            isViewed: mediaIndex < widget.currentIndex,
+            isViewed: mediaIndex < currentIndex,
             isLock: mediaIndex >= lockIndex,
           );
         },
@@ -192,7 +194,7 @@ class EpisodesDialogState extends State<EpisodesDialog> {
 
         //
         setState(() {
-          widget.currentIndex = index;
+          currentIndex = index;
         });
 
         // 回調
@@ -214,7 +216,7 @@ class EpisodesDialogState extends State<EpisodesDialog> {
                 borderRadius: BorderRadius.circular(8),
               ),
               alignment: Alignment.center,
-              child: index == widget.currentIndex
+              child: index == currentIndex
                   ? Container(
                       width: 18,
                       height: 18,

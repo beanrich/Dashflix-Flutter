@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 
 // 彩色邊框按鈕
 class ColorBorderButton extends StatefulWidget {
-  String title;
-  TextStyle? titleTextStyle; // 標題文字風格, 預設 inter700_16
-  bool isEnabled = true;
-  Function()? onTap;
+  final String title;
+  final TextStyle? titleTextStyle; // 標題文字風格, 預設 inter700_16
+  final bool isEnabled;
+  final Function()? onTap;
 
-  ColorBorderButton(
+  const ColorBorderButton(
     this.title, {
     super.key,
     this.isEnabled = true,

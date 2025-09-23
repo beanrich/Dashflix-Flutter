@@ -1,12 +1,12 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dashflix/root/short/digiPlus_network_image.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:flutter/material.dart';
 
 class ScrollBannerWidget extends StatefulWidget {
-  List<int> items = [];
-  int currentIndex = 0; // 當前索引
+  final List<int> items;
+  final int currentIndex; // 當前索引
 
-  ScrollBannerWidget(this.items, {super.key, this.currentIndex = 0});
+  const ScrollBannerWidget(this.items, {super.key, this.currentIndex = 0});
 
   @override
   ScrollBannerWidgetState createState() => ScrollBannerWidgetState();
@@ -68,15 +68,11 @@ class ScrollBannerWidgetState extends State<ScrollBannerWidget> {
             left: index == 0 ? 0 : 5,
             right: index == 2 ? 0 : 5,
           ),
-          decoration: BoxDecoration(
-            color: Colors.amber.withAlpha(80 * (1 + index)),
-            borderRadius: BorderRadius.circular(20),
-          ),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
           clipBehavior: Clip.hardEdge,
-          child: CachedNetworkImage(
-            imageUrl:
-                'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1458152028i/27282454.jpg',
-            fit: BoxFit.cover,
+          child: DigiplusNetworkImage(
+            'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1458152028i/27282454.jpg',
+            placeholder: 'assets/images/utils/placeholder_horizontal_large.png',
           ),
         ),
       ),

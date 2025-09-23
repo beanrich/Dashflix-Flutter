@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 class DigiplusCheckBox extends StatefulWidget {
-  double boxSize; // 框尺寸, 預設 24x24
-  double symbolkSize; //
-  bool isSelected = false;
-  Function(bool value)? didPressed;
+  final double boxSize; // 框尺寸, 預設 24x24
+  final double symbolkSize; //
+  final bool isSelected;
+  final Function(bool value)? didPressed;
 
-  DigiplusCheckBox({
+  const DigiplusCheckBox({
     super.key,
     this.boxSize = 24,
     this.symbolkSize = 16,

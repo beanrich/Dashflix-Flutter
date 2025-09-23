@@ -1,9 +1,9 @@
 import 'dart:ui';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dashflix/root/home/home_channel.dart';
 import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/home/search_page.dart';
+import 'package:dashflix/root/short/digiPlus_network_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/extension/int.dart';
@@ -189,14 +189,11 @@ class HomePage extends StatelessWidget {
                   width: 47,
                   height: 60,
                   decoration: BoxDecoration(
-                    color: Colors.blue,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   clipBehavior: Clip.hardEdge,
-                  child: CachedNetworkImage(
-                    imageUrl:
-                        'https://deslivresdeslivres.wordpress.com/wp-content/uploads/2016/02/zootopia.jpg',
-                    fit: BoxFit.cover,
+                  child: DigiplusNetworkImage(
+                    'https://deslivresdeslivres.wordpress.com/wp-content/uploads/2016/02/zootopia.jpg',
                   ),
                 ),
                 12.widthSpace(),

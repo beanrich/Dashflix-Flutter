@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:dashflix/root/home/drama_cover.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
@@ -9,13 +7,12 @@ import 'package:dashflix/utils/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/utils.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class DramaDetailDialog extends StatefulWidget {
-  double statusBarHeight;
+  final double statusBarHeight;
 
-  DramaDetailDialog({super.key, required this.statusBarHeight});
+  const DramaDetailDialog({super.key, required this.statusBarHeight});
 
   @override
   DramaDetailDialogState createState() => DramaDetailDialogState();

@@ -13,6 +13,13 @@ import 'package:provider/provider.dart';
 class FeedbackPage extends StatelessWidget {
   FeedbackPage({super.key});
 
+  final TextStyle grayTextStyle = TextStyle(
+    fontFamily: 'Inter',
+    fontWeight: FontWeight.w500,
+    fontSize: 14,
+    color: Colors.white.withAlpha(128),
+  );
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -79,7 +86,6 @@ class FeedbackPage extends StatelessWidget {
               16.heightSpace(),
               SizedBox(
                 width: 256,
-                height: 14,
                 child: Row(
                   children: [
                     Expanded(
@@ -138,11 +144,4 @@ class FeedbackPage extends StatelessWidget {
       ],
     );
   }
-
-  TextStyle grayTextStyle = TextStyle(
-    fontFamily: 'Inter',
-    fontWeight: FontWeight.w500,
-    fontSize: 14,
-    color: Colors.white.withAlpha(128),
-  );
 }

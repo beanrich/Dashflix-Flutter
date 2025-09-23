@@ -4,19 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class DigiPlusNavigationBar extends StatelessWidget {
-  String title;
-  bool? showBack = false;
-  bool? showRightClose = false;
-  TextAlign titleTextAlign = TextAlign.left;
-  Widget? rightWidget;
+  final String title;
+  final bool showBack;
+  final bool? showRightClose;
+  final TextAlign titleTextAlign;
+  final Widget? rightWidget;
+  final bool isEnabled;
 
-  DigiPlusNavigationBar(
+  const DigiPlusNavigationBar(
     this.title, {
     super.key,
-    this.showBack,
-    this.showRightClose,
+    this.showBack = false,
+    this.showRightClose = false,
     this.titleTextAlign = TextAlign.left,
     this.rightWidget,
+    this.isEnabled = true,
   });
 
   @override
@@ -92,7 +94,11 @@ class DigiPlusNavigationBar extends StatelessWidget {
       children: [
         Size32Button(
           assets: 'assets/images/utils/icon_left_arrow_24.png',
-          onTap: () => Get.back(),
+          onTap: () {
+            if (isEnabled) {
+              Get.back();
+            }
+          },
         ),
         16.widthSpace(),
       ],

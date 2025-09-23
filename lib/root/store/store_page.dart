@@ -15,7 +15,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 class StorePage extends StatelessWidget {
   StorePage({super.key});
 
-  var refreshController = RefreshController();
+  final RefreshController refreshController = RefreshController();
 
   @override
   Widget build(BuildContext context) {

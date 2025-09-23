@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 class PlaybackProgressBar extends StatefulWidget {
   int currentSeconds;
   int totalSeconds;
+  bool isEnabled;
   Function()? didStartDrag; // 已開始拖動進度條
   Function(int seconds)? didFinishedDrag; // 已結束拖動進度條
 
@@ -14,6 +15,7 @@ class PlaybackProgressBar extends StatefulWidget {
     super.key,
     this.currentSeconds = 0,
     this.totalSeconds = 0,
+    this.isEnabled = true,
     this.didStartDrag,
     this.didFinishedDrag,
   });
@@ -126,12 +128,15 @@ class PlaybackProgressBarState extends State<PlaybackProgressBar> {
                             ),
                             child: GestureDetector(
                               onHorizontalDragUpdate: (details) {
+                                if (!widget.isEnabled) return;
                                 didStartDrag(details);
                               },
                               onHorizontalDragCancel: () {
+                                if (!widget.isEnabled) return;
                                 didFinishedDrag();
                               },
                               onHorizontalDragEnd: (details) {
+                                if (!widget.isEnabled) return;
                                 didFinishedDrag(details: details);
                               },
                               child: Container(
