@@ -67,14 +67,18 @@ class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
                     local(context).privacy_policy,
                     style: 0,
                     onTap: () {
-                      context.read<SettingProvider>().didPressedPrivacyPolicy();
+                      context.read<SettingProvider>().didPressedPrivacyPolicy(
+                        context,
+                      );
                     },
                   ),
                   initCell(
                     local(context).user_agreement,
                     style: 0,
                     onTap: () {
-                      context.read<SettingProvider>().didPressedUserAgreement();
+                      context.read<SettingProvider>().didPressedUserAgreement(
+                        context,
+                      );
                     },
                   ),
                   initCell(
@@ -178,7 +182,7 @@ class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
     var cacheSize = context.read<SettingProvider>().cacheSize;
 
     return cacheSize == 0
-        ? ''
+        ? '0 M'
         : NumberFormat.compactCurrency(
             decimalDigits: cacheSize >= 1000 ? 2 : 0,
             symbol: '',

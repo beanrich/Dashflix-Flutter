@@ -19,7 +19,7 @@
     "inbox": "收件匣",
     "version_info": "版本信息",
     "top_up": "充值",
-    "details": "充值明細",
+    "details": "詳情",
     "guest": "訪客",
     "sign_in": "登入",
     "my_account": "我的帳號",
@@ -81,5 +81,8 @@
     "release_to_refresh": "釋放以刷新",
     "refresh_completed": "刷新完成!",
     "loading": "加載中",
-    "delete_account_tip": "同意協議"
+    "delete_account_tip": "同意協議",
+    "top_up_history": "充值紀錄",
+    "auto_unlock_history": "自動解鎖紀錄",
+    "bonus_acquisition_history": "獎金獲取紀錄"
 }

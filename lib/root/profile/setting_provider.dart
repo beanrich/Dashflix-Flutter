@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/root/profile/delete_account_page.dart';
 import 'package:dashflix/root/profile/simple_web_page.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:open_settings_plus/core/open_settings_plus.dart';
@@ -34,16 +35,22 @@ class SettingProvider extends ChangeNotifier {
   }
 
   // 點擊: 隱私政策
-  void didPressedPrivacyPolicy() {
+  void didPressedPrivacyPolicy(BuildContext context) {
     Get.to(
-      SimpleWebPage('Privacy Policy', content: newsPrivacyPolicy.n_content),
+      SimpleWebPage(
+        local(context).privacy_policy,
+        content: newsPrivacyPolicy.n_content,
+      ),
     );
   }
 
   // 點擊: 用戶協議
-  void didPressedUserAgreement() {
+  void didPressedUserAgreement(BuildContext context) {
     Get.to(
-      SimpleWebPage('Privacy Policy', content: newsUserAgreement.n_content),
+      SimpleWebPage(
+        local(context).user_agreement,
+        content: newsUserAgreement.n_content,
+      ),
     );
   }
 

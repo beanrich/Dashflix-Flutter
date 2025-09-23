@@ -29,7 +29,7 @@ class MyAccountPage extends StatelessWidget {
                   Get.bottomSheet(ActivationCodeDialog());
                 },
                 child: Text(
-                  'Activation Code',
+                  local(context).activation_code,
                   style: interStyle(w400, 14, color: Color(0xFFB27CFF)),
                 ),
               ),
@@ -86,13 +86,13 @@ class MyAccountPage extends StatelessWidget {
             Column(
               children: [
                 initCell(
-                  'Top-up History',
+                  local(context).top_up_history,
                   onTap: () {
                     context.read<MyAccountProvider>().didPressedTopUpHistory();
                   },
                 ),
                 initCell(
-                  'EP Unlock History',
+                  local(context).ep_unlock_history,
                   onTap: () {
                     context
                         .read<MyAccountProvider>()
@@ -100,7 +100,7 @@ class MyAccountPage extends StatelessWidget {
                   },
                 ),
                 initCell(
-                  'Auto Unlock History',
+                  local(context).auto_unlock_history,
                   onTap: () {
                     context
                         .read<MyAccountProvider>()
@@ -108,7 +108,7 @@ class MyAccountPage extends StatelessWidget {
                   },
                 ),
                 initCell(
-                  'Bonus Acquisition History',
+                  local(context).bonus_acquisition_history,
                   onTap: () {
                     context.read<MyAccountProvider>().didPressedBonusHistory();
                   },

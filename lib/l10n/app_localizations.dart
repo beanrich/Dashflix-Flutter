@@ -597,6 +597,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Consent Agreement'**
   String get delete_account_tip;
+
+  /// No description provided for @top_up_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-up History'**
+  String get top_up_history;
+
+  /// No description provided for @auto_unlock_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Unlock History'**
+  String get auto_unlock_history;
+
+  /// No description provided for @bonus_acquisition_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus Acquisition History'**
+  String get bonus_acquisition_history;
 }
 
 class _AppLocalizationsDelegate

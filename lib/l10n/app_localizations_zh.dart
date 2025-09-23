@@ -69,7 +69,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get top_up => '充值';
 
   @override
-  String get details => '充值明细';
+  String get details => '详情';
 
   @override
   String get guest => '访客';
@@ -262,6 +262,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get delete_account_tip => '同意协议';
+
+  @override
+  String get top_up_history => '充值纪录';
+
+  @override
+  String get auto_unlock_history => '自动解锁纪录';
+
+  @override
+  String get bonus_acquisition_history => '奖金获取纪录';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -329,7 +338,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get top_up => '充值';
 
   @override
-  String get details => '充值明细';
+  String get details => '详情';
 
   @override
   String get guest => '访客';
@@ -522,6 +531,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get delete_account_tip => '同意协议';
+
+  @override
+  String get top_up_history => '充值纪录';
+
+  @override
+  String get auto_unlock_history => '自动解锁纪录';
+
+  @override
+  String get bonus_acquisition_history => '奖金获取纪录';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -589,7 +607,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get top_up => '充值';
 
   @override
-  String get details => '充值明細';
+  String get details => '詳情';
 
   @override
   String get guest => '訪客';
@@ -782,4 +800,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get delete_account_tip => '同意協議';
+
+  @override
+  String get top_up_history => '充值紀錄';
+
+  @override
+  String get auto_unlock_history => '自動解鎖紀錄';
+
+  @override
+  String get bonus_acquisition_history => '獎金獲取紀錄';
 }

@@ -185,5 +185,11 @@
     "loading": "Loading",
     "@loading": {},
     "delete_account_tip": "Consent Agreement",
-    "@delete_account_tip": {}
+    "@delete_account_tip": {},
+    "top_up_history": "Top-up History",
+    "@top_up_history": {},
+    "auto_unlock_history": "Auto Unlock History",
+    "@auto_unlock_history": {},
+    "bonus_acquisition_history": "Bonus Acquisition History",
+    "@bonus_acquisition_history": {}
 }

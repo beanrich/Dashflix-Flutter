@@ -266,4 +266,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete_account_tip => 'Consent Agreement';
+
+  @override
+  String get top_up_history => 'Top-up History';
+
+  @override
+  String get auto_unlock_history => 'Auto Unlock History';
+
+  @override
+  String get bonus_acquisition_history => 'Bonus Acquisition History';
 }
