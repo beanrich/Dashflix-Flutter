@@ -452,6 +452,20 @@ class RewardPage extends StatelessWidget {
     );
   }
 
+  Widget _buildProgressConnectionLine({required bool isActive}) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Container(
+        height: 4,
+        width: 35,
+        decoration: BoxDecoration(
+          color: isActive ? const Color(0xFF10B981) : Colors.grey,
+          borderRadius: BorderRadius.circular(2),
+        ),
+      ),
+    );
+  }
+
   Widget _buildDailyWatchingRewardsTitle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -591,12 +605,16 @@ class RewardPage extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildProgressToken(20, true),
+              _buildProgressConnectionLine(isActive: true),
               _buildProgressToken(40, true),
+              _buildProgressConnectionLine(isActive: true),
               _buildProgressToken(60, false),
+              _buildProgressConnectionLine(isActive: true),
               _buildProgressToken(80, false),
+              _buildProgressConnectionLine(isActive: true),
               _buildProgressToken(100, false),
             ],
           ),
