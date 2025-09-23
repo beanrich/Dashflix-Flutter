@@ -48,7 +48,7 @@ class UpdateDialogState extends State<UpdateDialog> {
                 Positioned(
                   left: 16,
                   child: GradientText(
-                    local(context).upgrade_title,
+                    local(context).upgrade_tip1,
                     style: TextStyle(
                       fontWeight: w800,
                       fontSize: 28,

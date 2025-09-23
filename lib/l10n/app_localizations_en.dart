@@ -81,30 +81,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get my_account => 'My Account';
 
   @override
-  String get package_tip1 =>
-      'To secure your digital assets on Dashflix, we advise purchasing coins while logged in with your FB or Google account.';
-
-  @override
-  String get package_tip2 =>
-      'After successful subscription, you can watch all episodes for free during the subscription period.';
-
-  @override
-  String get package_tip3 =>
-      'During the subscription period, you will have unlimited access to all the series on Dashflix.';
-
-  @override
-  String get package_tip4 =>
-      'The subscription fee will be automatically deducted from the selected payment channel at the beginning of each subscription period, Your subscription will automatically renew for the same plan at the same priceuntil you cancel it in the Apple store.';
-
-  @override
-  String get package_tip5 =>
-      'If you need to cancel your subscription, please go to[Apple store]/[Account]/[Payment &Subscription]/[Subscription] to cancel your subscription at least 24 hours before the end of the current subscription period.';
-
-  @override
-  String get package_tip6 =>
-      'If you have any other questions, please go to[Profile]/[Feedback] to get relevant help';
-
-  @override
   String get select_all => 'Select All';
 
   @override
@@ -256,7 +232,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quit => 'Quit';
 
   @override
-  String get upgrade_title => 'New Version\nAvailable';
+  String get upgrade_tip1 => 'New Version\nAvailable';
+
+  @override
+  String get upgrade_tip2 => 'Your Dashflix is the latest version';
 
   @override
   String get upgrade_now => 'Update Now';
@@ -284,4 +263,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loading => 'Loading';
+
+  @override
+  String get delete_account_tip => 'Consent Agreement';
 }

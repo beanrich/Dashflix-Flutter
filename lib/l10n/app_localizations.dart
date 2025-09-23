@@ -244,42 +244,6 @@ abstract class AppLocalizations {
   /// **'My Account'**
   String get my_account;
 
-  /// No description provided for @package_tip1.
-  ///
-  /// In en, this message translates to:
-  /// **'To secure your digital assets on Dashflix, we advise purchasing coins while logged in with your FB or Google account.'**
-  String get package_tip1;
-
-  /// No description provided for @package_tip2.
-  ///
-  /// In en, this message translates to:
-  /// **'After successful subscription, you can watch all episodes for free during the subscription period.'**
-  String get package_tip2;
-
-  /// No description provided for @package_tip3.
-  ///
-  /// In en, this message translates to:
-  /// **'During the subscription period, you will have unlimited access to all the series on Dashflix.'**
-  String get package_tip3;
-
-  /// No description provided for @package_tip4.
-  ///
-  /// In en, this message translates to:
-  /// **'The subscription fee will be automatically deducted from the selected payment channel at the beginning of each subscription period, Your subscription will automatically renew for the same plan at the same priceuntil you cancel it in the Apple store.'**
-  String get package_tip4;
-
-  /// No description provided for @package_tip5.
-  ///
-  /// In en, this message translates to:
-  /// **'If you need to cancel your subscription, please go to[Apple store]/[Account]/[Payment &Subscription]/[Subscription] to cancel your subscription at least 24 hours before the end of the current subscription period.'**
-  String get package_tip5;
-
-  /// No description provided for @package_tip6.
-  ///
-  /// In en, this message translates to:
-  /// **'If you have any other questions, please go to[Profile]/[Feedback] to get relevant help'**
-  String get package_tip6;
-
   /// No description provided for @select_all.
   ///
   /// In en, this message translates to:
@@ -562,11 +526,17 @@ abstract class AppLocalizations {
   /// **'Quit'**
   String get quit;
 
-  /// No description provided for @upgrade_title.
+  /// No description provided for @upgrade_tip1.
   ///
   /// In en, this message translates to:
   /// **'New Version\nAvailable'**
-  String get upgrade_title;
+  String get upgrade_tip1;
+
+  /// No description provided for @upgrade_tip2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Dashflix is the latest version'**
+  String get upgrade_tip2;
 
   /// No description provided for @upgrade_now.
   ///
@@ -621,6 +591,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading'**
   String get loading;
+
+  /// No description provided for @delete_account_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent Agreement'**
+  String get delete_account_tip;
 }
 
 class _AppLocalizationsDelegate

@@ -81,30 +81,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get my_account => '我的帐号';
 
   @override
-  String get package_tip1 =>
-      'To secure your digital assets on Dashflix, we advise purchasing coins while logged in with your FB or Google account.';
-
-  @override
-  String get package_tip2 =>
-      'After successful subscription, you can watch all episodes for free during the subscription period.';
-
-  @override
-  String get package_tip3 =>
-      'During the subscription period, you will have unlimited access to all the series on Dashflix.';
-
-  @override
-  String get package_tip4 =>
-      'The subscription fee will be automatically deducted from the selected payment channel at the beginning of each subscription period, Your subscription will automatically renew for the same plan at the same priceuntil you cancel it in the Apple store.';
-
-  @override
-  String get package_tip5 =>
-      'If you need to cancel your subscription, please go to[Apple store]/[Account]/[Payment &Subscription]/[Subscription] to cancel your subscription at least 24 hours before the end of the current subscription period.';
-
-  @override
-  String get package_tip6 =>
-      'If you have any other questions, please go to[Profile]/[Feedback] to get relevant help';
-
-  @override
   String get select_all => '全选';
 
   @override
@@ -252,7 +228,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quit => '离开';
 
   @override
-  String get upgrade_title => '有新版本\n可用';
+  String get upgrade_tip1 => '有新版本\n可用';
+
+  @override
+  String get upgrade_tip2 => '您的 Dashflix 是最新版本';
 
   @override
   String get upgrade_now => '立即更新';
@@ -280,6 +259,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loading => '加载中';
+
+  @override
+  String get delete_account_tip => '同意协议';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -506,7 +488,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get quit => '离开';
 
   @override
-  String get upgrade_title => '有新版本\n可用';
+  String get upgrade_tip1 => '有新版本\n可用';
+
+  @override
+  String get upgrade_tip2 => '您的 Dashflix 是最新版本';
 
   @override
   String get upgrade_now => '立即更新';
@@ -534,6 +519,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get loading => '加载中';
+
+  @override
+  String get delete_account_tip => '同意协议';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -760,7 +748,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get quit => '離開';
 
   @override
-  String get upgrade_title => '有新版本\n可用';
+  String get upgrade_tip1 => '有新版本\n可用';
+
+  @override
+  String get upgrade_tip2 => '您的 Dashflix 是最新版本';
 
   @override
   String get upgrade_now => '立即更新';
@@ -788,4 +779,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get loading => '加載中';
+
+  @override
+  String get delete_account_tip => '同意協議';
 }

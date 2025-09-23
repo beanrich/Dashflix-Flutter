@@ -5,6 +5,7 @@ import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:dashflix/utils/digiplus_widgets/property_declaration.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 
 class VersionInfoPage extends StatefulWidget {
@@ -29,7 +30,10 @@ class VersionInfoPageState extends State<VersionInfoPage> {
           // 頂部導航
           Container(
             padding: EdgeInsets.only(left: 12),
-            child: DigiPlusNavigationBar('Version Info', showBack: true),
+            child: DigiPlusNavigationBar(
+              local(context).version_info,
+              showBack: true,
+            ),
           ),
 
           // 中間內容
@@ -41,8 +45,8 @@ class VersionInfoPageState extends State<VersionInfoPage> {
                 24.heightSpace(),
                 Text(
                   isNeedUpdate
-                      ? 'New version avaliable!'
-                      : 'Your Dashflix is the latest version!',
+                      ? '${local(context).upgrade_tip1}!'
+                      : '${local(context).upgrade_tip2}!',
                   style: inter500_16,
                 ),
                 12.heightSpace(),
@@ -63,7 +67,10 @@ class VersionInfoPageState extends State<VersionInfoPage> {
                         ),
                       ),
                       alignment: Alignment.center,
-                      child: Text('Update Now', style: inter500_14),
+                      child: Text(
+                        local(context).upgrade_now,
+                        style: inter500_14,
+                      ),
                     ),
                   ),
               ],

@@ -3,6 +3,7 @@ import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:dashflix/utils/color_border_button.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 
 class DeleteAccountPage extends StatefulWidget {
@@ -24,7 +25,10 @@ class DeleteAccountPageState extends State<DeleteAccountPage> {
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             children: [
-              DigiPlusNavigationBar('Delete Account', showRightClose: true),
+              DigiPlusNavigationBar(
+                local(context).delete_account,
+                showRightClose: true,
+              ),
               16.heightSpace(),
 
               // 文本訊息
@@ -60,7 +64,7 @@ class DeleteAccountPageState extends State<DeleteAccountPage> {
 
               // 刪除按鈕
               ColorBorderButton(
-                'Delete Account',
+                local(context).delete_account,
                 isEnabled: isAgree,
                 onTap: didPressedDelete,
               ),
@@ -94,7 +98,7 @@ class DeleteAccountPageState extends State<DeleteAccountPage> {
                   : null,
             ),
             12.widthSpace(),
-            Text('Consent Agreement', style: inter400_10),
+            Text(local(context).delete_account_tip, style: inter400_10),
           ],
         ),
       ),
