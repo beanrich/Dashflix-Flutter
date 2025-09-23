@@ -17,10 +17,7 @@ class RewardPage extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFF1C1D21),
-                  Color(0xFF1C1D21),
-                ],
+                colors: [Color(0xFF1C1D21), Color(0xFF1C1D21)],
               ),
             ),
           ),
@@ -65,9 +62,7 @@ class RewardPage extends StatelessWidget {
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 10.2, sigmaY: 10.2),
               child: Container(
-                decoration: const BoxDecoration(
-                  color: Colors.transparent,
-                ),
+                decoration: const BoxDecoration(color: Colors.transparent),
               ),
             ),
           ),
@@ -82,10 +77,12 @@ class RewardPage extends StatelessWidget {
                   _buildNewUserBenefits(),
                   const SizedBox(height: 24),
                   _buildSocialRewards(),
+                  const SizedBox(height: 24),
+                  _buildDailyWatchingRewardsTitle(),
                   const SizedBox(height: 32),
                   _buildSpecialCheckIn(),
                   // _buildDailyProgressRewards(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
                   _buildDailyTasks(),
                   const SizedBox(height: 120),
                 ],
@@ -97,7 +94,6 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-
   Widget _buildBonusSection() {
     return SizedBox(
       width: 375,
@@ -107,63 +103,63 @@ class RewardPage extends StatelessWidget {
             width: 375,
             height: 72,
             child: Stack(
-        children: [
-          // Your Bonus text positioned according to CSS
-          Positioned(
-            left: 16,
-            top: 0,
-            child: SizedBox(
-              width: 71,
-              height: 14,
-              child: const Text(
-                'Your Bonus:',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: 0.6,
-                ),
-              ),
-            ),
-          ),
-          // Main content group positioned according to CSS
-          Positioned(
-            left: 16,
-            top: 24,
-            child: SizedBox(
-              width: 338,
-              height: 48,
-              child: Row(
-                children: [
-                  // Simple icon
-                  Image.asset(
-                    'assets/images/rewards/star_reward_icon.png',
-                    width: 48,
-                    height: 48,
-                    fit: BoxFit.contain,
-                  ),
-                  const Spacer(),
-                  // Number positioned according to CSS
-                  Container(
-                    width: 120,
-                    height: 48,
-                    alignment: Alignment.centerRight,
+              children: [
+                // Your Bonus text positioned according to CSS
+                Positioned(
+                  left: 16,
+                  top: 0,
+                  child: SizedBox(
+                    width: 71,
+                    height: 14,
                     child: const Text(
-                      '5,678',
+                      'Your Bonus:',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 36,
-                        fontWeight: FontWeight.w700,
-                        height: 48/36, // line-height: 48px
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 0.6,
                       ),
-                      textAlign: TextAlign.right,
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-            ],
+                ),
+                // Main content group positioned according to CSS
+                Positioned(
+                  left: 16,
+                  top: 24,
+                  child: SizedBox(
+                    width: 338,
+                    height: 48,
+                    child: Row(
+                      children: [
+                        // Simple icon
+                        Image.asset(
+                          'assets/images/rewards/star_reward_icon.png',
+                          width: 48,
+                          height: 48,
+                          fit: BoxFit.contain,
+                        ),
+                        const Spacer(),
+                        // Number positioned according to CSS
+                        Container(
+                          width: 120,
+                          height: 48,
+                          alignment: Alignment.centerRight,
+                          child: const Text(
+                            '5,678',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 36,
+                              fontWeight: FontWeight.w700,
+                              height: 48 / 36, // line-height: 48px
+                            ),
+                            textAlign: TextAlign.right,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),
@@ -178,7 +174,10 @@ class RewardPage extends StatelessWidget {
                   height: 1.4,
                 ),
                 children: [
-                  TextSpan(text: 'We will prioritize using bonuses to unlock episodes. You have '),
+                  TextSpan(
+                    text:
+                        'We will prioritize using bonuses to unlock episodes. You have ',
+                  ),
                   TextSpan(
                     text: '5,678',
                     style: TextStyle(
@@ -238,7 +237,9 @@ class RewardPage extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               image: const DecorationImage(
-                image: AssetImage('assets/images/rewards/day_7_button_background.png'),
+                image: AssetImage(
+                  'assets/images/rewards/day_7_button_background.png',
+                ),
                 fit: BoxFit.cover,
               ),
             ),
@@ -291,7 +292,9 @@ class RewardPage extends StatelessWidget {
           decoration: BoxDecoration(
             color: const Color(0xFF3A3A3E),
             border: Border.all(
-              color: isActive ? const Color(0xFF0BE1AF) : const Color(0xFF6A6A6E),
+              color: isActive
+                  ? const Color(0xFF0BE1AF)
+                  : const Color(0xFF6A6A6E),
               width: 2.0,
             ),
             borderRadius: BorderRadius.circular(4),
@@ -381,7 +384,11 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSocialRewardItem(String bonus, String description, IconData icon) {
+  Widget _buildSocialRewardItem(
+    String bonus,
+    String description,
+    IconData icon,
+  ) {
     return Container(
       height: 72,
       decoration: BoxDecoration(
@@ -445,34 +452,37 @@ class RewardPage extends StatelessWidget {
     );
   }
 
+  Widget _buildDailyWatchingRewardsTitle() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: const Text(
+          'Daily Watching Rewards',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildDailyTasks() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Daily Watching Rewards',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Column(
-            children: [
-              _buildTaskItem('20 Points', 'Watch 1 episodes (0/1)', false),
-              const SizedBox(height: 8),
-              _buildTaskItem('20 Points', 'Watch 5 episodes (0/5)', false),
-              const SizedBox(height: 8),
-              _buildTaskItem('20 Points', 'Watch 10 episodes (0/10)', false),
-              const SizedBox(height: 8),
-              _buildTaskItem('20 Points', 'Watch 30 episodes (0/30)', false),
-              const SizedBox(height: 8),
-              _buildTaskItem('20 Points', 'Watch 50 episodes (0/50)', false),
-            ],
-          ),
+          _buildTaskItem('20 Points', 'Watch 1 episodes (0/1)', false),
+          const SizedBox(height: 8),
+          _buildTaskItem('20 Points', 'Watch 5 episodes (0/5)', false),
+          const SizedBox(height: 8),
+          _buildTaskItem('20 Points', 'Watch 10 episodes (0/10)', false),
+          const SizedBox(height: 8),
+          _buildTaskItem('20 Points', 'Watch 30 episodes (0/30)', false),
+          const SizedBox(height: 8),
+          _buildTaskItem('20 Points', 'Watch 50 episodes (0/50)', false),
         ],
       ),
     );
@@ -545,140 +555,87 @@ class RewardPage extends StatelessWidget {
   Widget _buildSpecialCheckIn() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 18),
-      height: 277,
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [Color(0xFF9911E0), Color(0xFF4464C4), Color(0xFF0BE1AF)],
         ),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            const Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                'Your daily tasks and extra bonus',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.76,
-                ),
+      child: Column(
+        children: [
+          const SizedBox(height: 16),
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'Your daily tasks and extra bonus',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.76,
               ),
             ),
-            const SizedBox(height: 32),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            //   children: [
-            //     _buildProgressToken(20, true),
-            //     _buildProgressToken(40, true),
-            //     _buildProgressToken(60, false),
-            //     _buildProgressToken(80, false),
-            //     _buildProgressToken(100, false),
-            //   ],
-            // ),
-            // const SizedBox(height: 32),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _buildBonusReward(1, false),
-                _buildBonusReward(1, false),
-                _buildBonusReward(2, false),
-                _buildBonusReward(3, false),
-                _buildBonusReward(5, true),
-              ],
-            ),
-            const SizedBox(height: 60),
-            Center(
-              child: Container(
-                width: double.infinity,
-                height: 56,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  image: const DecorationImage(
-                    image: AssetImage('assets/images/rewards/extra_bonus_button_bg.png'),
-                    fit: BoxFit.cover,
+          ),
+          const SizedBox(height: 32),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildBonusReward(1, false),
+              _buildBonusReward(1, false),
+              _buildBonusReward(2, false),
+              _buildBonusReward(3, false),
+              _buildBonusReward(5, true),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildProgressToken(20, true),
+              _buildProgressToken(40, true),
+              _buildProgressToken(60, false),
+              _buildProgressToken(80, false),
+              _buildProgressToken(100, false),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Center(
+            child: Container(
+              width: double.infinity,
+              height: 56,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                image: const DecorationImage(
+                  image: AssetImage(
+                    'assets/images/rewards/extra_bonus_button_bg.png',
                   ),
+                  fit: BoxFit.cover,
                 ),
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(8),
-                    onTap: () {
-                      // Handle button tap
-                    },
-                    child: const Center(
-                      child: Text(
-                        '+5 Extra Bonus!',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
-                        ),
+              ),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () {
+                    // Handle button tap
+                  },
+                  child: const Center(
+                    child: Text(
+                      '+5 Extra Bonus!',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.5,
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 16),
-            // Center(
-            //   child: ElevatedButton.icon(
-            //     onPressed: () {
-            //       // Handle button tap
-            //     },
-            //     style: ElevatedButton.styleFrom(
-            //       backgroundColor: Colors.white,
-            //       foregroundColor: const Color(0xFF9911E0),
-            //       minimumSize: const Size(double.infinity, 56),
-            //       shape: RoundedRectangleBorder(
-            //         borderRadius: BorderRadius.circular(8),
-            //       ),
-            //       elevation: 2,
-            //     ),
-            //     icon: Container(
-            //       width: 32,
-            //       height: 32,
-            //       decoration: const BoxDecoration(
-            //         gradient: LinearGradient(
-            //           colors: [Color(0xFF9911E0), Color(0xFF4464C4), Color(0xFF0BE1AF)],
-            //         ),
-            //         borderRadius: BorderRadius.all(Radius.circular(4)),
-            //       ),
-            //       child: Center(
-            //         child: Image.asset(
-            //           'assets/images/reward/extra_bonus_icon.png',
-            //           width: 20,
-            //           height: 20,
-            //           fit: BoxFit.contain,
-            //           errorBuilder: (context, error, stackTrace) {
-            //             return const Icon(
-            //               Icons.card_giftcard,
-            //               color: Colors.white,
-            //               size: 20,
-            //             );
-            //           },
-            //         ),
-            //       ),
-            //     ),
-            //     label: Text(
-            //       '+5 Extra Bonus!',
-            //       style: TextStyle(
-            //         fontSize: 18,
-            //         fontWeight: FontWeight.w600,
-            //         foreground: Paint()
-            //           ..shader = const LinearGradient(
-            //             colors: [Color(0xFF9911E0), Color(0xFF4464C4), Color(0xFF0BE1AF)],
-            //           ).createShader(const Rect.fromLTWH(0.0, 0.0, 200.0, 70.0)),
-            //       ),
-            //     ),
-            //   ),
-            // ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 16),
+        ],
       ),
     );
   }
@@ -686,27 +643,14 @@ class RewardPage extends StatelessWidget {
   Widget _buildProgressToken(int value, bool isActive) {
     return Column(
       children: [
-        Container(
-          width: 24,
-          height: 24,
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.white),
-            borderRadius: BorderRadius.circular(12),
-            color: isActive ? Colors.white : Colors.transparent,
-          ),
-          child: Image.asset(
-            'assets/images/rewards/dashflix_token.png',
-            width: 12,
-            height: 12,
-            fit: BoxFit.contain,
-            color: isActive ? const Color(0xFF9911E0) : Colors.white,
-          ),
-        ),
+        Image.asset('assets/images/rewards/dashflix_token.png'),
         const SizedBox(height: 8),
         Text(
           value.toString(),
           style: TextStyle(
-            color: isActive ? Colors.white : Colors.white.withValues(alpha: 0.5),
+            color: isActive
+                ? Colors.white
+                : Colors.white.withValues(alpha: 0.5),
             fontSize: 10,
             fontWeight: FontWeight.w500,
           ),
@@ -722,20 +666,20 @@ class RewardPage extends StatelessWidget {
       width: 50,
       height: 58,
       child: Image.asset(
-              imagePath,
-              width: 16,
-              height: 16,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) {
-                // Fallback to default image if specific bonus image not found
-                return Image.asset(
-                  'assets/images/rewards/mid_tier_reward.png',
-                  width: 16,
-                  height: 16,
-                  fit: BoxFit.contain,
-                );
-              },
-            ),
+        imagePath,
+        width: 16,
+        height: 16,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) {
+          // Fallback to default image if specific bonus image not found
+          return Image.asset(
+            'assets/images/rewards/mid_tier_reward.png',
+            width: 16,
+            height: 16,
+            fit: BoxFit.contain,
+          );
+        },
+      ),
     );
   }
 
@@ -816,130 +760,133 @@ class RewardPage extends StatelessWidget {
                     letterSpacing: 0.758,
                   ),
                 ),
-            const SizedBox(height: 32),
-            // Progress indicators with connecting lines
-            SizedBox(
-              width: double.infinity,
-              child: Stack(
-                children: [
-                  // Connecting lines background
-                  Positioned(
-                    top: 12,
-                    left: 49,
-                    right: 49,
-                    child: SizedBox(
-                      height: 2,
-                      child: Row(
+                const SizedBox(height: 32),
+                // Progress indicators with connecting lines
+                SizedBox(
+                  width: double.infinity,
+                  child: Stack(
+                    children: [
+                      // Connecting lines background
+                      Positioned(
+                        top: 12,
+                        left: 49,
+                        right: 49,
+                        child: SizedBox(
+                          height: 2,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Container(
+                                  height: 2,
+                                  color: Colors.white.withValues(alpha: 0.5),
+                                ),
+                              ),
+                              const SizedBox(width: 20),
+                              Expanded(
+                                child: Container(
+                                  height: 2,
+                                  color: Colors.white.withValues(alpha: 0.5),
+                                ),
+                              ),
+                              const SizedBox(width: 20),
+                              Expanded(
+                                child: Container(
+                                  height: 2,
+                                  color: Colors.white.withValues(alpha: 0.5),
+                                ),
+                              ),
+                              const SizedBox(width: 20),
+                              Expanded(
+                                child: Container(
+                                  height: 2,
+                                  color: Colors.white.withValues(alpha: 0.5),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      // Progress indicators
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(
-                            child: Container(
-                              height: 2,
-                              color: Colors.white.withValues(alpha: 0.5),
-                            ),
-                          ),
-                          const SizedBox(width: 20),
-                          Expanded(
-                            child: Container(
-                              height: 2,
-                              color: Colors.white.withValues(alpha: 0.5),
-                            ),
-                          ),
-                          const SizedBox(width: 20),
-                          Expanded(
-                            child: Container(
-                              height: 2,
-                              color: Colors.white.withValues(alpha: 0.5),
-                            ),
-                          ),
-                          const SizedBox(width: 20),
-                          Expanded(
-                            child: Container(
-                              height: 2,
-                              color: Colors.white.withValues(alpha: 0.5),
-                            ),
-                          ),
+                          Expanded(child: _buildProgressIndicator(20, true)),
+                          Expanded(child: _buildProgressIndicator(40, true)),
+                          Expanded(child: _buildProgressIndicator(60, false)),
+                          Expanded(child: _buildProgressIndicator(80, false)),
+                          Expanded(child: _buildProgressIndicator(100, false)),
                         ],
                       ),
-                    ),
-                  ),
-                  // Progress indicators
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(child: _buildProgressIndicator(20, true)),
-                      Expanded(child: _buildProgressIndicator(40, true)),
-                      Expanded(child: _buildProgressIndicator(60, false)),
-                      Expanded(child: _buildProgressIndicator(80, false)),
-                      Expanded(child: _buildProgressIndicator(100, false)),
                     ],
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 32),
-            // Reward boxes
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _buildRewardBox('+1', false),
-                _buildRewardBox('+2', false),
-                _buildRewardBox('+3', false),
-                _buildRewardBox('+5', true),
-              ],
-            ),
-            const SizedBox(height: 24),
-            // Extra bonus button
-            Container(
-              width: double.infinity,
-              height: 56,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          Color(0xFF9911E0),
-                          Color(0xFF4464C4),
-                          Color(0xFF0BE1AF),
-                        ],
-                      ),
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                    ),
-                    child: Center(
-                      child: Image.asset(
-                        'assets/images/rewards/premium_bonus_star.png',
-                        width: 24,
-                        height: 24,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
+                ),
+                const SizedBox(height: 32),
+                // Reward boxes
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _buildRewardBox('+1', false),
+                    _buildRewardBox('+2', false),
+                    _buildRewardBox('+3', false),
+                    _buildRewardBox('+5', true),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                // Extra bonus button
+                Container(
+                  width: double.infinity,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                  const SizedBox(width: 16),
-                  Text(
-                    '+5 Extra Bonus!',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w400,
-                      foreground: Paint()
-                        ..shader = const LinearGradient(
-                          colors: [
-                            Color(0xFF9911E0),
-                            Color(0xFF4464C4),
-                            Color(0xFF0BE1AF),
-                          ],
-                        ).createShader(const Rect.fromLTWH(0.0, 0.0, 200.0, 70.0)),
-                    ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Color(0xFF9911E0),
+                              Color(0xFF4464C4),
+                              Color(0xFF0BE1AF),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.all(Radius.circular(4)),
+                        ),
+                        child: Center(
+                          child: Image.asset(
+                            'assets/images/rewards/premium_bonus_star.png',
+                            width: 24,
+                            height: 24,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Text(
+                        '+5 Extra Bonus!',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w400,
+                          foreground: Paint()
+                            ..shader =
+                                const LinearGradient(
+                                  colors: [
+                                    Color(0xFF9911E0),
+                                    Color(0xFF4464C4),
+                                    Color(0xFF0BE1AF),
+                                  ],
+                                ).createShader(
+                                  const Rect.fromLTWH(0.0, 0.0, 200.0, 70.0),
+                                ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
+                ),
               ],
             ),
           ),
@@ -961,18 +908,16 @@ class RewardPage extends StatelessWidget {
             color: isActive ? Colors.white : Colors.transparent,
           ),
           child: isActive
-              ? const Icon(
-                  Icons.check,
-                  color: Color(0xFF9911E0),
-                  size: 16,
-                )
+              ? const Icon(Icons.check, color: Color(0xFF9911E0), size: 16)
               : null,
         ),
         const SizedBox(height: 8),
         Text(
           value.toString(),
           style: TextStyle(
-            color: isActive ? Colors.white : Colors.white.withValues(alpha: 0.5),
+            color: isActive
+                ? Colors.white
+                : Colors.white.withValues(alpha: 0.5),
             fontSize: 10,
             fontWeight: FontWeight.w500,
           ),
@@ -1014,7 +959,9 @@ class RewardPage extends StatelessWidget {
           Text(
             reward,
             style: TextStyle(
-              color: isHighlighted ? Colors.white : Colors.white.withValues(alpha: 0.5),
+              color: isHighlighted
+                  ? Colors.white
+                  : Colors.white.withValues(alpha: 0.5),
               fontSize: 14,
               fontWeight: FontWeight.w700,
               fontStyle: FontStyle.italic,
