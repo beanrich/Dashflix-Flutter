@@ -554,7 +554,8 @@ class RewardPage extends StatelessWidget {
 
   Widget _buildSpecialCheckIn() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 18),
+      margin: EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [Color(0xFF9911E0), Color(0xFF4464C4), Color(0xFF0BE1AF)],
@@ -564,10 +565,11 @@ class RewardPage extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(height: 16),
-          const Align(
-            alignment: Alignment.centerLeft,
+          SizedBox(
+            width: double.infinity,
             child: Text(
               'Your daily tasks and extra bonus',
+              textAlign: TextAlign.left,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 14,
@@ -599,41 +601,7 @@ class RewardPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Center(
-            child: Container(
-              width: double.infinity,
-              height: 56,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                image: const DecorationImage(
-                  image: AssetImage(
-                    'assets/images/rewards/extra_bonus_button_bg.png',
-                  ),
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(8),
-                  onTap: () {
-                    // Handle button tap
-                  },
-                  child: const Center(
-                    child: Text(
-                      '+5 Extra Bonus!',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          Image.asset('assets/images/rewards/extra_bonus_button_bg.png'),
           const SizedBox(height: 16),
         ],
       ),
