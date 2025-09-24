@@ -401,11 +401,7 @@ class RewardPage extends StatelessWidget {
   /// [bonus] 獎勵積分文字
   /// [description] 任務描述
   /// [icon] 顯示圖標（目前未使用）
-  Widget _buildSocialTaskItem(
-    String bonus,
-    String description,
-    IconData icon,
-  ) {
+  Widget _buildSocialTaskItem(String bonus, String description, IconData icon) {
     return Container(
       height: 72,
       decoration: BoxDecoration(
@@ -516,11 +512,23 @@ class RewardPage extends StatelessWidget {
           const SizedBox(height: 8),
           _buildWatchingTaskItem('20 Points', 'Watch 5 episodes (0/5)', false),
           const SizedBox(height: 8),
-          _buildWatchingTaskItem('20 Points', 'Watch 10 episodes (0/10)', false),
+          _buildWatchingTaskItem(
+            '20 Points',
+            'Watch 10 episodes (0/10)',
+            false,
+          ),
           const SizedBox(height: 8),
-          _buildWatchingTaskItem('20 Points', 'Watch 30 episodes (0/30)', false),
+          _buildWatchingTaskItem(
+            '20 Points',
+            'Watch 30 episodes (0/30)',
+            false,
+          ),
           const SizedBox(height: 8),
-          _buildWatchingTaskItem('20 Points', 'Watch 50 episodes (0/50)', false),
+          _buildWatchingTaskItem(
+            '20 Points',
+            'Watch 50 episodes (0/50)',
+            false,
+          ),
         ],
       ),
     );
@@ -530,7 +538,11 @@ class RewardPage extends StatelessWidget {
   /// [points] 獎勵積分文字
   /// [description] 任務描述和進度
   /// [isCompleted] 是否已完成（目前未使用）
-  Widget _buildWatchingTaskItem(String points, String description, bool isCompleted) {
+  Widget _buildWatchingTaskItem(
+    String points,
+    String description,
+    bool isCompleted,
+  ) {
     return Container(
       height: 72,
       decoration: BoxDecoration(
@@ -635,13 +647,13 @@ class RewardPage extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 _buildProgressCircle(20, true),
-                _buildProgressLine(isActive:true),
+                _buildProgressLine(isActive: true),
                 _buildProgressCircle(40, true),
-                _buildProgressLine(isActive:true),
+                _buildProgressLine(isActive: true),
                 _buildProgressCircle(60, false),
-                _buildProgressLine(isActive:true),
+                _buildProgressLine(isActive: true),
                 _buildProgressCircle(80, false),
-                _buildProgressLine(isActive:true),
+                _buildProgressLine(isActive: true),
                 _buildProgressCircle(100, false),
               ],
             ),
@@ -661,7 +673,7 @@ class RewardPage extends StatelessWidget {
   Widget _buildProgressCircle(int value, bool isActive) {
     return Column(
       children: [
-        Image.asset('assets/images/rewards/dashflix_token.png'),
+        Image.asset('assets/images/rewards/token24.png'),
         const SizedBox(height: 8),
         Text(
           value.toString(),
@@ -684,7 +696,7 @@ class RewardPage extends StatelessWidget {
   Widget _buildRewardIcon(int bonus, bool isActive) {
     String bonusNumber = bonus.toString();
     String imagePath = 'assets/images/rewards/bonus$bonusNumber.png';
-    return Container(
+    return SizedBox(
       width: 50,
       height: 58,
       child: Image.asset(
