@@ -1,7 +1,6 @@
-import 'dart:ffi';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'dart:ui';
 
 /// 獎勵頁面主頁面
 /// 包含用戶獎勵資訊、簽到系統、每日任務等功能
@@ -243,9 +242,7 @@ class RewardPage extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               image: const DecorationImage(
-                image: AssetImage(
-                  'assets/images/rewards/day_7_button_background.png',
-                ),
+                image: AssetImage('assets/images/rewards/day_7_bg.png'),
                 fit: BoxFit.cover,
               ),
             ),
