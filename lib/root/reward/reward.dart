@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
@@ -13,86 +11,26 @@ class RewardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF1C1D21),
-      body: Stack(
-        children: [
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF1C1D21), Color(0xFF1C1D21)],
-              ),
-            ),
-          ),
-          Positioned(
-            left: -192,
-            top: -120,
-            child: Container(
-              width: 480,
-              height: 400,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment(-0.8, -0.6),
-                  end: Alignment(0.8, 0.6),
-                  colors: [
-                    Colors.transparent,
-                    const Color(0xFF852EFF).withValues(alpha: 0.22),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(240),
-              ),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 15.5, sigmaY: 15.5),
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(240),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black.withValues(alpha: 0.35),
-                  const Color(0xFF1C1D21).withValues(alpha: 0.35),
-                ],
-              ),
-            ),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 10.2, sigmaY: 10.2),
-              child: Container(
-                decoration: const BoxDecoration(color: Colors.transparent),
-              ),
-            ),
-          ),
-          SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  _buildUserBonusDisplay(),
-                  const SizedBox(height: 24),
-                  _buildDailyCheckInCard(),
-                  const SizedBox(height: 32),
-                  _buildNewUserTitle(),
-                  const SizedBox(height: 24),
-                  _buildSocialMediaTasks(),
-                  const SizedBox(height: 24),
-                  _buildWatchingRewardsTitle(),
-                  const SizedBox(height: 32),
-                  _buildProgressRewardsCard(),
-                  // _buildDailyProgressRewards(),
-                  const SizedBox(height: 16),
-                  _buildWatchingTasksList(),
-                  const SizedBox(height: 120),
-                ],
-              ),
-            ),
-          ),
-        ],
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            77.heightSpace(),
+            _buildUserBonusDisplay(),
+            24.heightSpace(),
+            _buildDailyCheckInCard(),
+            32.heightSpace(),
+            _buildNewUserTitle(),
+            24.heightSpace(),
+            _buildSocialMediaTasks(),
+            24.heightSpace(),
+            _buildWatchingRewardsTitle(),
+            32.heightSpace(),
+            _buildProgressRewardsCard(),
+            16.heightSpace(),
+            _buildWatchingTasksList(),
+            120.heightSpace(),
+          ],
+        ),
       ),
     );
   }
@@ -377,19 +315,22 @@ class RewardPage extends StatelessWidget {
           _buildSocialTaskItem(
             '2 Bonus',
             'Login with your FB/Google account.',
-            Icons.login,
+            'assets/images/rewards/star_reward_icon.png',
+            'assets/images/rewards/arrow_next.png',
           ),
           const SizedBox(height: 8),
           _buildSocialTaskItem(
             '2 Bonus',
             'Thumbs up to Dashflix on Facebook.',
-            Icons.thumb_up,
+            'assets/images/rewards/star_reward_icon.png',
+            'assets/images/rewards/arrow_next.png',
           ),
           const SizedBox(height: 8),
           _buildSocialTaskItem(
             '2 Bonus',
             'Follow Dashflix on Tiktok.',
-            Icons.follow_the_signs,
+            'assets/images/rewards/star_reward_icon.png',
+            'assets/images/rewards/arrow_next.png',
           ),
         ],
       ),
@@ -400,7 +341,14 @@ class RewardPage extends StatelessWidget {
   /// [bonus] 獎勵積分文字
   /// [description] 任務描述
   /// [icon] 顯示圖標（目前未使用）
-  Widget _buildSocialTaskItem(String bonus, String description, IconData icon) {
+  /// [arrowImagePath] 箭頭圖片路徑，不提供則使用預設路徑
+  /// [starIconPath] 星星圖標路徑，不提供則使用預設路徑
+  Widget _buildSocialTaskItem(
+    String bonus,
+    String description,
+    String arrowImagePath,
+    String starIconPath,
+  ) {
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFF2A2A2E),
@@ -410,15 +358,14 @@ class RewardPage extends StatelessWidget {
         padding: const EdgeInsets.all(6),
         child: Row(
           children: [
-            // Simple icon without effects
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
+                // mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Row(
                     children: [
-                      Image.asset('assets/images/rewards/star_reward_icon.png'),
+                      Image.asset(arrowImagePath),
                       Text(bonus, style: inter500_18),
                     ],
                   ),
@@ -430,8 +377,8 @@ class RewardPage extends StatelessWidget {
                 ],
               ),
             ),
-            Image.asset('assets/images/rewards/arrow_next.png'),
-            SizedBox(width: 10),
+            Image.asset(starIconPath),
+            10.widthSpace(),
           ],
         ),
       ),
@@ -481,95 +428,41 @@ class RewardPage extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Column(
         children: [
-          _buildWatchingTaskItem('20 Points', 'Watch 1 episodes (0/1)', false),
+          _buildSocialTaskItem(
+            '20 Points',
+            'Watch 1 episodes (0/1)',
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
+          ),
           const SizedBox(height: 8),
-          _buildWatchingTaskItem('20 Points', 'Watch 5 episodes (0/5)', false),
+          _buildSocialTaskItem(
+            '20 Points',
+            'Watch 5 episodes (0/5)',
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
+          ),
           const SizedBox(height: 8),
-          _buildWatchingTaskItem(
+          _buildSocialTaskItem(
             '20 Points',
             'Watch 10 episodes (0/10)',
-            false,
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
           ),
           const SizedBox(height: 8),
-          _buildWatchingTaskItem(
+          _buildSocialTaskItem(
             '20 Points',
             'Watch 30 episodes (0/30)',
-            false,
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
           ),
           const SizedBox(height: 8),
-          _buildWatchingTaskItem(
+          _buildSocialTaskItem(
             '20 Points',
             'Watch 50 episodes (0/50)',
-            false,
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
           ),
         ],
-      ),
-    );
-  }
-
-  /// 構建單個任務項目
-  /// [points] 獎勵積分文字
-  /// [description] 任務描述和進度
-  /// [isCompleted] 是否已完成（目前未使用）
-  Widget _buildWatchingTaskItem(
-    String points,
-    String description,
-    bool isCompleted,
-  ) {
-    return Container(
-      height: 72,
-      decoration: BoxDecoration(
-        color: const Color(0xFF2A2A2E),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            // Simple icon without gradient background
-            Image.asset('assets/images/rewards/token36.png'),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    points,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    description,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // Unified arrow icon
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: const Color(0xFF852EFF),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(
-                Icons.arrow_forward,
-                color: Colors.white,
-                size: 20,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
