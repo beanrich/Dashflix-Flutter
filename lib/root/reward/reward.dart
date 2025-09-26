@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
 
 /// 獎勵頁面主頁面
@@ -418,24 +419,12 @@ class RewardPage extends StatelessWidget {
                   Row(
                     children: [
                       Image.asset('assets/images/rewards/star_reward_icon.png'),
-                      Text(
-                        bonus,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                      Text(bonus, style: inter500_18),
                     ],
                   ),
-                  Padding(padding: EdgeInsetsGeometry.fromLTRB(Left:6),)
-                  Text(
-                    description,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                    ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 6),
+                    child: Text(description, style: inter400_12),
                   ),
                   10.heightSpace(),
                 ],
