@@ -9,7 +9,7 @@ class ShortProvider extends ChangeNotifier {
     print('load data');
   }
 
-  // 點擊: 觀看全部影集
+  // 點擊: 觀看全部劇集
   void didPressedWatchAll() {
     Get.to(ShortDetailPage());
   }

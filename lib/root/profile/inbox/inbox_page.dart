@@ -1,4 +1,4 @@
-import 'package:dashflix/root/profile/inbox_provider.dart';
+import 'package:dashflix/root/profile/inbox/inbox_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';

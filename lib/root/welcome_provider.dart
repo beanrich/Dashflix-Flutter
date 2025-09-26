@@ -1,53 +1,46 @@
-import 'dart:io';
-
-import 'package:dashflix/apis/interface.dart';
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/root_page.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
+import 'package:provider/provider.dart';
 
 class WelcomeProvider with ChangeNotifier {
-  int stepTotal = 3;
+  bool isPreloadData = false;
+  int stepTotal = 1;
   int stepCount = 0;
 
   WelcomeProvider() {
-    init();
+    // EasyLoading.instance
+    //   ..displayDuration = const Duration(milliseconds: 2000)
+    //   ..indicatorType = EasyLoadingIndicatorType.fadingCircle
+    //   ..loadingStyle = EasyLoadingStyle.dark
+    //   ..indicatorSize = 45.0
+    //   ..radius = 10.0
+    //   ..progressColor = Colors.yellow
+    //   ..backgroundColor = Colors.green
+    //   ..indicatorColor = Colors.yellow
+    //   ..textColor = Colors.yellow
+    //   ..maskColor = Colors.blue.withAlpha(128)
+    //   ..maskType = EasyLoadingMaskType.custom
+    //   ..userInteractions = false
+    //   ..dismissOnTap = false;
   }
 
-  // 啟動初始化
-  void init() async {
-    await doDeviceLogin();
-    addStepCount();
-    loadData();
-  }
+  // 設備登錄、預加載數據
+  void preloadData(BuildContext context) {
+    if (isPreloadData) return;
+    isPreloadData = true;
 
-  // 預加載數據
-  void loadData() async {
-    // news_id
-    // 3007: 隱私政策
-    // 3008: 用戶協議
-    loadNews(newsId: '3007').then((item) {
-      if (item == null) return;
-      newsPrivacyPolicy = item;
-
+    //
+    context.read<UserProvider>().doDeviceLogin().then((_) {
       addStepCount();
-
-      jumpToRootPage();
-    });
-    loadNews(newsId: '3008').then((item) {
-      if (item == null) return;
-      newsUserAgreement = item;
-
-      addStepCount();
-
-      jumpToRootPage();
     });
   }
 
   void addStepCount() {
     stepCount += 1;
     notifyListeners();
+    jumpToRootPage();
   }
 
   //

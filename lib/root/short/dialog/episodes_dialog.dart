@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
 class EpisodesDialog extends StatefulWidget {
-  final List<int> items; // 影集數據
+  final List<int> items; // 劇集數據
   final int currentIndex; // 當前集數索引
-  final int pageSize; // 每頁展示的影集數量, 預設 30
+  final int pageSize; // 每頁展示的劇集數量, 預設 30
   final Function(int index)? didPressedAt;
 
   const EpisodesDialog(
@@ -28,7 +28,7 @@ class EpisodesDialogState extends State<EpisodesDialog> {
   int currentIndex = 0;
   int lockIndex = 15;
   int pageIndex = 0; // 頁面索引
-  int pageSize = 0; // 每頁展示的影集數量, 等同於 widget.pageSize
+  int pageSize = 0; // 每頁展示的劇集數量, 等同於 widget.pageSize
 
   @override
   void initState() {
@@ -53,7 +53,7 @@ class EpisodesDialogState extends State<EpisodesDialog> {
           // 右上關閉按鈕
           initNavigationBar(),
 
-          // 影集名稱
+          // 劇集名稱
           Container(
             padding: EdgeInsets.symmetric(horizontal: 18),
             child: Text('The Missing Daughter', style: inter500_18),
@@ -232,7 +232,7 @@ class EpisodesDialogState extends State<EpisodesDialog> {
             ),
           ),
 
-          // 未解鎖的影集
+          // 未解鎖的劇集
           if (isLock)
             Center(child: Image.asset('assets/images/utils/icon_lock.png')),
         ],

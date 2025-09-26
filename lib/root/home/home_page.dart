@@ -16,8 +16,10 @@ import 'package:provider/provider.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  watchProvider(BuildContext context) => context.watch<HomeProvider>();
-  readProvider(BuildContext context) => context.read<HomeProvider>();
+  HomeProvider watchProvider(BuildContext context) =>
+      context.watch<HomeProvider>();
+  HomeProvider readProvider(BuildContext context) =>
+      context.read<HomeProvider>();
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +53,7 @@ class HomePage extends StatelessWidget {
               ],
             ),
 
-            // 底部提示框: 最近看過的影集
+            // 底部提示框: 最近看過的劇集
             if (context.watch<HomeProvider>().isDisplayWatchedView)
               Positioned(
                 bottom: 8,
@@ -164,7 +166,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // 底部提示框: 最近看過的影集
+  // 底部提示框: 最近看過的劇集
   Widget initWatchedView(BuildContext context) {
     return Center(
       child: Stack(

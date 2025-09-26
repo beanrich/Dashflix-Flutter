@@ -1,0 +1,148 @@
+import 'package:dashflix/apis/api_interface.dart' as api;
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+//
+UserProvider userWatchProvider(BuildContext context) =>
+    context.watch<UserProvider>();
+UserProvider userReadProvider(BuildContext context) =>
+    context.read<UserProvider>();
+
+//
+class UserProvider extends ChangeNotifier {
+  // 服務器變量
+  String uid = '';
+  String account = '';
+  String avatar = '';
+  String nickname = '';
+  String email = '';
+  int isBindSocial = 0; // 0/1: (沒有/有)綁定三方登錄
+  int hasPayment = 0;
+  List<int> collect = [];
+  int coins = 0;
+  int bouns = 0;
+  String vip_date = '';
+  int status = 0;
+  int ad_count = 0;
+  int limit_ad_count = 0;
+  int link_theater_id = 0;
+  int unReadMessageNums = 0;
+  int user_type = 0;
+  int is_subscription = 0;
+  int user_svip_expire_time = 0;
+  int subscription_end_time = 0;
+  String create_time = '';
+  int bonusExpireDays = 0;
+  int expiringBonusCount = 0;
+
+  // 本地變量
+  bool get isVisitor => isBindSocial == 1; // 0/1: 遊客/非遊客
+
+  //
+  UserProvider();
+  UserProvider.fromJson(Map<String, dynamic> map) {
+    uid = map['uid'] ?? '';
+    account = map['account'] ?? '';
+    avatar = map['avatar'] ?? '';
+    nickname = map['nickname'] ?? 'Guest'; // 預設為訪客
+    email = map['email'] ?? '';
+    isBindSocial = map['isBindSocial'] ?? 0;
+    hasPayment = map['hasPayment'] ?? 0;
+    collect = map['collect'] ?? [];
+    coins = map['coins'] ?? 0;
+    bouns = map['bouns'] ?? 0;
+    vip_date = map['vip_date'] ?? '';
+    status = map['status'] ?? 0;
+    ad_count = map['ad_count'] ?? 0;
+    limit_ad_count = map['limit_ad_count'] ?? 0;
+    link_theater_id = map['link_theater_id'] ?? 0;
+    unReadMessageNums = map['unReadMessageNums'] ?? 0;
+    user_type = map['user_type'] ?? 0;
+    is_subscription = map['is_subscription'] ?? 0;
+    user_svip_expire_time = map['user_svip_expire_time'] ?? 0;
+    subscription_end_time = map['subscription_end_time'] ?? 0;
+    create_time = map['create_time'] ?? '';
+    bonusExpireDays = map['bonusExpireDays'] ?? 0;
+    expiringBonusCount = map['expiringBonusCount'] ?? 0;
+  }
+
+  // 操作: 設備登錄
+  Future doDeviceLogin() async {
+    var item = await api.doDeviceLogin();
+    if (item != null) {
+      uid = item.uid;
+      isBindSocial = item.isBindSocial;
+      await updateUserInformation();
+    }
+    return Future.value();
+  }
+
+  // 操作: 谷歌登入
+  Future<bool> doGoogleLogin({
+    required String openId,
+    required String email,
+    required String avatar,
+    required String name,
+  }) async {
+    var item = await api.doGoogleLogin(
+      openId: openId,
+      email: email,
+      avatar: avatar,
+      name: name,
+    );
+    if (item != null) {
+      isBindSocial = item.isBindSocial;
+      await updateUserInformation();
+      return Future.value(true);
+    }
+    return Future.value(false);
+  }
+
+  // 操作: 登出
+  Future doLogout() async {
+    await api.doLogout();
+    await doDeviceLogin();
+    notifyListeners();
+    return Future.value();
+  }
+
+  // 更新: 用戶訊息
+  Future updateUserInformation() async {
+    var item = await api.loadUserInformation();
+    if (item == null) {
+      print('發生例外: loadUserInformation 返回空');
+      return;
+    }
+
+    //
+    uid = item.uid;
+    account = item.account;
+    avatar = item.avatar;
+    nickname = item.nickname;
+    email = item.email;
+    // isBindSocial = item.isBindSocial; // 不處理
+    hasPayment = item.hasPayment;
+    collect = item.collect;
+    coins = item.coins;
+    bouns = item.bouns;
+    vip_date = item.vip_date;
+    status = item.status;
+    ad_count = item.ad_count;
+    limit_ad_count = item.limit_ad_count;
+    link_theater_id = item.link_theater_id;
+    unReadMessageNums = item.unReadMessageNums;
+    user_type = item.user_type;
+    is_subscription = item.is_subscription;
+    user_svip_expire_time = item.user_svip_expire_time;
+    subscription_end_time = item.subscription_end_time;
+    create_time = item.create_time;
+    bonusExpireDays = item.bonusExpireDays;
+    expiringBonusCount = item.expiringBonusCount;
+
+    print('更新用戶訊息');
+    print('uid = $uid');
+    print('nickname = $nickname');
+
+    notifyListeners();
+  }
+}

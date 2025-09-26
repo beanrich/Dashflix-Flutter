@@ -1,4 +1,5 @@
 import 'package:dashflix/config.dart';
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/profile_provider.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/colors.dart';
@@ -14,6 +15,8 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ProfileProvider readProvider = context.read<ProfileProvider>();
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: ListView(
@@ -33,34 +36,40 @@ class ProfilePage extends StatelessWidget {
                 clipBehavior: Clip.hardEdge,
                 child: Image.asset('assets/images/logo/logo_app.png'),
               ),
-              SizedBox(width: 8),
+              8.widthSpace(),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(local(context).visitor, style: inter500_16),
+                  Text(userWatchProvider(context).nickname, style: inter500_16),
                   8.heightSpace(),
-                  Text('ID: 123123123', style: inter400_10),
+                  Text(
+                    'ID: ${userWatchProvider(context).uid}',
+                    style: inter400_10,
+                  ),
                 ],
               ),
               Spacer(),
-              GestureDetector(
-                onTap: () {
-                  context.read<ProfileProvider>().didPressedSignIn();
-                },
-                child: Container(
-                  width: 94,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: Color(0xFF3A3A3A), width: 1),
+
+              // 登錄按鈕
+              if (!userWatchProvider(context).isVisitor)
+                GestureDetector(
+                  onTap: () {
+                    context.read<ProfileProvider>().didPressedSignIn();
+                  },
+                  child: Container(
+                    width: 94,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: Color(0xFF3A3A3A), width: 1),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(local(context).sign_in, style: inter500_14),
                   ),
-                  alignment: Alignment.center,
-                  child: Text(local(context).sign_in, style: inter500_14),
                 ),
-              ),
             ],
           ),
-          SizedBox(height: 24),
+          24.heightSpace(),
 
           //
           Container(
@@ -133,7 +142,7 @@ class ProfilePage extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 16),
+          16.heightSpace(),
 
           // 下半部功能列表
           Column(
@@ -141,45 +150,33 @@ class ProfilePage extends StatelessWidget {
               initCell(
                 'menu_clock_24',
                 local(context).watch_history,
-                onTap: () {
-                  context.read<ProfileProvider>().didPressedWatchHistory();
-                },
+                onTap: () => readProvider.didPressedWatchHistory(),
               ),
               initCell(
                 'menu_eyes_24',
                 local(context).my_list,
-                onTap: () {
-                  context.read<ProfileProvider>().didPressedMyList();
-                },
+                onTap: () => readProvider.didPressedMyList(context),
               ),
               initCell(
                 'menu_headphone_24',
                 local(context).feedback,
-                onTap: () {
-                  context.read<ProfileProvider>().didPressedFeedback(context);
-                },
+                onTap: () => readProvider.didPressedFeedback(context),
               ),
               initCell(
                 'menu_mail_24',
                 local(context).inbox,
-                onTap: () {
-                  context.read<ProfileProvider>().didPressedInbox();
-                },
+                onTap: () => readProvider.didPressedInbox(),
               ),
               initCell(
                 'menu_gear_24',
                 local(context).settings,
-                onTap: () {
-                  context.read<ProfileProvider>().didPressedSetting();
-                },
+                onTap: () => readProvider.didPressedSetting(),
               ),
               initCell(
                 'menu_info_24',
                 local(context).version_info,
                 description: 'V$APP_VERSION',
-                onTap: () {
-                  context.read<ProfileProvider>().didPressedVersionInfo();
-                },
+                onTap: () => readProvider.didPressedVersionInfo(),
               ),
             ],
           ),

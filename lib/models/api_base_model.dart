@@ -1,9 +1,10 @@
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/api_device_login_model.dart';
+import 'package:dashflix/models/bonus_acquisition_history_model.dart';
 import 'package:dashflix/models/episode_model.dart';
 import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
-import 'package:dashflix/models/user_info_model.dart';
+import 'package:dashflix/models/user_provider.dart';
 import 'package:logger/logger.dart';
 
 // 接口基礎數據模型
@@ -27,15 +28,18 @@ class APIBaseModel {
     }
 
     var dataMap = map['data'] ?? {};
-    if (model == APIUpdateModel) {
+
+    if (model == List<BonusAcquisitionHistoryModel>) {
+      data = toList(data, model);
+    } else if (model == APIUpdateModel) {
       // 版本更新
       data = APIUpdateModel.fromJson(dataMap);
     } else if (model == LoginModel) {
       // 登錄
       data = LoginModel.fromJson(dataMap);
-    } else if (model == UserInfoModel) {
+    } else if (model == UserProvider) {
       // 獲取用戶訊息
-      data = UserInfoModel.fromJson(dataMap);
+      data = UserProvider.fromJson(dataMap);
     } else if (model == EpisodeModel) {
       // 首頁劇集列表
 
@@ -62,5 +66,17 @@ class APIBaseModel {
     } else if (model != null) {
       Logger().e('發生例外，無法解析的數據模型: ${model.toString()}');
     }
+  }
+
+  dynamic toList(dynamic data, dynamic model) {
+    List<dynamic> items = [];
+
+    for (var datum in data) {
+      if (model == BonusAcquisitionHistoryModel) {
+        items.add(BonusAcquisitionHistoryModel.fromJson(datum));
+      }
+    }
+
+    return items;
   }
 }

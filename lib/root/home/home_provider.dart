@@ -184,12 +184,12 @@ class HomeProvider extends ChangeNotifier {
     );
   }
 
-  // 點擊: 影集
+  // 點擊: 劇集
   void didPressedMedia() {
     Get.to(ShortDetailPage());
   }
 
-  // 點擊: 關閉最近看過的影集
+  // 點擊: 關閉最近看過的劇集
   void didPressedCoseWatchedView() {
     isDisplayWatchedView = false;
     notifyListeners();

@@ -1,12 +1,18 @@
 import 'dart:io';
 
 import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/delete_account_page.dart';
+import 'package:dashflix/root/profile/delete_account_provider.dart';
 import 'package:dashflix/root/profile/simple_web_page.dart';
+import 'package:dashflix/root/root_page.dart';
+import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:open_settings_plus/core/open_settings_plus.dart';
+import 'package:provider/provider.dart';
 
 class SettingProvider extends ChangeNotifier {
   bool isEnableNotification = false; // 是否啟用推播
@@ -62,7 +68,12 @@ class SettingProvider extends ChangeNotifier {
 
   // 點擊: 刪除帳號
   void didPressedDeleteAccount() {
-    Get.to(DeleteAccountPage());
+    Get.to(
+      ChangeNotifierProvider(
+        create: (context) => DeleteAccountProvider(),
+        child: DeleteAccountPage(),
+      ),
+    );
   }
 
   // 點擊: 推播通知
@@ -76,5 +87,20 @@ class SettingProvider extends ChangeNotifier {
     } else if (Platform.isIOS) {
       OpenSettingsPlusIOS().settings();
     }
+  }
+
+  // 操作: 登出
+  void doLogout(BuildContext context) async {
+    SmartDialog.showLoading(msg: '');
+    await context.read<UserProvider>().doLogout();
+    SmartDialog.dismiss();
+
+    if (!context.mounted) return;
+
+    // 切換底部導航到首頁
+    context.read<RootProvider>().changePage(0);
+
+    // 返回主頁
+    Get.offAll(RootPage());
   }
 }

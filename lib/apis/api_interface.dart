@@ -1,11 +1,12 @@
 import 'package:dashflix/models/api_base_model.dart';
 import 'package:dashflix/models/api_device_login_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/bonus_acquisition_history_model.dart';
 import 'package:dashflix/models/episode_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
-import 'package:dashflix/models/user_info_model.dart';
 import 'package:dashflix/models/news_model.dart';
-import 'package:dashflix/apis/base.dart';
+import 'package:dashflix/apis/api_base.dart';
+import 'package:dashflix/models/user_provider.dart';
 import 'package:logger/web.dart';
 
 // 設備登錄
@@ -30,7 +31,7 @@ Future<LoginModel?> doDeviceLogin() async {
 }
 
 // 操作: 蘋果登錄
-Future doAppleLogin({
+Future<LoginModel?> doAppleLogin({
   required String openId,
   required String email,
   required String name,
@@ -46,16 +47,8 @@ Future doAppleLogin({
       'authorizationCode': authorizationCode,
       'identityToken': identityToken,
     },
-  ).then((value) {
-    try {
-      var item = APIBaseModel.fromJson(value, model: LoginModel);
-
-      return item.code == 200 ? item.data : null;
-    } catch (e) {
-      Logger().e(e.toString());
-      return null;
-    }
-  });
+    model: LoginModel,
+  );
 }
 
 // 操作: 谷歌登錄
@@ -68,88 +61,84 @@ Future<LoginModel?> doGoogleLogin({
   return await post(
     '/user/googleLogin',
     body: {'openId': openId, 'email': email, 'avatar': avatar, 'name': name},
-  ).then((value) {
-    try {
-      var item = APIBaseModel.fromJson(value, model: LoginModel);
-
-      return item.code == 200 ? item.data : null;
-    } catch (e) {
-      Logger().e(e.toString());
-      return null;
-    }
-  });
+    model: LoginModel,
+  );
 }
 
 // 操作: 臉書登錄
-Future doFacebookLogin(Map<String, String> body) async {
-  //
-  /*
-  @"email":SAFE_STRING(self.email),
-              @"headimgurl":SAFE_STRING(self.headimgurl),
-              @"nickname":SAFE_STRING(self.nickname),
-              @"openid":SAFE_STRING(self.openid),
-              @"unionid":SAFE_STRING(self.unionid),
-              @"openId":SAFE_STRING(self.openId),
-              @"avatarUrl":SAFE_STRING(self.avatarUrl)
-  */
+Future<LoginModel?> doFacebookLogin(Map<String, String> body) async {
+  Map<String, dynamic> body = {
+    'email': 'email',
+    'headimgurl': 'headimgurl',
+    'nickname': 'nickname',
+    'openid': 'openid',
+    'unionid': 'unionid',
+    'openId': 'openId',
+    'avatarUrl': 'avatarUrl',
+  };
+
+  return await post('/user/facebookLogin', body: body, model: LoginModel);
 }
 
 // 驗證: 獲取最新版本訊息
 Future<APIUpdateModel?> getLatestVersion() async {
-  return await post('/app/checkUpdateV2').then((value) {
-    try {
-      var item = APIBaseModel.fromJson(value, model: APIUpdateModel);
-
-      return item.code == 200 ? item.data : null;
-    } catch (e) {
-      Logger().e(e.toString());
-      return null;
-    }
-  });
+  return await post('/app/checkUpdateV2', model: APIUpdateModel);
 }
 
-// 操作: 蘋果支付
-Future doApplePay() async {
-  // /pay/handleApplePay
-}
+// // 操作: 蘋果支付
+// Future doApplePay() async {
+//   // /pay/handleApplePay
+// }
 
-// 查詢: 支付列表
-Future getPaymentList() async {
-  // /order/getPaymentList
-}
+// // 查詢: 支付列表
+// Future getPaymentList() async {
+//   // /order/getPaymentList
+// }
 
 // 獲取: 用戶訊息
-Future<UserInfoModel?> loadUserInfo() async {
-  // /order/getPaymentList
-  return await post('/user/userBase').then((value) {
-    try {
-      var item = APIBaseModel.fromJson(value, model: UserInfoModel);
-
-      if (item.code == 200) {
-        UserInfoModel user = item.data;
-        print(user.createTime);
-      }
-
-      return item.code == 200 ? item.data : null;
-    } catch (e) {
-      Logger().e(e.toString());
-      return null;
-    }
-  });
+Future<UserProvider?> loadUserInformation() async {
+  return await post('/user/userBase', model: UserProvider);
 }
 
 // 操作: 登出
 Future<LoginModel?> doLogout() async {
   return await post('/user/logout').then((value) {
-    try {
-      var item = APIBaseModel.fromJson(value, model: LoginModel);
+    var item = APIBaseModel.fromJson(value, model: LoginModel);
 
-      return item.code == 200 ? item.data : null;
-    } catch (e) {
-      Logger().e(e.toString());
+    // 成功後，本地保存 uid 和 session，用於後續調接口時使用
+    if (item.code == 200) {
+      API_UID = item.data.uid;
+      API_SESSION = item.data.session;
+      return item.data;
+    } else {
       return null;
     }
   });
+}
+
+// 操作: 刪除帳號
+Future doDeleteAccount() async {
+  return await post('/user/markRevoke');
+}
+
+// 獲取: 廣告列表
+Future loadAdvertisementList() async {
+  return await post('/ad/getShowAdConfigV2');
+}
+
+// 獲取: 待驗證
+Future loadHomeChannelList() async {
+  return await post('/column/zoneColumnListNew', body: {'zone_type': '1'});
+}
+
+// 獲取: 待驗證
+Future loadHomeChannelList2() async {
+  return await post('/column/columnTypeList', body: {'columnTypePid': '1'});
+}
+
+// 獲取: 待驗證
+Future loadHomeChannelList3() async {
+  return await post('/column/columnTheaterList', body: {'columnTypePid': '1'});
 }
 
 //
@@ -194,41 +183,50 @@ Future<TheaterDetailModel?> loadTheaterDetail(String tid) async {
 }
 
 // 操作: 收藏/取消收藏劇集
-Future<UserInfoModel?> doCollectEpisodes({
+Future<UserProvider?> doCollectEpisodes({
   bool isCollect = true,
   String theaterId = '',
 }) async {
-  String path = '';
+  String path = isCollect ? '/theater/toCollect' : '/theater/cancelCollect';
 
-  path = isCollect ? '/theater/toCollect' : '/theater/cancelCollect';
-
-  return await post(path, body: {'theater_id': theaterId}).then((value) {
-    try {
-      return null;
-      // var item = APIBaseModel.fromJson(value, UserInfoModel);
-
-      // return item.code == 200 ? item.data : null;
-    } catch (e) {
-      Logger().e(e.toString());
-      return null;
-    }
-  });
+  return await post(path, body: {'theater_id': theaterId}, model: UserProvider);
 }
 
 // 操作:
 Future<NewsModel?> loadNews({String newsId = ''}) async {
-  return await post('/news/newsDetail', body: {'news_id': newsId}).then((
-    value,
-  ) {
-    try {
-      var item = APIBaseModel.fromJson(value, model: NewsModel);
+  return await post(
+    '/news/newsDetail',
+    body: {'news_id': newsId},
+    model: NewsModel,
+  );
+}
 
-      return item.code == 200 ? item.data : null;
-    } catch (e) {
-      Logger().e(e.toString());
-      return null;
-    }
-  });
+// 獲取: 充值方式列表
+Future loadPaymentMethodList() async {
+  return await post('/order/getOrderMethodNew');
+}
+
+// 獲取: 充值紀錄列表
+Future loadPaymentHistory() async {
+  return await post('/order/getPaymentList');
+}
+
+// 獲取: 劇集解鎖紀錄
+Future loadEpisodeUnlockHistory() async {
+  return await post('/order/getUnlockList');
+}
+
+// 獲取: Bonus 獲取紀錄
+Future<List<BonusAcquisitionHistoryModel>> loadBonusAcquisitionHistory() async {
+  return await post(
+    '/order/getCoinList',
+    // model: List<BonusAcquisitionHistoryModel>,
+  );
+}
+
+// 獲取: 未完成
+Future loadOrderMethod() async {
+  return await post('/order/getOrderMethodNew');
 }
 
 /*

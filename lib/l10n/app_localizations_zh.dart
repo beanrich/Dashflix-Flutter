@@ -196,7 +196,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get more_like_this => '更多类似影集';
+  String get more_like_this => '更多类似剧集';
 
   @override
   String episode_n_unlock_price(int count) {
@@ -279,6 +279,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bonus_acquisition_history => '奖金获取纪录';
+
+  @override
+  String get no_data => '没有数据';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -473,7 +476,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
-  String get more_like_this => '更多类似影集';
+  String get more_like_this => '更多类似剧集';
 
   @override
   String episode_n_unlock_price(int count) {
@@ -556,6 +559,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get bonus_acquisition_history => '奖金获取纪录';
+
+  @override
+  String get no_data => '没有数据';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -750,7 +756,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get more_like_this => '更多類似影集';
+  String get more_like_this => '更多類似劇集';
 
   @override
   String episode_n_unlock_price(int count) {
@@ -833,4 +839,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get bonus_acquisition_history => '獎金獲取紀錄';
+
+  @override
+  String get no_data => '沒有數據';
 }

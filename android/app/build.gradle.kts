@@ -3,11 +3,11 @@ plugins {
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
-//    id "com.google.gms.google-services"
+    id("com.google.gms.google-services") version "4.4.3" apply false
 }
 
 android {
-    namespace = "com.example.dashflix"
+    namespace = "com.phshort.dashflix"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -22,7 +22,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.dashflix"
+        applicationId = "com.phshort.dashflix"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -47,5 +47,15 @@ flutter {
 dependencies {
     implementation("com.google.android.gms:play-services-auth:21.3.0")
     implementation("com.google.gms:google-services:4.4.2")
+
+//    implementation("androidx.credentials:credentials:1.6.0-alpha05")
+//    implementation("androidx.credentials:credentials-play-services-auth:1.6.0-alpha05")
+//    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+
+//    implementation("com.google.android.gms:play-services-ads-identifier:18.2.0")
+//    implementation("com.google.android.gms:play-services-ads:24.2.0")
+
     implementation("com.facebook.android:facebook-login:latest.release")
+    implementation(platform("com.google.firebase:firebase-bom:34.3.0"))
+    implementation("com.google.firebase:firebase-analytics")
 }

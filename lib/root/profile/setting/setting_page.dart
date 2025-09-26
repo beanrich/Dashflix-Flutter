@@ -1,5 +1,6 @@
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
-import 'package:dashflix/root/profile/setting_provider.dart';
+import 'package:dashflix/root/profile/setting/setting_provider.dart';
 import 'package:dashflix/utils/color_border_button.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
@@ -120,21 +121,22 @@ class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
                 ],
               ),
 
-              //
-              Column(
-                children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16),
-                    child: ColorBorderButton(
-                      local(context).sign_out,
-                      onTap: () {
-                        print('did pressed sign out');
-                      },
+              // 按鈕: 登出
+              if (context.watch<UserProvider>().isVisitor)
+                Column(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: ColorBorderButton(
+                        local(context).sign_out,
+                        onTap: () {
+                          context.read<SettingProvider>().doLogout(context);
+                        },
+                      ),
                     ),
-                  ),
-                  (MediaQuery.of(context).padding.bottom + 16).heightSpace(),
-                ],
-              ),
+                    (MediaQuery.of(context).padding.bottom + 16).heightSpace(),
+                  ],
+                ),
             ],
           ),
         ],

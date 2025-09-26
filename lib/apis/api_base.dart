@@ -13,18 +13,41 @@ import 'package:uuid/uuid.dart';
 // 接口使用的常數
 String API_DEVICE_ID = '';
 String API_DEVICE_MODEL = '';
-int API_UID = 0;
+String API_UID = '';
 String API_SESSION = '';
 String LOCAL_LANGUAGE = '';
 
+// 獲取:
+Future<dynamic> post(
+  String url, {
+  Map<String, dynamic>? body,
+  dynamic model,
+}) async {
+  return await apiPost(url, body: body).then((value) {
+    // 不需轉換為 model
+    if (model == null) return value;
+
+    // 需要轉換為 model
+    try {
+      var item = APIBaseModel.fromJson(value, model: model);
+
+      return item.code == 200 ? item.data : null;
+    } catch (e) {
+      Logger().e(e.toString());
+      return null;
+    }
+  });
+}
+
 // POST 請求
 // 所有請求的 body 都會自動填充 uid 和 session
-Future post(
+Future apiPost(
   String path, {
   Map<String, dynamic>? body,
   bool isPrintResponseBody = true,
   bool isPrintError = true,
 }) async {
+  var log = Logger();
   var domain = IS_UAT_MODE ? URL_DOMAIN_UAT : URL_DOMAIN_ONLINE;
   String url = '$domain/$URL_APP_ID/$URL_CHANNEL_ID$path';
 
@@ -33,9 +56,19 @@ Future post(
   body = await fillBasicInfo(body); // 填充基礎訊息
   body = localSign(body); // 本地簽名
 
-  var log = Logger();
-  log.i(url);
-  log.i(body);
+  //
+  var logText = '';
+  logText += '[POST]\n';
+  logText += url;
+  // logText += '[HEADER]';
+  // logText += head
+
+  logText += '\n\n[REQUEST]\n';
+  logText += jsonEncode(body);
+  // log.i(logText);
+
+  var qid = Uuid().v4().replaceAll('-', '');
+  print('qid = $qid');
 
   //
   final response = await http.post(
@@ -43,28 +76,41 @@ Future post(
     headers: {
       'Content-Type': 'application/json',
       'app-version': APP_VERSION,
-      'requestId': Uuid().v4(),
+      'Language': getLocalLanguage(),
+      'qid': qid,
     },
     body: jsonEncode(body),
   );
 
   //
   if (response.statusCode == 200) {
+    logText += '\n\n[RESPONSE]\n';
+    logText += response.body;
+    logText += '\n\n';
     try {
       final body = json.decode(response.body);
 
-      if (isPrintResponseBody) log.i(body);
+      // logText += body;
+
+      if (isPrintResponseBody) {
+        log.i(logText);
+        // log.i(body);
+      }
 
       var item = APIBaseModel.fromJson(body);
 
       if (item.code == 200) {
         return body;
       } else {
-        throw item.msg;
+        log.e(logText);
+        // throw item.msg;
+        Fluttertoast.showToast(msg: item.msg);
       }
     } catch (e) {
-      log.e(url);
-      throw (e.toString());
+      logText += e.toString();
+
+      log.e(logText);
+      // throw (e.toString());
     }
   } else {
     if (isPrintError) {

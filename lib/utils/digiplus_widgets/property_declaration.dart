@@ -26,7 +26,7 @@ class DigiPlusPropertyDeclaration extends StatelessWidget {
             '@Dashflix ${local(context).all_rights_reserved}',
             style: TextStyle(color: COLOR_ACCENT, fontSize: 10),
           ),
-          // SizedBox(height: 36),
+          // 36.heightSpace(),
         ],
       ),
     );

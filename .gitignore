@@ -1,2 +1,4 @@
 build/
 .dart_tool/
+
+android/app/release/app-release.aab

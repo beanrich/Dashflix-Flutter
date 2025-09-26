@@ -140,7 +140,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
         // 中間: 播放狀態
         Positioned.fill(child: initControlView()),
 
-        // 右側: 觀影數、影集清單
+        // 右側: 觀影數、劇集清單
         Positioned(
           right: 18,
           bottom: 160,
@@ -164,9 +164,9 @@ class ShortDetailPageState extends State<ShortDetailPage>
     );
   }
 
-  // 右側: 觀影數、影集清單
+  // 右側: 觀影數、劇集清單
   Widget initRightView(BuildContext context) {
-    // 假數據，影集列表
+    // 假數據，劇集列表
     List<int> items = [];
     for (var i = 0; i < 10; i++) {
       items.add(i);
@@ -182,7 +182,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
         ),
         17.heightSpace(),
 
-        // 影集列表
+        // 劇集列表
         initRightViewCell(
           'icon_episodes_48',
           local(context).episodes,
@@ -306,7 +306,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
     );
   }
 
-  // 點擊: 影集詳情
+  // 點擊: 劇集詳情
   void didPressedDetail() {
     print(visController.value);
     // 防呆: 避免控制層在隱藏狀態下被點擊
@@ -327,7 +327,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
     });
   }
 
-  // 點擊: 影集列表
+  // 點擊: 劇集列表
   void didPressedList(List<int> items) {
     // 防呆: 避免控制層在隱藏狀態下被點擊
     if (visController.value >= 1.0) return;

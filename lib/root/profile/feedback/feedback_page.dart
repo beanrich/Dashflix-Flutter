@@ -1,4 +1,4 @@
-import 'package:dashflix/root/profile/feedback_provider.dart';
+import 'package:dashflix/root/profile/feedback/feedback_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/extension/text.dart';

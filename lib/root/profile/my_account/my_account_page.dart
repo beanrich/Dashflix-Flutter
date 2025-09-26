@@ -1,5 +1,5 @@
 import 'package:dashflix/root/profile/dialog/activation_code_dialog.dart';
-import 'package:dashflix/root/profile/my_account_provider.dart';
+import 'package:dashflix/root/profile/my_account/my_account_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/extension/int.dart';
@@ -11,6 +11,9 @@ import 'package:provider/provider.dart';
 
 class MyAccountPage extends StatelessWidget {
   const MyAccountPage({super.key});
+
+  MyAccountProvider readProvider(BuildContext context) =>
+      context.read<MyAccountProvider>();
 
   @override
   Widget build(BuildContext context) {
@@ -68,9 +71,7 @@ class MyAccountPage extends StatelessWidget {
 
             //
             GestureDetector(
-              onTap: () {
-                context.read<MyAccountProvider>().didPressedTopUp();
-              },
+              onTap: () => readProvider(context).didPressedTopUp(),
               child: Container(
                 height: 40,
                 decoration: BoxDecoration(
@@ -87,31 +88,21 @@ class MyAccountPage extends StatelessWidget {
               children: [
                 initCell(
                   local(context).top_up_history,
-                  onTap: () {
-                    context.read<MyAccountProvider>().didPressedTopUpHistory();
-                  },
+                  onTap: () => readProvider(context).didPressedTopUpHistory(),
                 ),
                 initCell(
                   local(context).ep_unlock_history,
-                  onTap: () {
-                    context
-                        .read<MyAccountProvider>()
-                        .didPressedDramaUnlockHistory();
-                  },
+                  onTap: () =>
+                      readProvider(context).didPressedEpisodeUnlockHistory(),
                 ),
                 initCell(
                   local(context).auto_unlock_history,
-                  onTap: () {
-                    context
-                        .read<MyAccountProvider>()
-                        .didPressedAutoLockHistory();
-                  },
+                  onTap: () =>
+                      readProvider(context).didPressedAutoUnlockHistory(),
                 ),
                 initCell(
                   local(context).bonus_acquisition_history,
-                  onTap: () {
-                    context.read<MyAccountProvider>().didPressedBonusHistory();
-                  },
+                  onTap: () => readProvider(context).didPressedBonusHistory(),
                 ),
               ],
             ),

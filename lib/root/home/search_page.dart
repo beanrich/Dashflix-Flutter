@@ -192,7 +192,7 @@ class SearchPageState extends State<SearchPage> {
             SizedBox(width: 108, height: 143, child: DramaCover()),
             8.widthSpace(),
 
-            // 右側: 影集標題和描述
+            // 右側: 劇集標題和描述
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

@@ -1,6 +1,6 @@
 // 登錄
 class LoginModel {
-  int uid = 0;
+  String uid = '';
   String session = '';
   int isNew = 0;
   int bindSocialAward = 0;
@@ -9,8 +9,9 @@ class LoginModel {
   int hasPayment = 0;
   String resourceVersionUrl = '';
 
+  LoginModel();
   LoginModel.fromJson(Map<String, dynamic> map) {
-    uid = map['uid'] ?? 0;
+    uid = map['uid'] ?? '';
     session = map['session'] ?? '';
     isNew = map['isNew'] ?? '';
     bindSocialAward = map['bind_social_award'] ?? 0;

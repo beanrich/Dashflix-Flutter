@@ -14,6 +14,9 @@ class WelcomePage extends StatelessWidget {
     var provider = context.watch<WelcomeProvider>();
     var percentage = provider.stepCount / provider.stepTotal;
 
+    // 設備登錄、預加載數據
+    context.read<WelcomeProvider>().preloadData(context);
+
     return AnnotatedRegion(
       value: SystemUiOverlayStyle.light, // 狀態列改為白色
       child: Scaffold(

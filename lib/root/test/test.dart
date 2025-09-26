@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dashflix/config.dart';
-import 'package:dashflix/apis/interface.dart';
+import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/root/home/search_page.dart';
-import 'package:dashflix/root/profile/account_setting_page.dart';
+// import 'package:dashflix/root/profile/account_setting_page.dart';
 import 'package:dashflix/root/profile/delete_account_page.dart';
-import 'package:dashflix/root/profile/feedback_page.dart';
+import 'package:dashflix/root/profile/feedback/feedback_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -26,24 +26,30 @@ class TestPage extends StatelessWidget {
       appBar: AppBar(title: Text('臨時性功能列表')),
       body: ListView(
         children: [
-          initCell('版本升級判斷', didPressedVersion),
-          initCell('判斷本地語言', checkLocalLanguage),
-          initCell('Facebook Login', didPressedFacebookLogin),
-          initCell('Google Login', didPressedGoogleLogin),
-          if (Platform.isIOS) initCell('Apple Login', didPressedAppleLogin),
-          initCell('API: /user/deviceLogin', doDeviceLogin),
-          initCell('API: /app/checkUpdateV2', getLatestVersion),
-          initCell('API: /user/logout', doLogout),
-          initCell('API: /user/userBase', loadUserInfo),
-          initCell('API: /column/zoneColumnListNew', didPressedHomeList),
-          initCell('API: /theater/theaterDetailNew', didPressedTheaterDetail),
-          initCell('API: /theater/toCollect', didPressedCollect),
-          initCell('API: /theater/cancelCollect', didPressedCancelCollect),
-          initCell('API: /news/newsDetail', didPressedLoadNews),
-          initCell('Delete Account', () => Get.to(DeleteAccountPage())),
-          // initCell('Feedback', () => Get.to(FeedbackPage())),
-          initCell('Account Setting', () => Get.to(AccountSettingPage())),
-          initCell('Search', () => Get.to(SearchPage())),
+          initCell('loadHomeChannelList', loadHomeChannelList),
+          initCell('getShowAdConfigV2', loadAdvertisementList),
+          initCell('appleLogin', testAppleLogin),
+          initCell('facebookLogin', testFacebookLogin),
+          initCell('googleLogin', testGoogleLogin),
+          initCell('loadUserInformation', loadUserInformation),
+          // initCell('版本升級判斷', didPressedVersion),
+          // initCell('判斷本地語言', checkLocalLanguage),
+          // initCell('Facebook Login', didPressedFacebookLogin),
+          // initCell('Google Login', didPressedGoogleLogin),
+          // if (Platform.isIOS) initCell('Apple Login', didPressedAppleLogin),
+          // initCell('API: /user/deviceLogin', doDeviceLogin),
+          // initCell('API: /app/checkUpdateV2', getLatestVersion),
+          // initCell('API: /user/logout', doLogout),
+          // initCell('API: /user/userBase', loadUserInfo),
+          // initCell('API: /column/zoneColumnListNew', didPressedHomeList),
+          // initCell('API: /theater/theaterDetailNew', didPressedTheaterDetail),
+          // initCell('API: /theater/toCollect', didPressedCollect),
+          // initCell('API: /theater/cancelCollect', didPressedCancelCollect),
+          // initCell('API: /news/newsDetail', didPressedLoadNews),
+          // initCell('Delete Account', () => Get.to(DeleteAccountPage())),
+          // // initCell('Feedback', () => Get.to(FeedbackPage())),
+          // initCell('Account Setting', () => Get.to(AccountSettingPage())),
+          // initCell('Search', () => Get.to(SearchPage())),
         ],
       ),
     );
@@ -62,6 +68,29 @@ class TestPage extends StatelessWidget {
         padding: EdgeInsets.only(left: 8, right: 8),
         child: Text(title),
       ),
+    );
+  }
+
+  void testAppleLogin() async {
+    await doAppleLogin(
+      openId: 'openId',
+      email: 'email',
+      name: 'name',
+      authorizationCode: 'authorizationCode',
+      identityToken: 'identityToken',
+    );
+  }
+
+  void testFacebookLogin() async {
+    await doFacebookLogin({});
+  }
+
+  void testGoogleLogin() async {
+    await doGoogleLogin(
+      openId: 'openId',
+      email: 'email',
+      avatar: 'avatar',
+      name: 'name',
     );
   }
 
@@ -201,52 +230,52 @@ class TestPage extends StatelessWidget {
 
   // 點擊: 谷歌登錄
   void didPressedGoogleLogin() async {
-    print('didPressed Google Login');
+    // print('didPressed Google Login');
 
-    // 安卓平台需要先傳入 serverClientId
-    if (Platform.isIOS) {
-      launchGoogleLogin();
-    } else if (Platform.isAndroid) {
-      try {
-        unawaited(
-          GoogleSignIn.instance
-              .initialize(clientId: '', serverClientId: SERVER_CLIENT_ID)
-              .then((_) {
-                // Logger().i(i2.toString());
-                print('開始？');
-                launchGoogleLogin();
-                // GoogleSignIn.instance.attemptLightweightAuthentication();
-              }),
-        );
-      } catch (e) {
-        print(e.toString());
-        print('失敗');
-      }
-    }
+    // // 安卓平台需要先傳入 serverClientId
+    // if (Platform.isIOS) {
+    //   launchGoogleLogin();
+    // } else if (Platform.isAndroid) {
+    //   try {
+    //     unawaited(
+    //       GoogleSignIn.instance
+    //           .initialize(clientId: '', serverClientId: SERVER_CLIENT_ID)
+    //           .then((_) {
+    //             // Logger().i(i2.toString());
+    //             print('開始？');
+    //             launchGoogleLogin();
+    //             // GoogleSignIn.instance.attemptLightweightAuthentication();
+    //           }),
+    //     );
+    //   } catch (e) {
+    //     print(e.toString());
+    //     print('失敗');
+    //   }
+    // }
   }
 
   // 拉起: 谷歌登入彈窗
   void launchGoogleLogin() async {
     print('launchGoogleLogin');
-    try {
-      var info = await GoogleSignIn.instance.authenticate();
+    // try {
+    //   var info = await GoogleSignIn.instance.authenticate();
 
-      print('authenticate 成功');
+    //   print('authenticate 成功');
 
-      doGoogleLogin(
-        openId: info.id,
-        email: info.email,
-        avatar: info.photoUrl ?? '',
-        name: info.displayName ?? '',
-      ).then((item) {
-        if (item == null) return;
-        print(item.uid);
-        print('結束');
-      });
-    } catch (e) {
-      print(e.toString());
-      print('authenticate 失敗');
-    }
+    //   doGoogleLogin(
+    //     openId: info.id,
+    //     email: info.email,
+    //     avatar: info.photoUrl ?? '',
+    //     name: info.displayName ?? '',
+    //   ).then((item) {
+    //     if (item == null) return;
+    //     print(item.uid);
+    //     print('結束');
+    //   });
+    // } catch (e) {
+    //   print(e.toString());
+    //   print('authenticate 失敗');
+    // }
   }
 
   // 獲取: 首頁劇集列表

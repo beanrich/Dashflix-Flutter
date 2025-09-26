@@ -1,5 +1,5 @@
 import 'package:dashflix/root/profile/background_top_image.dart';
-import 'package:dashflix/root/profile/watch_history_provider.dart';
+import 'package:dashflix/root/profile/watch_history/watch_history_provider.dart';
 import 'package:dashflix/utils/digiplus_checkbox.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/double.dart';
@@ -17,8 +17,10 @@ class WatchHistoryPage extends StatelessWidget {
 
   final refreshController = RefreshController();
 
-  watchProvider(BuildContext context) => context.watch<WatchHistoryProvider>();
-  readProvider(BuildContext context) => context.read<WatchHistoryProvider>();
+  WatchHistoryProvider watchProvider(BuildContext context) =>
+      context.watch<WatchHistoryProvider>();
+  WatchHistoryProvider readProvider(BuildContext context) =>
+      context.read<WatchHistoryProvider>();
 
   @override
   Widget build(BuildContext context) {

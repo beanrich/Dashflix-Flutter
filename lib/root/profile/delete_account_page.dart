@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dashflix/root/profile/background_top_image.dart';
+import 'package:dashflix/root/profile/delete_account_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
@@ -8,41 +9,19 @@ import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
 import 'package:dashflix/utils/color_border_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class DeleteAccountPage extends StatefulWidget {
+class DeleteAccountPage extends StatelessWidget {
   const DeleteAccountPage({super.key});
 
   @override
-  DeleteAccountPageState createState() => DeleteAccountPageState();
-}
-
-class DeleteAccountPageState extends State<DeleteAccountPage> {
-  int seconds = 7;
-  Timer? timer;
-
-  @override
-  void initState() {
-    super.initState();
-
-    // 預設倒數 10 秒
-    seconds = 10;
-    timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      setState(() {
-        seconds -= 1;
-      });
-      if (seconds <= 0) timer.cancel();
-    });
-  }
-
-  @override
-  void dispose() {
-    timer?.cancel();
-    timer = null;
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    //
+    DeleteAccountProvider watchProvider = context
+        .watch<DeleteAccountProvider>();
+    DeleteAccountProvider readProvider = context.read<DeleteAccountProvider>();
+
+    //
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: Stack(
@@ -75,17 +54,17 @@ class DeleteAccountPageState extends State<DeleteAccountPage> {
                       ),
                     ],
                   ),
-                  // ),
                 ),
 
                 // 刪除按鈕
                 16.heightSpace(),
                 ColorBorderButton(
-                  seconds > 0
-                      ? local(context).delete_account_count(seconds)
+                  watchProvider.seconds > 0
+                      ? local(
+                          context,
+                        ).delete_account_count(readProvider.seconds)
                       : local(context).delete_account,
-                  // isEnabled: seconds <= 0,
-                  onTap: didPressedDelete,
+                  onTap: () => readProvider.didPressedDelete(context),
                 ),
                 MediaQuery.of(context).padding.bottom.heightSpace(),
               ],
@@ -94,13 +73,5 @@ class DeleteAccountPageState extends State<DeleteAccountPage> {
         ],
       ),
     );
-  }
-
-  // 點擊: 刪除
-  void didPressedDelete() {
-    // 防呆
-    if (seconds > 0) return;
-
-    print('didPressedDelete');
   }
 }

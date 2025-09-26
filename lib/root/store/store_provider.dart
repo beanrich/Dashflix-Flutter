@@ -1,3 +1,4 @@
+import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/root/store/store_info_dialog.dart';
 import 'package:dashflix/root/store/subscription_success_dialog.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,11 @@ class StoreProvider extends ChangeNotifier {
   //
   StoreProvider({bool showBack = false}) {
     isShowBack = showBack;
+    loadData();
+  }
+
+  void loadData() async {
+    await loadPaymentMethodList();
   }
 
   // 已切換到當前分頁
@@ -17,6 +23,8 @@ class StoreProvider extends ChangeNotifier {
 
   // 點擊: 導航列右側的信息按鈕
   void didPressedInfo(BuildContext context) {
+    loadData();
+    return;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,

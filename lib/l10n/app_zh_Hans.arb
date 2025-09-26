@@ -60,7 +60,7 @@
     "confirm": "确认",
     "episodes": "剧集",
     "watch_all_n_episodes": "观看全部 {count} 个剧集",
-    "more_like_this": "更多类似影集",
+    "more_like_this": "更多类似剧集",
     "episode_n_unlock_price": "第 {count} 集解锁价格",
     "your_bonus": "你的 Bonus",
     "unlock_now": "立即解锁",
@@ -86,5 +86,6 @@
     "delete_account_tip": "同意协议",
     "top_up_history": "充值纪录",
     "auto_unlock_history": "自动解锁纪录",
-    "bonus_acquisition_history": "奖金获取纪录"
+    "bonus_acquisition_history": "奖金获取纪录",
+    "no_data": "没有数据"
 }

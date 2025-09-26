@@ -71,7 +71,7 @@ class WatchHistoryProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // 點擊: 影集
+  // 點擊: 劇集
   void didPressedItem(int index) {
     print('did Pressed Item at $index');
   }

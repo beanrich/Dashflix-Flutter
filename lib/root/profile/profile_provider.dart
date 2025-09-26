@@ -1,16 +1,16 @@
-import 'package:dashflix/root/profile/feedback_page.dart';
-import 'package:dashflix/root/profile/feedback_provider.dart';
-import 'package:dashflix/root/profile/inbox_page.dart';
-import 'package:dashflix/root/profile/inbox_provider.dart';
-import 'package:dashflix/root/profile/my_account_page.dart';
-import 'package:dashflix/root/profile/my_account_provider.dart';
+import 'package:dashflix/root/profile/feedback/feedback_page.dart';
+import 'package:dashflix/root/profile/feedback/feedback_provider.dart';
+import 'package:dashflix/root/profile/inbox/inbox_page.dart';
+import 'package:dashflix/root/profile/inbox/inbox_provider.dart';
+import 'package:dashflix/root/profile/my_account/my_account_page.dart';
+import 'package:dashflix/root/profile/my_account/my_account_provider.dart';
 import 'package:dashflix/root/profile/my_list_page.dart';
-import 'package:dashflix/root/profile/setting_page.dart';
-import 'package:dashflix/root/profile/setting_provider.dart';
+import 'package:dashflix/root/profile/setting/setting_page.dart';
+import 'package:dashflix/root/profile/setting/setting_provider.dart';
 import 'package:dashflix/root/profile/signin_page.dart';
 import 'package:dashflix/root/profile/version_info_page.dart';
-import 'package:dashflix/root/profile/watch_history_page.dart';
-import 'package:dashflix/root/profile/watch_history_provider.dart';
+import 'package:dashflix/root/profile/watch_history/watch_history_page.dart';
+import 'package:dashflix/root/profile/watch_history/watch_history_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/get_core.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -52,7 +52,7 @@ class ProfileProvider extends ChangeNotifier {
   }
 
   // 點擊: 我的清單
-  void didPressedMyList() {
+  void didPressedMyList(BuildContext context) async {
     Get.to(MyListPage());
   }
 

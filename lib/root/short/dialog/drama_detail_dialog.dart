@@ -47,7 +47,7 @@ class DramaDetailDialogState extends State<DramaDetailDialog> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // 頂部: 影集訊息
+                // 頂部: 劇集訊息
                 initHeaderView(),
                 24.heightSpace(),
 
@@ -55,7 +55,7 @@ class DramaDetailDialogState extends State<DramaDetailDialog> {
                 Text(local(context).more_like_this, style: inter700_16),
                 16.heightSpace(),
 
-                // 影集列表
+                // 劇集列表
                 Expanded(
                   child: SmartRefresher(
                     controller: refreshController,
@@ -97,7 +97,7 @@ class DramaDetailDialogState extends State<DramaDetailDialog> {
     );
   }
 
-  // 頂部: 影集訊息
+  // 頂部: 劇集訊息
   Widget initHeaderView() {
     return Column(
       children: [

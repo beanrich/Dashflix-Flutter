@@ -283,4 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bonus_acquisition_history => 'Bonus Acquisition History';
+
+  @override
+  String get no_data => 'No Data';
 }

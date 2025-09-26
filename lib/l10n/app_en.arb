@@ -201,5 +201,7 @@
     "auto_unlock_history": "Auto Unlock History",
     "@auto_unlock_history": {},
     "bonus_acquisition_history": "Bonus Acquisition History",
-    "@bonus_acquisition_history": {}
+    "@bonus_acquisition_history": {},
+    "no_data": "No Data",
+    "@no_data": {}
 }
