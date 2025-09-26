@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:dashflix/utils/extension/int.dart';
 import 'package:flutter/material.dart';
 
 /// 獎勵頁面主頁面
@@ -400,37 +401,34 @@ class RewardPage extends StatelessWidget {
   /// [icon] 顯示圖標（目前未使用）
   Widget _buildSocialTaskItem(String bonus, String description, IconData icon) {
     return Container(
-      height: 72,
       decoration: BoxDecoration(
         color: const Color(0xFF2A2A2E),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(6),
         child: Row(
           children: [
             // Simple icon without effects
-            Image.asset(
-              'assets/images/rewards/star_reward_icon.png',
-              width: 36,
-              height: 36,
-              fit: BoxFit.contain,
-            ),
-            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    bonus,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  Row(
+                    children: [
+                      Image.asset('assets/images/rewards/star_reward_icon.png'),
+                      Text(
+                        bonus,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 2),
+                  Padding(padding: EdgeInsetsGeometry.fromLTRB(Left:6),)
                   Text(
                     description,
                     style: const TextStyle(
@@ -439,23 +437,12 @@ class RewardPage extends StatelessWidget {
                       fontWeight: FontWeight.w400,
                     ),
                   ),
+                  10.heightSpace(),
                 ],
               ),
             ),
-            // Simple arrow button
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: const Color(0xFF852EFF),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(
-                Icons.arrow_forward,
-                color: Colors.white,
-                size: 20,
-              ),
-            ),
+            Image.asset('assets/images/rewards/arrow_next.png'),
+            SizedBox(width: 10),
           ],
         ),
       ),
