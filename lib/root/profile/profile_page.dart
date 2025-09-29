@@ -1,12 +1,15 @@
 import 'package:dashflix/config.dart';
 import 'package:dashflix/models/user_provider.dart';
+import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/profile/profile_provider.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/colors.dart';
+import 'package:dashflix/utils/digiplus_loading.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/purple_gradient_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:dashflix/utils/extension/int.dart';
-import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -18,123 +21,165 @@ class ProfilePage extends StatelessWidget {
     ProfileProvider readProvider = context.read<ProfileProvider>();
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: ListView(
-        padding: EdgeInsets.symmetric(horizontal: 16),
+      backgroundColor: COLOR_PRIMARY,
+      body: Stack(
         children: [
-          //
-          DigiPlusNavigationBar(local(context).profile),
-          16.heightSpace(),
-
-          //
-          Row(
+          BackgroundTopImage(),
+          ListView(
+            padding: EdgeInsets.symmetric(horizontal: 16),
             children: [
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                ),
-                clipBehavior: Clip.hardEdge,
-                child: Image.asset('assets/images/logo/logo_app.png'),
-              ),
-              8.widthSpace(),
+              // 頂部: 標題
+              DigiplusNavigationBar(local(context).profile),
+              16.heightSpace(),
+
+              // 頂部: 用戶訊息
+              initHeaderView(context, readProvider),
+              24.heightSpace(),
+
+              // 中間: 我的帳號
+              initInformationView(context, readProvider),
+              16.heightSpace(),
+
+              // 下半部: 功能列表
               Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(userWatchProvider(context).nickname, style: inter500_16),
-                  8.heightSpace(),
-                  Text(
-                    'ID: ${userWatchProvider(context).uid}',
-                    style: inter400_10,
+                  initCell(
+                    'menu_clock_24',
+                    local(context).watch_history,
+                    onTap: () => readProvider.didPressedWatchHistory(),
                   ),
+                  initCell(
+                    'menu_eyes_24',
+                    local(context).my_list,
+                    onTap: () => readProvider.didPressedMyList(context),
+                  ),
+                  initCell(
+                    'menu_headphone_24',
+                    local(context).feedback,
+                    onTap: () => readProvider.didPressedFeedback(context),
+                  ),
+                  initCell(
+                    'menu_mail_24',
+                    local(context).inbox,
+                    onTap: () => readProvider.didPressedInbox(),
+                  ),
+                  initCell(
+                    'menu_gear_24',
+                    local(context).settings,
+                    onTap: () => readProvider.didPressedSetting(),
+                  ),
+                  initCell(
+                    'menu_info_24',
+                    local(context).version_info,
+                    description: 'V$APP_VERSION',
+                    onTap: () => readProvider.didPressedVersionInfo(),
+                  ),
+
+                  //
+                  DigiplusLoading(),
                 ],
               ),
-              Spacer(),
-
-              // 登錄按鈕
-              if (!userWatchProvider(context).isVisitor)
-                GestureDetector(
-                  onTap: () {
-                    context.read<ProfileProvider>().didPressedSignIn();
-                  },
-                  child: Container(
-                    width: 94,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: Color(0xFF3A3A3A), width: 1),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(local(context).sign_in, style: inter500_14),
-                  ),
-                ),
             ],
           ),
-          24.heightSpace(),
+        ],
+      ),
+    );
+  }
 
-          //
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(
-              color: Color(0xFF24252A),
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-            ),
-            child: Column(
-              children: [
-                SizedBox(
-                  height: 52,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(local(context).my_account, style: inter900_20),
-                      GestureDetector(
-                        onTap: () {
-                          context.read<ProfileProvider>().didPressedDetail();
-                        },
-                        child: Row(
-                          children: [
-                            Text(local(context).details, style: inter500_16),
-                            Image.asset(
-                              'assets/images/utils/icon_arrow_forward_24.png',
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+  // 頂部: 用戶訊息
+  Widget initHeaderView(BuildContext context, ProfileProvider readProvider) {
+    var isVisitor = userWatchProvider(context).isVisitor;
+
+    return !isVisitor
+        ? initProfileView(context)
+        : Row(
+            children: [
+              Expanded(child: initProfileView(context)),
+              16.widthSpace(),
+
+              // 登錄按鈕
+              GestureDetector(
+                onTap: () => readProvider.didPressedSignIn(),
+                child: Container(
+                  width: 94,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: Color(0xFF1C1D21),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: Color(0xFF3A3A3A), width: 1),
                   ),
+                  alignment: Alignment.center,
+                  child: Text(local(context).sign_in, style: inter500_14),
                 ),
-                Container(height: 1, color: Color(0x15FFFFFF)),
-                SizedBox(
-                  height: 52,
+              ),
+            ],
+          );
+  }
+
+  // 頭像、暱稱、UID
+  Widget initProfileView(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.max,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(8)),
+          ),
+          clipBehavior: Clip.hardEdge,
+          child: Image.asset('assets/images/logo/logo_app.png'),
+        ),
+        8.widthSpace(),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                userWatchProvider(context).nickname,
+                style: inter500_16,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
+              8.heightSpace(),
+              Text(
+                'ID: ${userWatchProvider(context).uid}',
+                style: inter400_10_50,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // 中間: 我的帳號
+  Widget initInformationView(
+    BuildContext context,
+    ProfileProvider readProvider,
+  ) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8),
+      decoration: BoxDecoration(
+        color: Color(0xFF24252A),
+        borderRadius: BorderRadius.all(Radius.circular(4)),
+      ),
+      child: Column(
+        children: [
+          SizedBox(
+            height: 52,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(local(context).my_account, style: inter700_18),
+                GestureDetector(
+                  onTap: () {
+                    context.read<ProfileProvider>().didPressedDetail();
+                  },
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            1234.formatThousandsPlaceholder(),
-                            style: inter700_18,
-                          ),
-                          Text(local(context).bonus, style: inter400_10),
-                        ],
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          context.read<RootProvider>().changePage(3);
-                        },
-                        child: Container(
-                          width: 100,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(18)),
-                            color: COLOR_SECONDARY,
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            local(context).top_up,
-                            style: inter500_14,
-                          ),
-                        ),
+                      Text(local(context).details, style: inter400_12),
+                      4.widthSpace(),
+                      Image.asset(
+                        'assets/images/utils/icon_arrow_forward_24.png',
                       ),
                     ],
                   ),
@@ -142,43 +187,34 @@ class ProfilePage extends StatelessWidget {
               ],
             ),
           ),
-          16.heightSpace(),
+          Container(height: 1, color: Color(0x15FFFFFF)),
+          SizedBox(
+            height: 52,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      userReadProvider(
+                        context,
+                      ).bonus.formatThousandsPlaceholder(),
+                      style: inter700_18,
+                    ),
+                    Text(local(context).bonus, style: inter400_10),
+                  ],
+                ),
 
-          // 下半部功能列表
-          Column(
-            children: [
-              initCell(
-                'menu_clock_24',
-                local(context).watch_history,
-                onTap: () => readProvider.didPressedWatchHistory(),
-              ),
-              initCell(
-                'menu_eyes_24',
-                local(context).my_list,
-                onTap: () => readProvider.didPressedMyList(context),
-              ),
-              initCell(
-                'menu_headphone_24',
-                local(context).feedback,
-                onTap: () => readProvider.didPressedFeedback(context),
-              ),
-              initCell(
-                'menu_mail_24',
-                local(context).inbox,
-                onTap: () => readProvider.didPressedInbox(),
-              ),
-              initCell(
-                'menu_gear_24',
-                local(context).settings,
-                onTap: () => readProvider.didPressedSetting(),
-              ),
-              initCell(
-                'menu_info_24',
-                local(context).version_info,
-                description: 'V$APP_VERSION',
-                onTap: () => readProvider.didPressedVersionInfo(),
-              ),
-            ],
+                // 充值按鈕
+                PurpleGradientButton(
+                  text: local(context).top_up,
+                  width: 100,
+                  height: 32,
+                  onTap: () => readProvider.didPressedTopUp(context),
+                ),
+              ],
+            ),
           ),
         ],
       ),

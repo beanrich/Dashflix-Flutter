@@ -5,6 +5,7 @@ import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/purple_gradient_button.dart';
 import 'package:dashflix/utils/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -62,29 +63,20 @@ class WatchHistoryPage extends StatelessWidget {
                 Column(
                   children: [
                     20.heightSpace(),
-
-                    GestureDetector(
-                      onTap: () {
-                        readProvider(context).didPressedDelete();
-                      },
-                      child: Container(
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 24),
+                      child: PurpleGradientButton(
                         height: 44,
-                        margin: EdgeInsets.symmetric(horizontal: 24),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: watchProvider(context).selectedItems.isEmpty
-                                ? [Color(0xFF4B4B4B), Color(0xFF7D7D7D)]
-                                : [Color(0xFF5718CC), Color(0xFF9459FF)],
-                            begin: AlignmentGeometry.centerLeft,
-                            end: AlignmentGeometry.centerRight,
-                          ),
-                          borderRadius: BorderRadius.circular(22),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(local(context).delete, style: inter700_16),
+                        text: local(context).delete,
+                        textStyle: inter700_16,
+                        colors: watchProvider(context).selectedItems.isEmpty
+                            ? [Color(0xFF4B4B4B), Color(0xFF7D7D7D)]
+                            : [Color(0xFF5718CC), Color(0xFF9459FF)],
+                        onTap: () {
+                          readProvider(context).didPressedDelete();
+                        },
                       ),
                     ),
-
                     MediaQuery.of(context).padding.bottom.heightSpace(),
                   ],
                 ),

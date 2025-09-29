@@ -14,6 +14,9 @@ class WelcomePage extends StatelessWidget {
     var provider = context.watch<WelcomeProvider>();
     var percentage = provider.stepCount / provider.stepTotal;
 
+    // 預加載，降低展示延遲
+    precacheImage(AssetImage('assets/images/signin/ad_phone.png'), context);
+
     // 設備登錄、預加載數據
     context.read<WelcomeProvider>().preloadData(context);
 

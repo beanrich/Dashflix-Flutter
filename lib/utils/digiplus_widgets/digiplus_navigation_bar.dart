@@ -3,22 +3,46 @@ import 'package:dashflix/utils/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class DigiPlusNavigationBar extends StatelessWidget {
+class DigiplusNavigationBar extends StatelessWidget {
   final String title;
+  final TextStyle? titleTextStyle;
   final bool showBack;
   final bool? showRightClose;
   final TextAlign titleTextAlign;
   final Widget? rightWidget;
-  final bool isEnabled;
+  final Function()? onTap;
 
-  const DigiPlusNavigationBar(
+  const DigiplusNavigationBar(
     this.title, {
     super.key,
+    this.titleTextStyle,
     this.showBack = false,
     this.showRightClose = false,
     this.titleTextAlign = TextAlign.left,
     this.rightWidget,
-    this.isEnabled = true,
+    this.onTap,
+  });
+
+  const DigiplusNavigationBar.push(
+    this.title, {
+    super.key,
+    this.titleTextStyle,
+    this.showBack = true,
+    this.showRightClose = false,
+    this.titleTextAlign = TextAlign.left,
+    this.rightWidget,
+    this.onTap,
+  });
+
+  const DigiplusNavigationBar.pop(
+    this.title, {
+    super.key,
+    this.titleTextStyle,
+    this.showBack = false,
+    this.showRightClose = true,
+    this.titleTextAlign = TextAlign.left,
+    this.rightWidget,
+    this.onTap,
   });
 
   @override
@@ -33,11 +57,13 @@ class DigiPlusNavigationBar extends StatelessWidget {
             Center(
               child: Text(
                 title,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                ),
+                style:
+                    titleTextStyle ??
+                    TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                    ),
               ),
             ),
 
@@ -60,11 +86,13 @@ class DigiPlusNavigationBar extends StatelessWidget {
                         )
                       : Text(
                           title,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
-                          ),
+                          style:
+                              titleTextStyle ??
+                              TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w900,
+                              ),
                         ),
 
                   // 撐高度
@@ -95,9 +123,7 @@ class DigiPlusNavigationBar extends StatelessWidget {
         Size32Button(
           assets: 'assets/images/utils/icon_left_arrow_24.png',
           onTap: () {
-            if (isEnabled) {
-              Get.back();
-            }
+            onTap != null ? onTap!() : Get.back();
           },
         ),
         16.widthSpace(),

@@ -282,6 +282,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get no_data => '没有数据';
+
+  @override
+  String get clear_cache => '清除缓存';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -562,6 +565,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get no_data => '没有数据';
+
+  @override
+  String get clear_cache => '清除缓存';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -842,4 +848,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get no_data => '沒有數據';
+
+  @override
+  String get clear_cache => '清除緩存';
 }

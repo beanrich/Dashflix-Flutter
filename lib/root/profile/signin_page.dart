@@ -12,7 +12,7 @@ import 'package:dashflix/root/root_page.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/property_declaration.dart';
-import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/utils.dart';
 // import 'package:firebase_auth/firebase_auth.dart';
@@ -47,10 +47,7 @@ class SignInPage extends StatelessWidget {
             child: Column(
               children: [
                 //
-                DigiPlusNavigationBar(
-                  local(context).sign_in,
-                  showRightClose: true,
-                ),
+                DigiplusNavigationBar.pop(local(context).sign_in),
 
                 // 內容區塊
                 Column(
@@ -312,7 +309,7 @@ class SignInPage extends StatelessWidget {
       body['unionid'] = user['id'];
       body['avatarUrl'] = user['picture']['data']['url'];
 
-      doFacebookLogin(body).then((item) {
+      api.doFacebookLogin(body).then((item) {
         print(item);
       });
     } else {
@@ -517,7 +514,7 @@ class SignInPage extends StatelessWidget {
 
   //
   void testLogin(BuildContext context) async {
-    SmartDialog.showLoading(msg: '');
+    SmartDialog.showLoading();
     var isSuccessed = await context.read<UserProvider>().doGoogleLogin(
       openId: 'openId',
       email: 'email',

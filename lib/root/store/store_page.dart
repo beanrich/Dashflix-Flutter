@@ -13,152 +13,148 @@ import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class StorePage extends StatelessWidget {
-  StorePage({super.key});
-
-  final RefreshController refreshController = RefreshController();
+  const StorePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Provider.value(
-      value: ChangeNotifierProvider(create: (context) => StoreProvider()),
-      child: Scaffold(
-        backgroundColor: COLOR_PRIMARY,
-        body: Stack(
-          children: [
-            BackgroundTopImage(),
+    StoreProvider readProvider = context.read<StoreProvider>();
+    StoreProvider watchProvider = context.watch<StoreProvider>();
 
-            // 導航列
-            Positioned(
-              top: MediaQuery.of(context).padding.top,
-              left: 0,
-              right: 12,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Scaffold(
+      backgroundColor: COLOR_PRIMARY,
+      body: Stack(
+        children: [
+          BackgroundTopImage(),
+
+          // 導航列
+          Positioned(
+            top: MediaQuery.of(context).padding.top,
+            left: 0,
+            right: 12,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // 左上: 返回按鈕
+                context.watch<StoreProvider>().isShowBack
+                    ? Container(
+                        padding: EdgeInsets.only(left: 12),
+                        child: Size32Button(
+                          assets: 'assets/images/utils/icon_left_arrow_24.png',
+                          onTap: () {
+                            Get.back();
+                          },
+                        ),
+                      )
+                    : Container(),
+
+                // 右上: 資訊按鈕
+                SizedBox(
+                  height: 48,
+                  child: Size32Button(
+                    assets: 'assets/images/utils/icon_info_24.png',
+                    onTap: () => readProvider.didPressedInfo(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // 列表數據
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 48,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: SmartRefresher(
+              controller: readProvider.refreshController,
+              onRefresh: () => readProvider.onRefresh(),
+              onLoading: () => readProvider.onLoading(),
+              header: DigiplusRefreshHeader(),
+              child: ListView(
                 children: [
-                  // 左上: 返回按鈕
-                  context.watch<StoreProvider>().isShowBack
-                      ? Container(
-                          padding: EdgeInsets.only(left: 12),
-                          child: Size32Button(
-                            assets:
-                                'assets/images/utils/icon_left_arrow_24.png',
-                            onTap: () {
-                              Get.back();
-                            },
-                          ),
-                        )
-                      : Container(),
+                  // 我的方案
+                  initMyPlanCell(context),
 
-                  // 右上: 資訊按鈕
-                  SizedBox(
-                    height: 48,
-                    child: Size32Button(
-                      assets: 'assets/images/utils/icon_info_24.png',
-                      onTap: () =>
-                          context.read<StoreProvider>().didPressedInfo(context),
+                  39.heightSpace(),
+                  Text(
+                    local(context).store_tip1,
+                    style: inter400_18,
+                    textAlign: TextAlign.center,
+                  ),
+                  17.heightSpace(),
+
+                  GradientText(
+                    local(context).store_tip2,
+                    style: interStyle(w900, 24),
+                    gradient: LinearGradient(
+                      colors: [
+                        Color(0xFFA800FF),
+                        Color(0xFF4464C4),
+                        Color(0xFF0BE1AF),
+                      ],
+                      begin: AlignmentGeometry.topLeft,
+                      end: AlignmentGeometry.bottomRight,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+
+                  12.heightSpace(),
+                  Text(
+                    local(context).store_tip3,
+                    style: inter400_10_50,
+                    textAlign: TextAlign.center,
+                  ),
+                  33.heightSpace(),
+                  initPaymentCell(
+                    context,
+                    0,
+                    local(context).weekly_pass,
+                    90,
+                    Color(0xFF002594),
+                    false,
+                  ),
+                  16.heightSpace(),
+                  initPaymentCell(
+                    context,
+                    1,
+                    local(context).monthly_pass,
+                    199,
+                    Color(0xFF783F05),
+                    false,
+                  ),
+                  16.heightSpace(),
+                  initPaymentCell(
+                    context,
+                    2,
+                    local(context).annual_pass,
+                    999,
+                    Color(0xFF4E32A7),
+                    false,
+                  ),
+
+                  // 臨時
+                  16.heightSpace(),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 18),
+                    child: GestureDetector(
+                      onTap: () {
+                        context.read<StoreProvider>().didSubscriptionSuccessful(
+                          context,
+                        );
+                      },
+                      child: Container(
+                        height: 44,
+                        color: Colors.green,
+                        alignment: Alignment.center,
+                        child: Text('臨時: 訂閱成功彈窗'),
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-
-            // 列表數據
-            Positioned(
-              top: MediaQuery.of(context).padding.top + 48,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: SmartRefresher(
-                controller: refreshController,
-                onRefresh: onRefresh,
-                onLoading: onLoading,
-                header: DigiplusRefreshHeader(),
-                child: ListView(
-                  children: [
-                    // 我的方案
-                    initMyPlanCell(context),
-
-                    39.heightSpace(),
-                    Text(
-                      local(context).store_tip1,
-                      style: inter400_18,
-                      textAlign: TextAlign.center,
-                    ),
-                    17.heightSpace(),
-
-                    GradientText(
-                      local(context).store_tip2,
-                      style: interStyle(w900, 24),
-                      gradient: LinearGradient(
-                        colors: [
-                          Color(0xFFA800FF),
-                          Color(0xFF4464C4),
-                          Color(0xFF0BE1AF),
-                        ],
-                        begin: AlignmentGeometry.topLeft,
-                        end: AlignmentGeometry.bottomRight,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-
-                    12.heightSpace(),
-                    Text(
-                      local(context).store_tip3,
-                      style: inter400_10_50,
-                      textAlign: TextAlign.center,
-                    ),
-                    33.heightSpace(),
-                    initPaymentCell(
-                      context,
-                      0,
-                      local(context).weekly_pass,
-                      90,
-                      Color(0xFF002594),
-                      false,
-                    ),
-                    16.heightSpace(),
-                    initPaymentCell(
-                      context,
-                      1,
-                      local(context).monthly_pass,
-                      199,
-                      Color(0xFF783F05),
-                      false,
-                    ),
-                    16.heightSpace(),
-                    initPaymentCell(
-                      context,
-                      2,
-                      local(context).annual_pass,
-                      999,
-                      Color(0xFF4E32A7),
-                      false,
-                    ),
-
-                    // 臨時
-                    16.heightSpace(),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 18),
-                      child: GestureDetector(
-                        onTap: () {
-                          context
-                              .read<StoreProvider>()
-                              .didSubscriptionSuccessful(context);
-                        },
-                        child: Container(
-                          height: 44,
-                          color: Colors.green,
-                          alignment: Alignment.center,
-                          child: Text('臨時: 訂閱成功彈窗'),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -306,20 +302,5 @@ class StorePage extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  //
-  void onRefresh() {
-    endRefresh();
-  }
-
-  //
-  void onLoading() {
-    endRefresh();
-  }
-
-  void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

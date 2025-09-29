@@ -1,6 +1,9 @@
+import 'package:dashflix/root/short/short_detail_page.dart';
+import 'package:dashflix/root/short/short_detail_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/get_core.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:provider/provider.dart';
 
 class WatchHistoryProvider extends ChangeNotifier {
   bool isEditedMode = false; // 是否為編輯模式
@@ -73,7 +76,12 @@ class WatchHistoryProvider extends ChangeNotifier {
 
   // 點擊: 劇集
   void didPressedItem(int index) {
-    print('did Pressed Item at $index');
+    Get.to(
+      ChangeNotifierProvider(
+        create: (context) => ShortDetailProvider(),
+        child: ShortDetailPage(),
+      ),
+    );
   }
 
   // 點擊: 刪除

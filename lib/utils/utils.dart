@@ -9,6 +9,11 @@ AppLocalizations local(context) {
   return AppLocalizations.of(context)!;
 }
 
+// 本地語言
+bool get isEN => getLocalLanguage() == 'EN'; // 英文
+bool get isSC => getLocalLanguage() == 'CN'; // 簡體中文
+bool get isTC => getLocalLanguage() == 'CT'; // 繁體中文
+
 // 獲取: 本地語言
 String getLocalLanguage() {
   var localName = Platform.localeName;

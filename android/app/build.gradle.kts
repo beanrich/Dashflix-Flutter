@@ -54,6 +54,8 @@ dependencies {
 
 //    implementation("com.google.android.gms:play-services-ads-identifier:18.2.0")
 //    implementation("com.google.android.gms:play-services-ads:24.2.0")
+//    implementation("com.google.android.exoplayer:exoplayer:2.19.1")
+
 
     implementation("com.facebook.android:facebook-login:latest.release")
     implementation(platform("com.google.firebase:firebase-bom:34.3.0"))

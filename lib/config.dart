@@ -1,8 +1,8 @@
 //
-bool IS_UAT_MODE = true; // 是否為 UAT 環境
+bool IS_DEVELOP_MODE = true; // 是否為 UAT 環境
 
 // 應用相關
-String APP_VERSION = '3.0.0';
+String APP_VERSION = '3.0.0'; // 驗證升級時可設置為 1.0.0
 String APP_NAME = 'Dashflix';
 
 // 配置相關

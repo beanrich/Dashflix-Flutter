@@ -48,8 +48,16 @@ Future apiPost(
   bool isPrintError = true,
 }) async {
   var log = Logger();
-  var domain = IS_UAT_MODE ? URL_DOMAIN_UAT : URL_DOMAIN_ONLINE;
+  var domain = IS_DEVELOP_MODE ? URL_DOMAIN_UAT : URL_DOMAIN_ONLINE;
   String url = '$domain/$URL_APP_ID/$URL_CHANNEL_ID$path';
+
+  //
+  Map<String, String> headers = {
+    'Content-Type': 'application/json',
+    'app-version': APP_VERSION,
+    'Language': getLocalLanguage(),
+    'qid': Uuid().v4().replaceAll('-', ''),
+  };
 
   //
   body ??= {};
@@ -60,50 +68,38 @@ Future apiPost(
   var logText = '';
   logText += '[POST]\n';
   logText += url;
-  // logText += '[HEADER]';
-  // logText += head
 
-  logText += '\n\n[REQUEST]\n';
+  logText += '\n\n======= REQUEST =======\n';
+  logText += '[Headers]\n';
+  logText += jsonEncode(headers);
+  logText += '\n[Body]\n';
   logText += jsonEncode(body);
-  // log.i(logText);
-
-  var qid = Uuid().v4().replaceAll('-', '');
-  print('qid = $qid');
 
   //
   final response = await http.post(
     Uri.parse(url),
-    headers: {
-      'Content-Type': 'application/json',
-      'app-version': APP_VERSION,
-      'Language': getLocalLanguage(),
-      'qid': qid,
-    },
+    headers: headers,
     body: jsonEncode(body),
   );
 
   //
+  logText += '\n\n======= RESPONSE =======\n';
+  logText += response.body;
+
+  //
   if (response.statusCode == 200) {
-    logText += '\n\n[RESPONSE]\n';
-    logText += response.body;
-    logText += '\n\n';
     try {
       final body = json.decode(response.body);
-
-      // logText += body;
-
-      if (isPrintResponseBody) {
-        log.i(logText);
-        // log.i(body);
-      }
-
       var item = APIBaseModel.fromJson(body);
 
       if (item.code == 200) {
+        if (isPrintResponseBody) {
+          logText += '\n\n';
+          log.i(logText);
+        }
         return body;
       } else {
         log.e(logText);
-        // throw item.msg;
         Fluttertoast.showToast(msg: item.msg);
       }
     } catch (e) {
@@ -117,7 +113,11 @@ Future apiPost(
       Fluttertoast.showToast(msg: '通信失败');
     }
 
-    log.e(response.body);
+    logText += response.statusCode.toString();
+    logText += '\n';
+    logText += response.body.toString();
+
+    log.e(logText);
 
     return null;
   }

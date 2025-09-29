@@ -10,6 +10,6 @@ class EpisodeUnlockHistoryProvider extends ChangeNotifier {
 
   // 獲取: 數據
   void loadData() async {
-    await loadEpisodeUnlockHistory();
+    await api.loadEpisodeUnlockHistory();
   }
 }

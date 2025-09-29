@@ -633,6 +633,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Data'**
   String get no_data;
+
+  /// No description provided for @clear_cache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Cache'**
+  String get clear_cache;
 }
 
 class _AppLocalizationsDelegate

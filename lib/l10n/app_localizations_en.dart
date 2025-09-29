@@ -286,4 +286,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get no_data => 'No Data';
+
+  @override
+  String get clear_cache => 'Clear Cache';
 }

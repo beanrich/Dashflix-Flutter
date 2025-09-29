@@ -5,7 +5,7 @@ import 'package:dashflix/root/profile/delete_account_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
-import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/color_border_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -31,10 +31,7 @@ class DeleteAccountPage extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Column(
               children: [
-                DigiPlusNavigationBar(
-                  local(context).delete_account,
-                  showBack: true,
-                ),
+                DigiplusNavigationBar.push(local(context).delete_account),
                 16.heightSpace(),
 
                 // 文本訊息

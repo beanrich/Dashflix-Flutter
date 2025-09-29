@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:dashflix/apis/api_interface.dart' as api;
+import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/root_page.dart';
 import 'package:dashflix/root/root_provider.dart';

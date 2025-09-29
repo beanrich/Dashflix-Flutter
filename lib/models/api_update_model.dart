@@ -10,6 +10,7 @@ class APIUpdateModel {
   UpdateLanguageModel tc = UpdateLanguageModel();
 
   //
+  APIUpdateModel();
   APIUpdateModel.fromJson(Map<String, dynamic> map) {
     minimumVersion = map['min_version'] ?? '';
     latestVersion = map['latest_version'] ?? '';

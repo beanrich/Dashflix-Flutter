@@ -1,9 +1,11 @@
 import 'package:dashflix/root/profile/feedback/feedback_provider.dart';
 import 'package:dashflix/utils/colors.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/color_border_button.dart';
+import 'package:dashflix/utils/gradient_text.dart';
 import 'package:dashflix/utils/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -34,37 +36,19 @@ class FeedbackPage extends StatelessWidget {
             children: [
               //
               Container(
-                height: 48,
                 padding: EdgeInsets.symmetric(horizontal: 12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(local(context).feedback, style: inter700_20),
-                    Size32Button(
-                      assets: 'assets/images/utils/icon_close.png',
-                      onTap: () => Get.back(),
-                    ),
-                  ],
+                child: DigiplusNavigationBar.pop(
+                  local(context).feedback,
+                  titleTextStyle: inter700_20,
                 ),
               ),
               60.heightSpace(),
 
               //
-              GradientText(
+              DigiplusGradientText(
                 local(context).feedback_tip1,
-                style: interStyle(w900, 24),
-                gradient: LinearGradient(
-                  colors: [
-                    Color(0xFFA900E5),
-                    Color(0xFF00DFA5),
-                    Color(0xFF00DFA5),
-                  ],
-                  begin: AlignmentGeometry.topLeft,
-                  end: AlignmentGeometry.bottomRight,
-                ),
                 textAlign: TextAlign.center,
               ),
-
               24.heightSpace(),
               Text(
                 local(context).feedback_tip2,

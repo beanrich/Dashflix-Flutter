@@ -12,16 +12,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:open_settings_plus/core/open_settings_plus.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 class SettingProvider extends ChangeNotifier {
+  int cacheSize = 0;
   bool isEnableNotification = false; // 是否啟用推播
-  double cacheSize = 3900000;
 
   //
   SettingProvider() {
     //
+    updateCacheSize();
     sdfwer();
+  }
+
+  // 更新: 快取大小
+  void updateCacheSize() async {
+    cacheSize = await getDocumentsFolderSize();
+    notifyListeners();
+  }
+
+  // 獲取: Documents 文件夾大小
+  Future<int> getDocumentsFolderSize() async {
+    final Directory directory = await getApplicationDocumentsDirectory();
+
+    final file = File(directory.path);
+
+    return await file.exists() ? await file.length() : 0;
   }
 
   // 檢查推播授權狀態
@@ -91,7 +108,7 @@ class SettingProvider extends ChangeNotifier {
 
   // 操作: 登出
   void doLogout(BuildContext context) async {
-    SmartDialog.showLoading(msg: '');
+    SmartDialog.showLoading();
     await context.read<UserProvider>().doLogout();
     SmartDialog.dismiss();
 

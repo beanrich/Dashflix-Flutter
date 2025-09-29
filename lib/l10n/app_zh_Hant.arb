@@ -87,5 +87,6 @@
     "top_up_history": "充值紀錄",
     "auto_unlock_history": "自動解鎖紀錄",
     "bonus_acquisition_history": "獎金獲取紀錄",
-    "no_data": "沒有數據"
+    "no_data": "沒有數據",
+    "clear_cache": "清除緩存"
 }

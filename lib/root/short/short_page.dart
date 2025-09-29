@@ -5,6 +5,7 @@ import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:video_player/video_player.dart';
 
 class StortPage extends StatelessWidget {
   StortPage({super.key});
@@ -13,6 +14,9 @@ class StortPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ShortProvider watchProvider = context.watch<ShortProvider>();
+    ShortProvider readProvider = context.read<ShortProvider>();
+
     return Scaffold(
       body: PageView.builder(
         controller: pageController,
@@ -20,7 +24,7 @@ class StortPage extends StatelessWidget {
           print('pageController onPageChanged');
         },
         scrollDirection: Axis.vertical,
-        itemCount: 10,
+        itemCount: watchProvider.items.length,
         itemBuilder: (context, index) {
           return initCell(context, index);
         },
@@ -42,6 +46,7 @@ class StortPage extends StatelessWidget {
           ),
         ),
 
+        // Positioned.fill(child: VideoPlayer(controller))
         Positioned(
           left: 12,
           right: 12,

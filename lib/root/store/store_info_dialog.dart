@@ -1,3 +1,4 @@
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/size_32_button.dart';
@@ -20,18 +21,9 @@ class StoreInfoDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          SizedBox(
-            height: 48,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(local(context).information, style: inter700_20),
-                Size32Button(
-                  assets: 'assets/images/utils/icon_close.png',
-                  onTap: () => Get.back(),
-                ),
-              ],
-            ),
+          DigiplusNavigationBar.pop(
+            local(context).information,
+            titleTextStyle: inter700_20,
           ),
           Text(
             'datadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadatadata',

@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 
 // 字寬由粗到細、大到小、透明度高到低
 TextStyle inter900_24 = interStyle(w900, 24);
+TextStyle inter900_18 = interStyle(w900, 18);
 TextStyle inter900_20 = interStyle(w900, 20);
 TextStyle inter700_36 = interStyle(w700, 36);
 TextStyle inter700_20 = interStyle(w700, 20);
 TextStyle inter700_18 = interStyle(w700, 18);
 TextStyle inter700_16 = interStyle(w700, 16);
+TextStyle inter700_14 = interStyle(w700, 14);
+TextStyle inter700_12 = interStyle(w700, 12);
 TextStyle inter600_18 = interStyle(w600, 18);
 TextStyle inter600_16 = interStyle(w600, 16);
 TextStyle inter600_12 = interStyle(w600, 12);

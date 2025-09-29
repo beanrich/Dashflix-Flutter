@@ -1,4 +1,4 @@
-import 'package:dashflix/apis/api_interface.dart' as api;
+import 'package:dashflix/apis/api_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -20,7 +20,7 @@ class UserProvider extends ChangeNotifier {
   int hasPayment = 0;
   List<int> collect = [];
   int coins = 0;
-  int bouns = 0;
+  int bonus = 0;
   String vip_date = '';
   int status = 0;
   int ad_count = 0;
@@ -36,7 +36,7 @@ class UserProvider extends ChangeNotifier {
   int expiringBonusCount = 0;
 
   // 本地變量
-  bool get isVisitor => isBindSocial == 1; // 0/1: 遊客/非遊客
+  bool get isVisitor => isBindSocial == 0; // 0/1: 遊客/非遊客
 
   //
   UserProvider();
@@ -50,7 +50,7 @@ class UserProvider extends ChangeNotifier {
     hasPayment = map['hasPayment'] ?? 0;
     collect = map['collect'] ?? [];
     coins = map['coins'] ?? 0;
-    bouns = map['bouns'] ?? 0;
+    bonus = map['bouns'] ?? 0;
     vip_date = map['vip_date'] ?? '';
     status = map['status'] ?? 0;
     ad_count = map['ad_count'] ?? 0;
@@ -101,7 +101,8 @@ class UserProvider extends ChangeNotifier {
   // 操作: 登出
   Future doLogout() async {
     await api.doLogout();
-    await doDeviceLogin();
+    isBindSocial = 0;
+    updateUserInformation();
     notifyListeners();
     return Future.value();
   }
@@ -124,7 +125,7 @@ class UserProvider extends ChangeNotifier {
     hasPayment = item.hasPayment;
     collect = item.collect;
     coins = item.coins;
-    bouns = item.bouns;
+    bonus = item.bonus;
     vip_date = item.vip_date;
     status = item.status;
     ad_count = item.ad_count;

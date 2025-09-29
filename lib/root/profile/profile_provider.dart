@@ -1,16 +1,19 @@
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/feedback/feedback_page.dart';
 import 'package:dashflix/root/profile/feedback/feedback_provider.dart';
 import 'package:dashflix/root/profile/inbox/inbox_page.dart';
 import 'package:dashflix/root/profile/inbox/inbox_provider.dart';
 import 'package:dashflix/root/profile/my_account/my_account_page.dart';
 import 'package:dashflix/root/profile/my_account/my_account_provider.dart';
-import 'package:dashflix/root/profile/my_list_page.dart';
+import 'package:dashflix/root/profile/my_list/my_list_page.dart';
+import 'package:dashflix/root/profile/my_list/my_list_provider.dart';
 import 'package:dashflix/root/profile/setting/setting_page.dart';
 import 'package:dashflix/root/profile/setting/setting_provider.dart';
 import 'package:dashflix/root/profile/signin_page.dart';
 import 'package:dashflix/root/profile/version_info_page.dart';
 import 'package:dashflix/root/profile/watch_history/watch_history_page.dart';
 import 'package:dashflix/root/profile/watch_history/watch_history_provider.dart';
+import 'package:dashflix/root/root_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/get_core.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -19,8 +22,9 @@ import 'package:provider/provider.dart';
 class ProfileProvider extends ChangeNotifier {
   //
   // 已切換到當前分頁
-  void didSwitchToCurrentTab() {
+  void didSwitchToCurrentTab(BuildContext context) {
     print('load data');
+    userReadProvider(context).updateUserInformation();
   }
 
   // 點擊: 登錄
@@ -39,7 +43,9 @@ class ProfileProvider extends ChangeNotifier {
   }
 
   // 點擊: 充值
-  void didPressedTopUp() {}
+  void didPressedTopUp(BuildContext context) {
+    context.read<RootProvider>().didPressedAt(3);
+  }
 
   // 點擊: 觀影歷史
   void didPressedWatchHistory() {
@@ -53,7 +59,12 @@ class ProfileProvider extends ChangeNotifier {
 
   // 點擊: 我的清單
   void didPressedMyList(BuildContext context) async {
-    Get.to(MyListPage());
+    Get.to(
+      ChangeNotifierProvider(
+        create: (context) => MyListProvider(),
+        child: MyListPage(),
+      ),
+    );
   }
 
   // 點擊: 反饋

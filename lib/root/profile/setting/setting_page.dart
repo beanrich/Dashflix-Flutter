@@ -3,10 +3,11 @@ import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/profile/setting/setting_provider.dart';
 import 'package:dashflix/utils/color_border_button.dart';
 import 'package:dashflix/utils/colors.dart';
-import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/purple_gradient_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -50,18 +51,9 @@ class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
                 children: [
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 12),
-                    child: DigiPlusNavigationBar(
+                    child: DigiplusNavigationBar.push(
                       local(context).settings,
-                      showBack: true,
                       titleTextAlign: TextAlign.center,
-                      // rightWidget: GestureDetector(
-                      //   child: Container(
-                      //     width: 32,
-                      //     height: 32,
-                      //     color: Colors.red,
-                      //     child: Image.asset('assets/images/'),
-                      //   ),
-                      // ),
                     ),
                   ),
 
@@ -89,7 +81,7 @@ class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
                         },
                       ),
                       initCell(
-                        local(context).feedback,
+                        local(context).clear_cache,
                         style: 2,
                         onTap: () {
                           context.read<SettingProvider>().didPressedFeedback();
@@ -122,7 +114,7 @@ class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
               ),
 
               // 按鈕: 登出
-              if (context.watch<UserProvider>().isVisitor)
+              if (!context.watch<UserProvider>().isVisitor)
                 Column(
                   children: [
                     Container(
@@ -167,35 +159,24 @@ class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(title, style: inter500_14),
-            if (style == 0)
+            if (style == 0) // 向右箭頭
               Image.asset('assets/images/utils/icon_arrow_forward_24.png'),
-            if (style == 1)
+            if (style == 1) // 選擇開關
               Switch(
                 value: switchValue ?? false,
                 onChanged: null,
                 activeTrackColor: Color(0xFF0BE1AF),
               ),
-            if (style == 2)
+            if (style == 2) // 快取大小
               Row(
                 children: [
                   Text(formatCacheSizeString(), style: inter400_12),
                   12.widthSpace(),
-                  GestureDetector(
+                  PurpleGradientButton(
+                    text: local(context).clear,
+                    width: 56,
+                    height: 26,
                     onTap: onTap,
-                    child: Container(
-                      width: 56,
-                      height: 26,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(13),
-                        gradient: LinearGradient(
-                          colors: [Color(0xFF5718CC), Color(0xFF9459FF)],
-                          begin: AlignmentGeometry.centerLeft,
-                          end: AlignmentGeometry.centerRight,
-                        ),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(local(context).clear, style: inter400_14),
-                    ),
                   ),
                 ],
               ),

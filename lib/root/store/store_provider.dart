@@ -2,8 +2,10 @@ import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/root/store/store_info_dialog.dart';
 import 'package:dashflix/root/store/subscription_success_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class StoreProvider extends ChangeNotifier {
+  final RefreshController refreshController = RefreshController();
   bool isShowBack = false; // 是否展示返回按鈕
 
   //
@@ -13,18 +15,33 @@ class StoreProvider extends ChangeNotifier {
   }
 
   void loadData() async {
-    await loadPaymentMethodList();
+    await api.loadPaymentList();
+
+    endRefresh();
+  }
+
+  //
+  void onRefresh() async {
+    loadData();
+  }
+
+  //
+  void onLoading() {
+    endRefresh();
+  }
+
+  void endRefresh() {
+    if (refreshController.isRefresh) refreshController.refreshCompleted();
+    if (refreshController.isLoading) refreshController.loadComplete();
   }
 
   // 已切換到當前分頁
   void didSwitchToCurrentTab() {
-    print('load data');
+    //
   }
 
   // 點擊: 導航列右側的信息按鈕
   void didPressedInfo(BuildContext context) {
-    loadData();
-    return;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,

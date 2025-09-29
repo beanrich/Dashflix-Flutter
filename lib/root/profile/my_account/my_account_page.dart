@@ -3,7 +3,8 @@ import 'package:dashflix/root/profile/my_account/my_account_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/extension/int.dart';
-import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
+import 'package:dashflix/utils/purple_gradient_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -24,9 +25,8 @@ class MyAccountPage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            DigiPlusNavigationBar(
+            DigiplusNavigationBar.push(
               local(context).my_account,
-              showBack: true,
               rightWidget: GestureDetector(
                 onTap: () {
                   Get.bottomSheet(ActivationCodeDialog());
@@ -69,18 +69,12 @@ class MyAccountPage extends StatelessWidget {
               ],
             ),
 
-            //
-            GestureDetector(
+            // 充值按鈕
+            PurpleGradientButton(
+              height: 40,
+              text: local(context).top_up,
+              textStyle: inter700_16,
               onTap: () => readProvider(context).didPressedTopUp(),
-              child: Container(
-                height: 40,
-                decoration: BoxDecoration(
-                  color: COLOR_SECONDARY,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                alignment: Alignment.center,
-                child: Text(local(context).top_up, style: inter700_16),
-              ),
             ),
             24.heightSpace(),
 

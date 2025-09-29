@@ -7,6 +7,7 @@ import 'package:dashflix/root/short/digiPlus_network_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/purple_gradient_button.dart';
 import 'package:dashflix/utils/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -16,13 +17,16 @@ import 'package:provider/provider.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  HomeProvider watchProvider(BuildContext context) =>
+  HomeProvider watchProvider2(BuildContext context) =>
       context.watch<HomeProvider>();
-  HomeProvider readProvider(BuildContext context) =>
+  HomeProvider readProvider2(BuildContext context) =>
       context.read<HomeProvider>();
 
   @override
   Widget build(BuildContext context) {
+    HomeProvider watchProvider = context.watch<HomeProvider>();
+    HomeProvider readProvider = context.read<HomeProvider>();
+
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: SafeArea(
@@ -31,22 +35,22 @@ class HomePage extends StatelessWidget {
             Column(
               children: [
                 // 搜索條
-                initSearchView(context),
+                initSearchView(readProvider, context),
                 12.heightSpace(),
 
                 // 頻道切換
-                initChannelSwitchView(context),
+                initChannelSwitchView(watchProvider, readProvider),
 
-                //
+                // 子頁面
                 Expanded(
                   child: PageView.builder(
-                    controller: context.read<HomeProvider>().pageController,
-                    onPageChanged: (index) {
-                      context.read<HomeProvider>().didChangedPage(index);
-                    },
-                    itemCount: watchProvider(context).channelItems.length,
+                    controller: readProvider.pageController,
+                    itemCount: watchProvider.channelItems.length,
                     itemBuilder: (context, index) {
                       return HomeChannel();
+                    },
+                    onPageChanged: (index) {
+                      readProvider.didChangedPage(index);
                     },
                   ),
                 ),
@@ -54,12 +58,12 @@ class HomePage extends StatelessWidget {
             ),
 
             // 底部提示框: 最近看過的劇集
-            if (context.watch<HomeProvider>().isDisplayWatchedView)
+            if (watchProvider.isDisplayWatchedView)
               Positioned(
                 bottom: 8,
                 left: 0,
                 right: 0,
-                child: initWatchedView(context),
+                child: initWatchedView(readProvider, context),
               ),
           ],
         ),
@@ -68,7 +72,7 @@ class HomePage extends StatelessWidget {
   }
 
   // 頂部: Logo + 搜索條
-  Widget initSearchView(BuildContext context) {
+  Widget initSearchView(HomeProvider readProvider, BuildContext context) {
     return Container(
       height: 48,
       padding: EdgeInsets.symmetric(horizontal: 16),
@@ -77,7 +81,7 @@ class HomePage extends StatelessWidget {
         children: [
           GestureDetector(
             onTap: () {
-              readProvider(context).didPressedLogo(context);
+              readProvider.didPressedLogo(context);
             },
             child: Image.asset('assets/images/logo/logo_horizontal.png'),
           ),
@@ -117,14 +121,17 @@ class HomePage extends StatelessWidget {
   }
 
   // 頻道切換
-  Widget initChannelSwitchView(BuildContext context) {
+  Widget initChannelSwitchView(
+    HomeProvider watchProvider,
+    HomeProvider readProvider,
+  ) {
     return SizedBox(
       height: 50,
       child: Stack(
         children: [
           // 微笑圖示
           Positioned(
-            left: watchProvider(context).smileOffset,
+            left: watchProvider.smileOffset,
             top: 27,
             child: Image.asset('assets/images/home/icon_smile.png'),
           ),
@@ -132,9 +139,9 @@ class HomePage extends StatelessWidget {
           // 頻道標題列表
           ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: watchProvider(context).channelItems.length,
+            itemCount: watchProvider.channelItems.length,
             itemBuilder: (context, index) {
-              return initChannelTitleView(context, index);
+              return initChannelTitleView(readProvider, index);
             },
           ),
         ],
@@ -143,16 +150,14 @@ class HomePage extends StatelessWidget {
   }
 
   // 初始化: 頻道標題
-  Widget initChannelTitleView(BuildContext context, int index) {
-    String title = readProvider(context).channelItems[index];
-    TextStyle style = index == readProvider(context).channelIndex
+  Widget initChannelTitleView(HomeProvider readProvider, int index) {
+    String title = readProvider.channelItems[index];
+    TextStyle style = index == readProvider.channelIndex
         ? inter600_18
         : inter400_14_50;
 
     return GestureDetector(
-      onTap: () {
-        context.read<HomeProvider>().didPressedChannel(index);
-      },
+      onTap: () => readProvider.didPressedChannel(index),
       child: Column(
         children: [
           Container(
@@ -167,7 +172,7 @@ class HomePage extends StatelessWidget {
   }
 
   // 底部提示框: 最近看過的劇集
-  Widget initWatchedView(BuildContext context) {
+  Widget initWatchedView(HomeProvider readProvider, BuildContext context) {
     return Center(
       child: Stack(
         children: [
@@ -239,22 +244,12 @@ class HomePage extends StatelessWidget {
                 Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        readProvider(context).didPressedMedia();
-                      },
-                      child: Container(
-                        width: 72,
-                        height: 23,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [Color(0xFF5718CC), Color(0xFF9459FF)],
-                          ),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(local(context).go_on, style: inter500_12),
-                      ),
+                    PurpleGradientButton(
+                      width: 72,
+                      height: 23,
+                      text: local(context).go_on,
+                      textStyle: inter500_12,
+                      onTap: () => readProvider.didPressedMedia(),
                     ),
                   ],
                 ),
@@ -267,9 +262,7 @@ class HomePage extends StatelessWidget {
             right: 0,
             child: Size32Button(
               assets: 'assets/images/utils/icon_close.png',
-              onTap: () {
-                readProvider(context).didPressedCoseWatchedView();
-              },
+              onTap: () => readProvider.didPressedCoseWatchedView(),
             ),
           ),
         ],

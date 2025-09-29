@@ -9,6 +9,7 @@ import 'package:dashflix/root/home/search_page.dart';
 import 'package:dashflix/root/profile/delete_account_page.dart';
 import 'package:dashflix/root/profile/feedback/feedback_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -26,12 +27,13 @@ class TestPage extends StatelessWidget {
       appBar: AppBar(title: Text('臨時性功能列表')),
       body: ListView(
         children: [
-          initCell('loadHomeChannelList', loadHomeChannelList),
-          initCell('getShowAdConfigV2', loadAdvertisementList),
+          initCell('loadHomeChannelList', api.loadHomeChannelList),
+          initCell('getShowAdConfigV2', api.loadAdvertisementList),
           initCell('appleLogin', testAppleLogin),
           initCell('facebookLogin', testFacebookLogin),
           initCell('googleLogin', testGoogleLogin),
-          initCell('loadUserInformation', loadUserInformation),
+          initCell('loadUserInformation', api.loadUserInformation),
+          initCell('showLoading', showLoading),
           // initCell('版本升級判斷', didPressedVersion),
           // initCell('判斷本地語言', checkLocalLanguage),
           // initCell('Facebook Login', didPressedFacebookLogin),
@@ -72,7 +74,7 @@ class TestPage extends StatelessWidget {
   }
 
   void testAppleLogin() async {
-    await doAppleLogin(
+    await api.doAppleLogin(
       openId: 'openId',
       email: 'email',
       name: 'name',
@@ -82,11 +84,11 @@ class TestPage extends StatelessWidget {
   }
 
   void testFacebookLogin() async {
-    await doFacebookLogin({});
+    await api.doFacebookLogin({});
   }
 
   void testGoogleLogin() async {
-    await doGoogleLogin(
+    await api.doGoogleLogin(
       openId: 'openId',
       email: 'email',
       avatar: 'avatar',
@@ -218,7 +220,7 @@ class TestPage extends StatelessWidget {
       body['unionid'] = user['id'];
       body['avatarUrl'] = user['picture']['data']['url'];
 
-      doFacebookLogin(body).then((item) {
+      api.doFacebookLogin(body).then((item) {
         print(item);
       });
     } else {
@@ -280,7 +282,7 @@ class TestPage extends StatelessWidget {
 
   // 獲取: 首頁劇集列表
   void didPressedHomeList() {
-    loadHomeList().then((items) {
+    api.loadHomeList().then((items) {
       if (items == null) return;
 
       for (var item in items) {
@@ -298,24 +300,24 @@ class TestPage extends StatelessWidget {
   // 獲取: 劇集詳情
   void didPressedTheaterDetail() {
     // doCollectEpisodes(isCollect: true, theaterId: '1041');
-    loadTheaterDetail('10001');
+    api.loadTheaterDetail('10001');
   }
 
   // 操作: 收藏劇集
   void didPressedCollect() {
-    doCollectEpisodes(isCollect: true, theaterId: '1041');
+    api.doCollectEpisodes(isCollect: true, theaterId: '1041');
   }
 
   // 操作: 取消收藏劇集
   void didPressedCancelCollect() {
-    doCollectEpisodes(isCollect: false, theaterId: '1041');
+    api.doCollectEpisodes(isCollect: false, theaterId: '1041');
   }
 
   //
   void didPressedLoadNews() {
     // 3007: 隱私政策
     // 3008: 用戶協議
-    loadNews(newsId: '3008').then((item) {
+    api.loadNews(newsId: '3008').then((item) {
       if (item == null) return;
       print(item.n_content);
     });
@@ -364,5 +366,14 @@ class TestPage extends StatelessWidget {
       localName = 'EN';
     }
     print(localName);
+  }
+
+  void showLoading() async {
+    // SmartDialog.showToast('');
+    SmartDialog.showLoading();
+    // SmartDialogManager.showLoading();
+    await api.loadUserInformation();
+    // SmartDialogManager.dismiss();
+    SmartDialog.dismiss();
   }
 }

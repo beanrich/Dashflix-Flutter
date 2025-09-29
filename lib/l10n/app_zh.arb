@@ -87,5 +87,6 @@
     "top_up_history": "充值纪录",
     "auto_unlock_history": "自动解锁纪录",
     "bonus_acquisition_history": "奖金获取纪录",
-    "no_data": "没有数据"
+    "no_data": "没有数据",
+    "clear_cache": "清除缓存"
 }

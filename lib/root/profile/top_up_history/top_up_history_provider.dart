@@ -10,6 +10,6 @@ class TopUpHistoryProvider extends ChangeNotifier {
 
   // 加載: 數據
   void loadData({int pageIndex = 1}) async {
-    await loadPaymentHistory();
+    await api.loadPaymentList();
   }
 }

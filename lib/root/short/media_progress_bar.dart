@@ -3,28 +3,28 @@ import 'dart:math';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart';
 
-class PlaybackProgressBar extends StatefulWidget {
-  int currentSeconds;
-  int totalSeconds;
-  bool isEnabled;
-  Function()? didStartDrag; // 已開始拖動進度條
-  Function(int seconds)? didFinishedDrag; // 已結束拖動進度條
+// 視頻播放進度條，包含展示當前時間和視頻時長
+class MediaProgressBar extends StatefulWidget {
+  final VideoPlayerController? videoPlayerController;
+  final bool isEnabled; // 是否允許操作進度條
+  final Function()? didStartDrag; // 已開始拖動進度條
+  final Function(int seconds)? didFinishedDrag; // 已結束拖動進度條
 
-  PlaybackProgressBar({
+  const MediaProgressBar(
+    this.videoPlayerController, {
     super.key,
-    this.currentSeconds = 0,
-    this.totalSeconds = 0,
     this.isEnabled = true,
     this.didStartDrag,
     this.didFinishedDrag,
   });
 
   @override
-  PlaybackProgressBarState createState() => PlaybackProgressBarState();
+  MediaProgressBarState createState() => MediaProgressBarState();
 }
 
-class PlaybackProgressBarState extends State<PlaybackProgressBar> {
+class MediaProgressBarState extends State<MediaProgressBar> {
   double ballOffset = 0; // 初始偏移量
 
   //
@@ -42,16 +42,29 @@ class PlaybackProgressBarState extends State<PlaybackProgressBar> {
   double moveOffset = 0;
   double barMaxWidth = 0; // 進度條最大寬度
 
-  @override
-  void initState() {
-    super.initState();
+  // 視頻播放器
+  VideoPlayerController? videoController() => widget.videoPlayerController;
 
-    //
-    ballOffset = minOffset();
+  // 視頻當前秒數
+  int currentSeconds() => videoController()?.value.position.inSeconds ?? 0;
+
+  // 視頻總秒數
+  int totalSeconds() => videoController()?.value.duration.inSeconds ?? 0;
+
+  // 獲取: 進度條寬度
+  double progressBarWidth() {
+    var current = currentSeconds().toDouble();
+    var total = totalSeconds().toDouble();
+
+    var s = current == 0 || total == 0 ? 0 : (current / total) * barMaxWidth;
+
+    return max(0, s - 0.5 * (cursorTouchSize - cursorSize));
   }
 
   @override
   Widget build(BuildContext context) {
+    ballOffset = progressBarWidth();
+
     return Column(
       children: [
         16.heightSpace(),
@@ -69,7 +82,7 @@ class PlaybackProgressBarState extends State<PlaybackProgressBar> {
           child: Row(
             children: [
               // 當前進度
-              Text(toTimeString(widget.currentSeconds), style: inter300_12),
+              Text(toTimeString(currentSeconds()), style: inter300_12),
               10.widthSpace(),
 
               // 進度條
@@ -104,7 +117,7 @@ class PlaybackProgressBarState extends State<PlaybackProgressBar> {
                             left: 0,
                             top: 15,
                             child: Container(
-                              width: 100,
+                              width: progressBarWidth(),
                               height: 2,
                               decoration: BoxDecoration(
                                 color: Color(0xFF0BE1AF),
@@ -122,8 +135,9 @@ class PlaybackProgressBarState extends State<PlaybackProgressBar> {
                                 isMoving
                                     ? ballOffset +
                                           moveOffset -
-                                          0.5 * (cursorTouchSize - cursorSize)
-                                    : ballOffset,
+                                          0.5 * (cursorTouchSize + cursorSize)
+                                    : progressBarWidth() -
+                                          0.5 * cursorTouchSize,
                               ),
                             ),
                             child: GestureDetector(
@@ -164,7 +178,7 @@ class PlaybackProgressBarState extends State<PlaybackProgressBar> {
 
               // 總片長
               10.widthSpace(),
-              Text(toTimeString(widget.totalSeconds), style: inter300_12),
+              Text(toTimeString(totalSeconds()), style: inter300_12),
             ],
           ),
         ),
@@ -189,10 +203,7 @@ class PlaybackProgressBarState extends State<PlaybackProgressBar> {
   // 拖動結束或取消
   void didFinishedDrag({DragEndDetails? details}) {
     // 更新最後位置
-    ballOffset =
-        ballOffset +
-        (details != null ? details.localPosition.dx : moveOffset) -
-        0.5 * (cursorTouchSize - cursorSize);
+    moveOffset = details != null ? details.localPosition.dx : 0;
 
     //
     setState(() {
@@ -208,7 +219,7 @@ class PlaybackProgressBarState extends State<PlaybackProgressBar> {
   // 獲取: 拖動時的時間字符串
   String getMoveTimeString() {
     var currectText = toTimeString(getMoveSeconds());
-    var totalText = toTimeString(widget.totalSeconds);
+    var totalText = toTimeString(totalSeconds());
 
     return '$currectText/$totalText';
   }
@@ -221,14 +232,15 @@ class PlaybackProgressBarState extends State<PlaybackProgressBar> {
     // secondsRegulate: 校正後的秒數
     var offset = ballOffset + moveOffset + 0.5 * (cursorTouchSize - cursorSize);
     var offsetRate = offset / barMaxWidth;
-    var seconds = offsetRate * widget.totalSeconds;
-    var secondsRegulate = min(max(0, seconds), widget.totalSeconds.toDouble());
+    var seconds = offsetRate * totalSeconds();
+    var secondsRegulate = min(max(0, seconds), totalSeconds().toDouble());
 
     return secondsRegulate.round();
   }
 
   // 將秒數轉成 時(如果有):分:秒 格式
-  String toTimeString(int value) {
+  String toTimeString(int? totalSeconds) {
+    int value = totalSeconds ?? 0;
     var time = Duration(seconds: value);
 
     Duration minutes = Duration(seconds: value - time.inHours * 60 * 60);

@@ -1,7 +1,8 @@
 import 'package:dashflix/root/profile/inbox/inbox_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
-import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
+import 'package:dashflix/utils/empty_view.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
@@ -10,12 +11,13 @@ import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class InboxPage extends StatelessWidget {
-  InboxPage({super.key});
-
-  final RefreshController refreshController = RefreshController();
+  const InboxPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    InboxProvider watchProvider = context.watch<InboxProvider>();
+    InboxProvider readProvider = context.read<InboxProvider>();
+
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: Stack(
@@ -29,9 +31,8 @@ class InboxPage extends StatelessWidget {
                 // 頂部導航
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 12),
-                  child: DigiPlusNavigationBar(
+                  child: DigiplusNavigationBar.push(
                     local(context).inbox,
-                    showBack: true,
                     titleTextAlign: TextAlign.center,
                   ),
                 ),
@@ -39,15 +40,17 @@ class InboxPage extends StatelessWidget {
                 // 數據列表
                 Expanded(
                   child: SmartRefresher(
-                    onRefresh: onRefresh,
-                    onLoading: onLoading,
-                    controller: refreshController,
-                    child: ListView.builder(
-                      itemCount: 10,
-                      itemBuilder: (context, index) {
-                        return initCell(context, index);
-                      },
-                    ),
+                    onRefresh: readProvider.onRefresh,
+                    onLoading: readProvider.onLoading,
+                    controller: readProvider.refreshController,
+                    child: watchProvider.items.isEmpty
+                        ? EmptyView()
+                        : ListView.builder(
+                            itemCount: watchProvider.items.length,
+                            itemBuilder: (context, index) {
+                              return initCell(readProvider, index);
+                            },
+                          ),
                   ),
                 ),
               ],
@@ -59,11 +62,9 @@ class InboxPage extends StatelessWidget {
   }
 
   //
-  Widget initCell(BuildContext context, int index) {
+  Widget initCell(InboxProvider readProvider, int index) {
     return GestureDetector(
-      onTap: () {
-        context.read<InboxProvider>().didPressedAt(index);
-      },
+      onTap: () => readProvider.didPressedAt(index),
       child: Container(
         height: 72,
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -91,20 +92,5 @@ class InboxPage extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  //
-  void onRefresh() {
-    endRefresh();
-  }
-
-  //
-  void onLoading() {
-    endRefresh();
-  }
-
-  void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

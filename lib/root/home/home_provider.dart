@@ -1,13 +1,15 @@
 import 'dart:async';
 
 import 'package:dashflix/config.dart';
-import 'package:dashflix/root/home/update_dialog.dart';
+import 'package:dashflix/root/home/upgrade_dialog.dart';
 import 'package:dashflix/root/short/short_detail_page.dart';
+import 'package:dashflix/root/short/short_detail_provider.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/state_manager.dart';
+import 'package:provider/provider.dart';
 
 class HomeProvider extends ChangeNotifier {
   // 頻道相關
@@ -29,9 +31,6 @@ class HomeProvider extends ChangeNotifier {
 
     // 臨時
     initSmileLocation();
-
-    //
-    modifyUpgrade('v2.9.9');
   }
 
   // 臨時
@@ -39,54 +38,6 @@ class HomeProvider extends ChangeNotifier {
     Timer(Duration(milliseconds: 100), () {
       moveSmileToPage(channelIndex);
     });
-  }
-
-  // 驗證: 是否需要升級
-  void modifyUpgrade(String text) {
-    text = text.replaceAll('v', '');
-    text = text.replaceAll('V', '');
-
-    var result = isNeedUpgrade(text);
-
-    print(result ? '需要升級' : '不需升級');
-  }
-
-  // 判斷: 是否需要升級
-  bool isNeedUpgrade(String targetVersion) {
-    // 轉化本地版本號為 List<int>
-    var currentSplit = APP_VERSION.split('.');
-    List<int> currentValue = [];
-    for (var i = 0; i < currentSplit.length; i++) {
-      currentValue.add(int.tryParse(currentSplit[i]) ?? 0);
-    }
-
-    // 轉化目標版本號為 List<int>
-    var targetSplit = targetVersion.split('.');
-    List<int> targetValues = [];
-    for (var i = 0; i < targetSplit.length; i++) {
-      targetValues.add(int.tryParse(targetSplit[i]) ?? 0);
-    }
-
-    // 比較最高位
-    if (targetValues[0] > currentValue[0]) {
-      return true;
-    }
-
-    // 比較中間位
-    if (targetValues[0] == currentValue[0]) {
-      if (targetValues[1] > currentValue[1]) {
-        return true;
-      }
-
-      // 比較最末位
-      if (targetValues[1] == currentValue[1]) {
-        if (targetValues[2] > currentValue[2]) {
-          return true;
-        }
-      }
-    }
-
-    return false;
   }
 
   // 已切換到當前分頁
@@ -174,19 +125,17 @@ class HomeProvider extends ChangeNotifier {
 
   // 點擊: 左上 Logo
   void didPressedLogo(BuildContext context) {
-    // 顯示升級彈窗
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) {
-        return UpdateDialog();
-      },
-    );
+    // Nothing
   }
 
   // 點擊: 劇集
   void didPressedMedia() {
-    Get.to(ShortDetailPage());
+    Get.to(
+      ChangeNotifierProvider(
+        create: (context) => ShortDetailProvider(),
+        child: ShortDetailPage(),
+      ),
+    );
   }
 
   // 點擊: 關閉最近看過的劇集

@@ -2,7 +2,7 @@ import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/profile/episode_unlock_history/episode_unlock_history_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
-import 'package:dashflix/utils/digiplus_widgets/navigation_bar.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/empty_view.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/utils.dart';
@@ -29,9 +29,8 @@ class EpisodeUnlockHistoryPage extends StatelessWidget {
             children: [
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 12),
-                child: DigiPlusNavigationBar(
+                child: DigiplusNavigationBar.push(
                   local(context).ep_unlock_history,
-                  showBack: true,
                 ),
               ),
               Expanded(

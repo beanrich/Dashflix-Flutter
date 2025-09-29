@@ -203,5 +203,7 @@
     "bonus_acquisition_history": "Bonus Acquisition History",
     "@bonus_acquisition_history": {},
     "no_data": "No Data",
-    "@no_data": {}
+    "@no_data": {},
+    "clear_cache": "Clear Cache",
+    "@clear_cache": {}
 }
