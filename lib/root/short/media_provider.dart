@@ -1,5 +1,5 @@
-import 'package:dashflix/root/short/short_detail_page.dart';
-import 'package:dashflix/root/short/short_detail_provider.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/utils.dart';
@@ -23,11 +23,17 @@ class ShortProvider extends ChangeNotifier {
     print('load data');
   }
 
+  // 已改變頁面索引
+  void didChangedPage(int index) {
+    //
+    print('didChangedPage');
+  }
+
   // 點擊: 觀看全部劇集
   void didPressedWatchAll() {
     Get.to(
       ChangeNotifierProvider(
-        create: (context) => ShortDetailProvider(),
+        create: (context) => MediaDetailProvider(),
         child: ShortDetailPage(),
       ),
     );

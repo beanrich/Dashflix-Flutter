@@ -1,14 +1,13 @@
-import 'package:dashflix/root/short/digiPlus_network_image.dart';
-import 'package:dashflix/root/short/short_provider.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
+import 'package:dashflix/root/short/media_provider.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:video_player/video_player.dart';
 
-class StortPage extends StatelessWidget {
-  StortPage({super.key});
+class MediaPage extends StatelessWidget {
+  MediaPage({super.key});
 
   final PageController pageController = PageController();
 
@@ -20,9 +19,7 @@ class StortPage extends StatelessWidget {
     return Scaffold(
       body: PageView.builder(
         controller: pageController,
-        onPageChanged: (value) {
-          print('pageController onPageChanged');
-        },
+        onPageChanged: (index) => readProvider.didChangedPage(index),
         scrollDirection: Axis.vertical,
         itemCount: watchProvider.items.length,
         itemBuilder: (context, index) {

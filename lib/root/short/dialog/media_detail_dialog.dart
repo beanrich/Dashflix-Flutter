@@ -3,22 +3,22 @@ import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
-import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class DramaDetailDialog extends StatefulWidget {
+class MediaDetailDialog extends StatefulWidget {
   final double statusBarHeight;
 
-  const DramaDetailDialog({super.key, required this.statusBarHeight});
+  const MediaDetailDialog({super.key, required this.statusBarHeight});
 
   @override
-  DramaDetailDialogState createState() => DramaDetailDialogState();
+  MediaDetailDialogState createState() => MediaDetailDialogState();
 }
 
-class DramaDetailDialogState extends State<DramaDetailDialog> {
+class MediaDetailDialogState extends State<MediaDetailDialog> {
   var refreshController = RefreshController();
 
   @override

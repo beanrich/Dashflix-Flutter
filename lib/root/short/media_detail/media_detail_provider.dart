@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
-class ShortDetailProvider extends ChangeNotifier {
+class MediaDetailProvider extends ChangeNotifier {
   // 數據相關
   List<int> items = [];
   String mediaUrl = '';

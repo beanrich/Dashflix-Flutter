@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:dashflix/root/short/dialog/drama_detail_dialog.dart';
+import 'package:dashflix/root/short/dialog/media_detail_dialog.dart';
 import 'package:dashflix/root/short/dialog/episodes_dialog.dart';
 import 'package:dashflix/root/short/dialog/unlock_drama_dialog.dart';
-import 'package:dashflix/root/short/digiPlus_network_image.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/root/short/media_progress_bar.dart';
-import 'package:dashflix/root/short/short_detail_provider.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -87,8 +87,8 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   @override
   Widget build(BuildContext context) {
-    ShortDetailProvider watchProvider = context.watch<ShortDetailProvider>();
-    ShortDetailProvider readProvider = context.read<ShortDetailProvider>();
+    MediaDetailProvider watchProvider = context.watch<MediaDetailProvider>();
+    MediaDetailProvider readProvider = context.read<MediaDetailProvider>();
 
     return Scaffold(
       backgroundColor: Color(0xFF4E4E4E),
@@ -128,8 +128,8 @@ class ShortDetailPageState extends State<ShortDetailPage>
   //
   Widget initCell(
     int index,
-    ShortDetailProvider watchProvider,
-    ShortDetailProvider readProvider,
+    MediaDetailProvider watchProvider,
+    MediaDetailProvider readProvider,
   ) {
     var bottom = MediaQuery.of(context).padding.bottom;
 
@@ -160,7 +160,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
   }
 
   // 最底層: 在尚未開始播放時，展示封面圖；開始播放後，展示視頻畫面
-  Widget initBackgroundView(ShortDetailProvider watchProvider) {
+  Widget initBackgroundView(MediaDetailProvider watchProvider) {
     return Positioned.fill(
       child:
           !watchProvider.didInitPlayer ||
@@ -181,7 +181,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
   }
 
   // 次底層: 毛玻璃 => 在開始播放之後才生成
-  Widget initFrostedGlassView(ShortDetailProvider watchProvider) {
+  Widget initFrostedGlassView(MediaDetailProvider watchProvider) {
     return !watchProvider.didInitPlayer ||
             watchProvider.videoPlayerController == null
         ? Container()
@@ -196,7 +196,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
   }
 
   // 中間: 播放器
-  Widget initPlayerView(ShortDetailProvider watchProvider) {
+  Widget initPlayerView(MediaDetailProvider watchProvider) {
     return !watchProvider.didInitPlayer ||
             watchProvider.videoPlayerController == null
         ? Container()
@@ -213,8 +213,8 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   // 中間: 控制層
   Widget initControlView(
-    ShortDetailProvider watchProvider,
-    ShortDetailProvider readProvider,
+    MediaDetailProvider watchProvider,
+    MediaDetailProvider readProvider,
   ) {
     // 防呆: 播放器未初始化
     if (!watchProvider.didInitPlayer) {
@@ -264,7 +264,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
   }
 
   // 點擊: 控制層(任意位置)
-  void didPressedControlView(ShortDetailProvider readProvider) {
+  void didPressedControlView(MediaDetailProvider readProvider) {
     // 1. 視頻暫停播放 => 繼續播放
     // 2. 控制層未展示中 => 展示控制層
     // 3. 控制層展示中 => 暫停視頻
@@ -286,7 +286,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
   }
 
   // 右側: 觀影數、劇集清單
-  Widget initRightView(ShortDetailProvider readProvider, BuildContext context) {
+  Widget initRightView(MediaDetailProvider readProvider, BuildContext context) {
     return Positioned(
       right: 18,
       bottom: 160,
@@ -380,8 +380,8 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   // 底部: 播放進度
   Widget initProgressBar(
-    ShortDetailProvider watchProvider,
-    ShortDetailProvider readProvider,
+    MediaDetailProvider watchProvider,
+    MediaDetailProvider readProvider,
     double bottom,
   ) {
     if (!watchProvider.didInitPlayer) return Container();
@@ -427,7 +427,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) {
-        return DramaDetailDialog(
+        return MediaDetailDialog(
           statusBarHeight: MediaQuery.of(context).padding.top,
         );
       },
@@ -437,7 +437,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
   }
 
   // 點擊: 劇集列表
-  void didPressedList(ShortDetailProvider readProvider, BuildContext context) {
+  void didPressedList(MediaDetailProvider readProvider, BuildContext context) {
     // 防呆: 控制層在隱藏狀態下被點擊
     if (visController.value >= 1.0) {
       showControl();
@@ -466,7 +466,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   // 點擊: 解鎖成功
   void didPressedUnlockSuccessed(
-    ShortDetailProvider readProvider,
+    MediaDetailProvider readProvider,
     BuildContext context,
   ) {
     // 防呆: 控制層在隱藏狀態下被點擊
