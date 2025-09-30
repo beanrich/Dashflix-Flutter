@@ -6,7 +6,7 @@ import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
-import 'package:dashflix/utils/color_border_button.dart';
+import 'package:dashflix/utils/widgets/color_border_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

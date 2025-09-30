@@ -1,5 +1,5 @@
-import 'package:dashflix/root/short/short_detail_page.dart';
-import 'package:dashflix/root/short/short_detail_provider.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/get_core.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -78,7 +78,7 @@ class WatchHistoryProvider extends ChangeNotifier {
   void didPressedItem(int index) {
     Get.to(
       ChangeNotifierProvider(
-        create: (context) => ShortDetailProvider(),
+        create: (context) => MediaDetailProvider(),
         child: ShortDetailPage(),
       ),
     );

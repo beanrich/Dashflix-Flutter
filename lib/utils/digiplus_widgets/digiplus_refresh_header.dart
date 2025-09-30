@@ -16,13 +16,13 @@ class DigiplusRefreshHeader extends StatelessWidget {
         if (mode == RefreshStatus.idle) {
           title = local(context).pull_down_refresh;
         } else if (mode == RefreshStatus.refreshing) {
-          // title = CupertinoActivityIndicator();
           title = local(context).refreshing;
         } else if (mode == RefreshStatus.canRefresh) {
           title = local(context).release_to_refresh;
         } else if (mode == RefreshStatus.completed) {
           title = local(context).refresh_completed;
         }
+
         return initView(title);
       },
     );

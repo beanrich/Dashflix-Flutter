@@ -1,5 +1,5 @@
 import 'package:dashflix/utils/extension/int.dart';
-import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

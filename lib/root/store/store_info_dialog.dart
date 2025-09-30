@@ -1,7 +1,7 @@
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/fonts.dart';
-import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

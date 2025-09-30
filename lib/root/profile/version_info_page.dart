@@ -5,7 +5,7 @@ import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/digiplus_widgets/property_declaration.dart';
-import 'package:dashflix/utils/purple_gradient_button.dart';
+import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 

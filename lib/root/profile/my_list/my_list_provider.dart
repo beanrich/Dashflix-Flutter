@@ -1,5 +1,5 @@
-import 'package:dashflix/root/short/short_detail_page.dart';
-import 'package:dashflix/root/short/short_detail_provider.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
@@ -23,7 +23,7 @@ class MyListProvider extends ChangeNotifier {
   void didPressedAt(int index) {
     Get.to(
       ChangeNotifierProvider(
-        create: (context) => ShortDetailProvider(),
+        create: (context) => MediaDetailProvider(),
         child: ShortDetailPage(),
       ),
     );

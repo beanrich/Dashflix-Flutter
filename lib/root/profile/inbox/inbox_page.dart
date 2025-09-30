@@ -2,7 +2,7 @@ import 'package:dashflix/root/profile/inbox/inbox_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
-import 'package:dashflix/utils/empty_view.dart';
+import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';

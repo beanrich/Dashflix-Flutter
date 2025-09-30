@@ -4,7 +4,7 @@ import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/profile/profile_provider.dart';
 import 'package:dashflix/root/reward/reward_provider.dart';
 import 'package:dashflix/root/root_provider.dart';
-import 'package:dashflix/root/short/short_provider.dart';
+import 'package:dashflix/root/short/media_provider.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:dashflix/root/welcome_page.dart';
 import 'package:firebase_core/firebase_core.dart';

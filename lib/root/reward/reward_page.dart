@@ -6,7 +6,7 @@ import 'package:dashflix/root/reward/reward_horizontal_cell.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
-import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

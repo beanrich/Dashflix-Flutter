@@ -5,7 +5,7 @@ import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/home/upgrade_dialog.dart';
 import 'package:dashflix/root/profile/profile_provider.dart';
-import 'package:dashflix/root/short/short_provider.dart';
+import 'package:dashflix/root/short/media_provider.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

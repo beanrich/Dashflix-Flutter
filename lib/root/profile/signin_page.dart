@@ -104,7 +104,7 @@ class SignInPage extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: MediaQuery.of(context).padding.bottom,
-            child: DigiPlusPropertyDeclaration(),
+            child: DigiplusPropertyDeclaration(),
           ),
         ],
       ),

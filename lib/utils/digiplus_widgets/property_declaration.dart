@@ -3,8 +3,8 @@ import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 
 // App 版權宣告
-class DigiPlusPropertyDeclaration extends StatelessWidget {
-  const DigiPlusPropertyDeclaration({super.key});
+class DigiplusPropertyDeclaration extends StatelessWidget {
+  const DigiplusPropertyDeclaration({super.key});
 
   @override
   Widget build(BuildContext context) {

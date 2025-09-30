@@ -1,4 +1,4 @@
-import 'package:dashflix/root/short/digiPlus_network_image.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:flutter/material.dart';
 

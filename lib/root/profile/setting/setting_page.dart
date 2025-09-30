@@ -1,13 +1,13 @@
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/profile/setting/setting_provider.dart';
-import 'package:dashflix/utils/color_border_button.dart';
+import 'package:dashflix/utils/widgets/color_border_button.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
-import 'package:dashflix/utils/purple_gradient_button.dart';
+import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';

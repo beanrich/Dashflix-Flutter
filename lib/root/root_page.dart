@@ -1,6 +1,6 @@
 import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/colors.dart';
-import 'package:dashflix/root/short/short_page.dart';
+import 'package:dashflix/root/short/media_page.dart';
 import 'package:flutter/material.dart';
 
 import 'package:dashflix/root/home/home_page.dart';
@@ -24,7 +24,7 @@ class RootPage extends StatelessWidget {
 
   final List<Widget> pages = [
     HomePage(), // 首頁
-    StortPage(), // 短視頻
+    MediaPage(), // 短視頻
     RewardPage(), // 獎勵
     StorePage(), // 商店
     ProfilePage(), // 個人訊息

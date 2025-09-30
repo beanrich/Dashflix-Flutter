@@ -1,12 +1,12 @@
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/profile/watch_history/watch_history_provider.dart';
-import 'package:dashflix/utils/digiplus_checkbox.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_checkbox.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
-import 'package:dashflix/utils/purple_gradient_button.dart';
-import 'package:dashflix/utils/size_32_button.dart';
+import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
+import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

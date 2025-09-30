@@ -3,7 +3,7 @@ import 'package:dashflix/root/profile/episode_unlock_history/episode_unlock_hist
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
-import 'package:dashflix/utils/empty_view.dart';
+import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';

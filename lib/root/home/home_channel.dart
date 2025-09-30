@@ -1,7 +1,7 @@
 import 'package:dashflix/root/home/drama_cover.dart';
 import 'package:dashflix/root/home/scroll_banner_widget.dart';
-import 'package:dashflix/root/short/short_detail_page.dart';
-import 'package:dashflix/root/short/short_detail_provider.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -60,7 +60,7 @@ class HomeChannelState extends State<HomeChannel> {
       onTap: () {
         Get.to(
           ChangeNotifierProvider(
-            create: (context) => ShortDetailProvider(),
+            create: (context) => MediaDetailProvider(),
             child: ShortDetailPage(),
           ),
         );
