@@ -109,7 +109,6 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
           // 頂部導航
           Positioned(
-            left: 12,
             child: Opacity(
               opacity: visAnimation.value,
               child: DigiplusNavigationBar.push(

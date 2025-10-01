@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
+// import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:dashflix/apis/api_base.dart';
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/config.dart';
@@ -42,58 +42,58 @@ class SignInPage extends StatelessWidget {
           BackgroundTopImage(),
 
           //
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 16),
+          Positioned.fill(
             child: Column(
               children: [
-                //
                 DigiplusNavigationBar.pop(local(context).sign_in),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  // 內容區塊
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      24.heightSpace(),
+                      Image.asset('assets/images/logo/logo_horizontal.png'),
+                      12.heightSpace(),
+                      Image.asset('assets/images/logo/logo_enjoy.png'),
+                      40.heightSpace(),
+                      Image.asset('assets/images/signin/ad_phone.png'),
 
-                // 內容區塊
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    24.heightSpace(),
-                    Image.asset('assets/images/logo/logo_horizontal.png'),
-                    12.heightSpace(),
-                    Image.asset('assets/images/logo/logo_enjoy.png'),
-                    40.heightSpace(),
-                    Image.asset('assets/images/signin/ad_phone.png'),
+                      // 三種登錄方式
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          initCell(
+                            'icon_facebook_24',
+                            local(context).continue_with_facebook,
+                            titleColor: const Color(0xFF1877F2),
 
-                    // 三種登錄方式
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        initCell(
-                          'icon_facebook_24',
-                          local(context).continue_with_facebook,
-                          titleColor: const Color(0xFF1877F2),
-
-                          () => didPressedFacebookLogin(),
-                        ),
-                        12.heightSpace(),
-                        initCell(
-                          'icon_google_24',
-                          local(context).continue_with_google,
-                          () => didPressedGoogleLogin(),
-                        ),
-                        12.heightSpace(),
-                        if (Platform.isIOS)
+                            () => didPressedFacebookLogin(),
+                          ),
+                          12.heightSpace(),
+                          initCell(
+                            'icon_google_24',
+                            local(context).continue_with_google,
+                            () => didPressedGoogleLogin(),
+                          ),
+                          12.heightSpace(),
+                          if (Platform.isIOS)
+                            initCell(
+                              'icon_apple_24',
+                              local(context).continue_with_apple,
+                              () => didPressedAppleLogin(),
+                            ),
+                          12.heightSpace(),
                           initCell(
                             'icon_apple_24',
-                            local(context).continue_with_apple,
-                            () => didPressedAppleLogin(),
+                            'Test',
+                            () => testLogin(context),
                           ),
-                        12.heightSpace(),
-                        initCell(
-                          'icon_apple_24',
-                          'Test',
-                          () => testLogin(context),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -502,14 +502,14 @@ class SignInPage extends StatelessWidget {
   }
 
   Future<void> requestTrackingPermission() async {
-    final TrackingStatus status =
-        await AppTrackingTransparency.requestTrackingAuthorization();
-    // Handle the status: authorized, denied, notDetermined, restricted
-    if (status == TrackingStatus.authorized) {
-      // User granted permission
-    } else {
-      // User denied or restricted permission
-    }
+    // final TrackingStatus status =
+    //     await AppTrackingTransparency.requestTrackingAuthorization();
+    // // Handle the status: authorized, denied, notDetermined, restricted
+    // if (status == TrackingStatus.authorized) {
+    //   // User granted permission
+    // } else {
+    //   // User denied or restricted permission
+    // }
   }
 
   //

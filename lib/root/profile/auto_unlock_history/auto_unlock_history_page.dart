@@ -1,19 +1,26 @@
+import 'package:dashflix/root/home/drama_cover.dart';
+import 'package:dashflix/root/profile/auto_unlock_history/auto_unlock_history_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class AutoUnlockHistoryPage extends StatelessWidget {
-  AutoUnlockHistoryPage({super.key});
-
-  final RefreshController refreshController = RefreshController();
+  const AutoUnlockHistoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    AutoUnlockHistoryProvider readProvider = context
+        .read<AutoUnlockHistoryProvider>();
+    AutoUnlockHistoryProvider watchProvider = context
+        .watch<AutoUnlockHistoryProvider>();
+
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: Stack(
@@ -21,29 +28,9 @@ class AutoUnlockHistoryPage extends StatelessWidget {
           BackgroundTopImage(),
           Column(
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                child: DigiplusNavigationBar.push(
-                  local(context).auto_unlock_history,
-                ),
-              ),
+              DigiplusNavigationBar.push(local(context).auto_unlock_history),
               Expanded(
-                child: SmartRefresher(
-                  onRefresh: onRefresh,
-                  onLoading: onLoading,
-                  header: DigiplusRefreshHeader(),
-                  controller: refreshController,
-                  child: ListView.separated(
-                    padding: EdgeInsets.all(30),
-                    separatorBuilder: (context, index) {
-                      return 20.heightSpace();
-                    },
-                    itemCount: 10,
-                    itemBuilder: (context, index) {
-                      return initCell(index);
-                    },
-                  ),
-                ),
+                child: initListView(readProvider, watchProvider, context),
               ),
             ],
           ),
@@ -53,50 +40,80 @@ class AutoUnlockHistoryPage extends StatelessWidget {
   }
 
   //
-  Widget initCell(int index) {
-    return GestureDetector(
-      child: Container(
-        padding: EdgeInsets.all(30),
-        decoration: BoxDecoration(
-          color: Colors.amber,
-          borderRadius: BorderRadius.circular(30),
+  Widget initListView(
+    AutoUnlockHistoryProvider readProvider,
+    AutoUnlockHistoryProvider watchProvider,
+    BuildContext context,
+  ) {
+    return SmartRefresher(
+      onRefresh: readProvider.onRefresh,
+      onLoading: readProvider.onLoading,
+      header: DigiplusRefreshHeader(),
+      controller: readProvider.refreshController,
+      child: ListView.separated(
+        padding: EdgeInsets.only(
+          left: 16,
+          right: 16,
+          bottom: MediaQuery.of(context).padding.bottom,
         ),
-        child: Row(
-          children: [
-            Container(width: 80, height: 100, color: Colors.green),
-
-            20.widthSpace(),
-            Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text('data'),
-                Switch(
-                  value: false,
-                  onChanged: (value) {
-                    print(value);
-                  },
-                ),
-              ],
-            ),
-          ],
-        ),
+        separatorBuilder: (context, index) => 16.heightSpace(),
+        itemCount: watchProvider.items.length,
+        itemBuilder: (context, index) {
+          return initCell(readProvider, index);
+        },
       ),
     );
   }
 
   //
-  void onRefresh() {
-    endRefresh();
-  }
-
-  //
-  void onLoading() {
-    endRefresh();
-  }
-
-  void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
+  Widget initCell(AutoUnlockHistoryProvider readProvider, int index) {
+    return GestureDetector(
+      onTap: () => readProvider.didPressedAt(index),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          children: [
+            SizedBox(width: 108, height: 143, child: DramaCover()),
+            8.widthSpace(),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'My Ex Begs me to love him again love him again',
+                    style: inter500_12,
+                    maxLines: 2,
+                  ),
+                  4.heightSpace(),
+                  Text('Dramas on trend', style: inter400_12_50, maxLines: 1),
+                  4.heightSpace(),
+                  Text(
+                    'Dramas on trend 0 Dramas on 098879 trendDramas kiviyo on trend 0 Dramas',
+                    style: inter400_12_50,
+                    maxLines: 2,
+                  ),
+                  // Spacer(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Switch(
+                        value: false,
+                        onChanged: null,
+                        activeTrackColor: Color(0xFF0BE1AF),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

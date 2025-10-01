@@ -3,24 +3,22 @@ import 'package:dashflix/root/profile/top_up_history/top_up_history_provider.dar
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
+import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class TopUpHistoryPage extends StatelessWidget {
-  TopUpHistoryPage({super.key});
-
-  //  readProvider(BuildContext context) => context.read<TopUpHistoryProvider>();
-
-  final RefreshController refreshController = RefreshController();
+  const TopUpHistoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var watchProvider = context.watch<TopUpHistoryProvider>();
-    var readProvider = context.read<TopUpHistoryProvider>();
+    TopUpHistoryProvider watchProvider = context.watch<TopUpHistoryProvider>();
+    TopUpHistoryProvider readProvider = context.read<TopUpHistoryProvider>();
 
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
@@ -29,30 +27,9 @@ class TopUpHistoryPage extends StatelessWidget {
           BackgroundTopImage(),
           Column(
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                child: DigiplusNavigationBar.push(
-                  local(context).top_up_history,
-                ),
-              ),
+              DigiplusNavigationBar.push(local(context).top_up_history),
               Expanded(
-                child: SmartRefresher(
-                  onRefresh: () => onRefresh(readProvider),
-                  onLoading: () => onLoading(readProvider),
-                  header: DigiplusRefreshHeader(),
-                  controller: refreshController,
-                  child: watchProvider.items.isEmpty
-                      ? EmptyView()
-                      : ListView.separated(
-                          padding: EdgeInsets.all(30),
-                          separatorBuilder: (context, index) =>
-                              20.heightSpace(),
-                          itemCount: watchProvider.items.length,
-                          itemBuilder: (context, index) {
-                            return initCell(index);
-                          },
-                        ),
-                ),
+                child: initListView(watchProvider, readProvider, context),
               ),
             ],
           ),
@@ -62,52 +39,61 @@ class TopUpHistoryPage extends StatelessWidget {
   }
 
   //
-  Widget initCell(int index) {
+  Widget initListView(
+    TopUpHistoryProvider watchProvider,
+    TopUpHistoryProvider readProvider,
+    BuildContext context,
+  ) {
+    return SmartRefresher(
+      onRefresh: () => readProvider.onRefresh(),
+      onLoading: () => readProvider.onLoading(),
+      header: DigiplusRefreshHeader(),
+      controller: readProvider.refreshController,
+      child: watchProvider.items.isEmpty
+          ? EmptyView()
+          : ListView.separated(
+              padding: EdgeInsets.only(
+                left: 16,
+                right: 16,
+                bottom: MediaQuery.of(context).padding.bottom,
+              ),
+              separatorBuilder: (context, index) => 8.heightSpace(),
+              itemCount: watchProvider.items.length,
+              itemBuilder: (context, index) {
+                return initCell(readProvider, index);
+              },
+            ),
+    );
+  }
+
+  //
+  Widget initCell(TopUpHistoryProvider readProvider, int index) {
     return GestureDetector(
+      onTap: () => readProvider.didPressedAt(index),
       child: Container(
-        padding: EdgeInsets.all(30),
+        padding: EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.amber,
-          borderRadius: BorderRadius.circular(30),
+          color: Color(0xFF2C2631),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Container(width: 80, height: 100, color: Colors.green),
-
-            20.widthSpace(),
             Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('data'),
-                Switch(
-                  value: false,
-                  onChanged: (value) {
-                    print(value);
-                  },
-                ),
+                Text('0 Coins + 0 Bonus', style: inter500_14),
+                12.heightSpace(),
+                Text('2025-09-11 22:21', style: inter400_12),
               ],
+            ),
+            Text(
+              'PHP 99.00',
+              style: interStyle(w500, 14, color: Color(0xFF0BE1AF)),
             ),
           ],
         ),
       ),
     );
-  }
-
-  //
-  void onRefresh(TopUpHistoryProvider readProvider) {
-    endRefresh();
-
-    readProvider.loadData();
-  }
-
-  //
-  void onLoading(TopUpHistoryProvider readProvider) {
-    endRefresh();
-  }
-
-  void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

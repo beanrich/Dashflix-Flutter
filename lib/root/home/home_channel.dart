@@ -1,42 +1,41 @@
 import 'package:dashflix/root/home/drama_cover.dart';
+import 'package:dashflix/root/home/home_channel_provider.dart';
 import 'package:dashflix/root/home/scroll_banner_widget.dart';
-import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
-import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
-import 'package:get/route_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class HomeChannel extends StatefulWidget {
+class HomeChannel extends StatelessWidget {
   const HomeChannel({super.key});
 
   @override
-  HomeChannelState createState() => HomeChannelState();
-}
-
-class HomeChannelState extends State<HomeChannel> {
-  var refreshController = RefreshController();
-
-  @override
   Widget build(BuildContext context) {
+    HomeChannelProvider readProvider = context.read<HomeChannelProvider>();
+    HomeChannelProvider watchProvider = context.watch<HomeChannelProvider>();
+
     return SmartRefresher(
-      controller: refreshController,
-      onRefresh: onRefresh,
-      onLoading: onLoading,
+      controller: readProvider.refreshController,
+      onRefresh: () => readProvider.onRefresh(),
+      onLoading: () => readProvider.onLoading(),
       header: DigiplusRefreshHeader(),
       child: ListView.builder(
         itemCount: 10,
         itemBuilder: (context, index) {
-          return index == 0 ? ScrollBannerWidget([1, 2, 3]) : initGridView();
+          return index == 0
+              ? ScrollBannerWidget([1, 2, 3])
+              : initGridView(readProvider, watchProvider);
         },
       ),
     );
   }
 
-  Widget initGridView() {
+  Widget initGridView(
+    HomeChannelProvider readProvider,
+    HomeChannelProvider watchProvider,
+  ) {
     return GridView.builder(
       padding: EdgeInsets.symmetric(horizontal: 16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -49,22 +48,15 @@ class HomeChannelState extends State<HomeChannel> {
       shrinkWrap: true,
       itemCount: 3,
       itemBuilder: (context, index) {
-        return initCell(index);
+        return initCell(readProvider, index);
       },
     );
   }
 
   //
-  Widget initCell(int index) {
+  Widget initCell(HomeChannelProvider readProvider, int index) {
     return GestureDetector(
-      onTap: () {
-        Get.to(
-          ChangeNotifierProvider(
-            create: (context) => MediaDetailProvider(),
-            child: ShortDetailPage(),
-          ),
-        );
-      },
+      onTap: () => readProvider.didPressedMedia(index),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,20 +73,5 @@ class HomeChannelState extends State<HomeChannel> {
         ],
       ),
     );
-  }
-
-  //
-  void onRefresh() {
-    endRefresh();
-  }
-
-  //
-  void onLoading() {
-    endRefresh();
-  }
-
-  void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

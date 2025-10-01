@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:dashflix/config.dart';
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/models/news_model.dart';
-import 'package:dashflix/root/home/search_page.dart';
+import 'package:dashflix/root/home/search/search_page.dart';
 // import 'package:dashflix/root/profile/account_setting_page.dart';
 import 'package:dashflix/root/profile/delete_account_page.dart';
 import 'package:dashflix/root/profile/feedback/feedback_page.dart';
@@ -369,11 +369,10 @@ class TestPage extends StatelessWidget {
   }
 
   void showLoading() async {
-    // SmartDialog.showToast('');
     SmartDialog.showLoading();
-    // SmartDialogManager.showLoading();
-    await api.loadUserInformation();
-    // SmartDialogManager.dismiss();
-    SmartDialog.dismiss();
+    Timer.periodic(Duration(seconds: 3), (timer) {
+      timer.cancel();
+      SmartDialog.dismiss();
+    });
   }
 }

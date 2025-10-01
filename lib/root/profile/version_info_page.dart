@@ -29,10 +29,7 @@ class VersionInfoPageState extends State<VersionInfoPage> {
           // BackgroundTopImage(),
 
           // 頂部導航
-          Container(
-            padding: EdgeInsets.only(left: 12),
-            child: DigiplusNavigationBar.push(local(context).version_info),
-          ),
+          DigiplusNavigationBar.push(local(context).version_info),
 
           // 中間內容
           Center(

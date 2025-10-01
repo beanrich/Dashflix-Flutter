@@ -41,14 +41,31 @@ class UserProvider extends ChangeNotifier {
   //
   UserProvider();
   UserProvider.fromJson(Map<String, dynamic> map) {
-    uid = map['uid'] ?? '';
+    dynamic data;
+
+    //
+    data = map['uid'];
+    if (data is String) {
+      uid = data;
+    } else if (data is int) {
+      uid = data.toString();
+    } else {
+      uid = '';
+    }
+
     account = map['account'] ?? '';
     avatar = map['avatar'] ?? '';
-    nickname = map['nickname'] ?? 'Guest'; // 預設為訪客
+    nickname = map['nickname'] ?? '';
     email = map['email'] ?? '';
     isBindSocial = map['isBindSocial'] ?? 0;
     hasPayment = map['hasPayment'] ?? 0;
-    collect = map['collect'] ?? [];
+
+    //
+    data = map['collect'] ?? [];
+    for (var datum in data) {
+      collect.add(datum);
+    }
+
     coins = map['coins'] ?? 0;
     bonus = map['bouns'] ?? 0;
     vip_date = map['vip_date'] ?? '';
@@ -69,12 +86,9 @@ class UserProvider extends ChangeNotifier {
   // 操作: 設備登錄
   Future doDeviceLogin() async {
     var item = await api.doDeviceLogin();
-    if (item != null) {
-      uid = item.uid;
-      isBindSocial = item.isBindSocial;
-      await updateUserInformation();
-    }
-    return Future.value();
+    uid = item.uid;
+    isBindSocial = item.isBindSocial;
+    await updateUserInformation();
   }
 
   // 操作: 谷歌登入
@@ -110,10 +124,10 @@ class UserProvider extends ChangeNotifier {
   // 更新: 用戶訊息
   Future updateUserInformation() async {
     var item = await api.loadUserInformation();
-    if (item == null) {
-      print('發生例外: loadUserInformation 返回空');
-      return;
-    }
+    // if (item == null) {
+    //   print('發生例外: loadUserInformation 返回空');
+    //   return;
+    // }
 
     //
     uid = item.uid;

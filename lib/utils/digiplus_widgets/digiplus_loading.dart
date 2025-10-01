@@ -1,8 +1,4 @@
-// import 'dart:nativewrappers/_internal/vm/lib/async_patch.dart';
-
 import 'dart:async';
-
-import 'package:dashflix/utils/colors.dart';
 import 'package:flutter/material.dart';
 
 class DigiplusLoading extends StatefulWidget {
@@ -32,50 +28,29 @@ class DigiplusLoadingState extends State<DigiplusLoading> {
 
   // 運行動畫
   void runAnimation() {
-    if (timer == null) {
-      timer = Timer.periodic(Duration(milliseconds: 6), (timer) {
-        setState(() {
-          angle += 1;
-        });
-      });
-    } else {
-      timer?.cancel();
-      timer = null;
+    timer = Timer.periodic(Duration(milliseconds: 6), (timer) {
       setState(() {
-        angle = 0;
+        angle += 1;
       });
-    }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: runAnimation,
-      child: SizedBox(
-        width: 64,
-        height: 64,
-        child: Stack(
-          children: [
-            RotationTransition(
-              turns: AlwaysStoppedAnimation(angle / 360),
-              child: Image.asset(
-                'assets/images/utils/icon_loading_colorful_68.png',
-              ),
-            ),
+    return SizedBox(
+      width: 68,
+      height: 68,
+      child: Stack(
+        children: [
+          // 旋轉的圓環
+          RotationTransition(
+            turns: AlwaysStoppedAnimation(angle / 360),
+            child: Image.asset('assets/images/utils/icon_ring_68.png'),
+          ),
 
-            Positioned.fill(
-              child: Center(
-                child: Container(
-                  width: 36 + 6,
-                  height: 36 + 6,
-                  color: COLOR_PRIMARY,
-                  alignment: Alignment.center,
-                  child: Image.asset('assets/images/logo/logo_at.png'),
-                ),
-              ),
-            ),
-          ],
-        ),
+          // 中間白色 Logo
+          Center(child: Image.asset('assets/images/logo/logo_at.png')),
+        ],
       ),
     );
   }

@@ -109,7 +109,7 @@ class StorePage extends StatelessWidget {
                     context,
                     0,
                     local(context).weekly_pass,
-                    90,
+                    99,
                     Color(0xFF002594),
                     false,
                   ),
@@ -133,23 +133,23 @@ class StorePage extends StatelessWidget {
                   ),
 
                   // 臨時
-                  16.heightSpace(),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 18),
-                    child: GestureDetector(
-                      onTap: () {
-                        context.read<StoreProvider>().didSubscriptionSuccessful(
-                          context,
-                        );
-                      },
-                      child: Container(
-                        height: 44,
-                        color: Colors.green,
-                        alignment: Alignment.center,
-                        child: Text('臨時: 訂閱成功彈窗'),
-                      ),
-                    ),
-                  ),
+                  // 16.heightSpace(),
+                  // Container(
+                  //   padding: EdgeInsets.symmetric(horizontal: 18),
+                  //   child: GestureDetector(
+                  //     onTap: () {
+                  //       context.read<StoreProvider>().didSubscriptionSuccessful(
+                  //         context,
+                  //       );
+                  //     },
+                  //     child: Container(
+                  //       height: 44,
+                  //       color: Colors.green,
+                  //       alignment: Alignment.center,
+                  //       child: Text('臨時: 訂閱成功彈窗'),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ),
@@ -245,6 +245,7 @@ class StorePage extends StatelessWidget {
         : index == 1
         ? 'yellow'
         : 'purple';
+    isEnabled = true;
 
     return GestureDetector(
       onTap: () {

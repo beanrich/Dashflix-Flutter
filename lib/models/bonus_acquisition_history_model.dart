@@ -5,6 +5,7 @@ class BonusAcquisitionHistoryModel {
   String recordType = '';
   int createdAt = 0;
 
+  BonusAcquisitionHistoryModel();
   BonusAcquisitionHistoryModel.fromJson(Map<String, dynamic> map) {
     recordId = map['recordId'] ?? '';
     coinAmount = map['coinAmount'] ?? 0;

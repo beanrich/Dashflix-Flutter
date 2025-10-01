@@ -8,67 +8,103 @@ import 'package:dashflix/models/user_provider.dart';
 import 'package:logger/logger.dart';
 
 // 接口基礎數據模型
-class APIBaseModel {
+class BasicModel {
   int code = 0;
   String msg = '';
-  dynamic data;
+  // dynamic data;
   Map<dynamic, dynamic> dataMap = {};
   List<dynamic> dataList = [];
 
-  APIBaseModel.fromJson(Map<String, dynamic> map, {dynamic model}) {
+  // 設備登錄、蘋果/谷歌/臉書登錄、登出、註銷帳號
+  LoginModel loginModel = LoginModel();
+
+  // 用戶詳情
+  UserProvider userModel = UserProvider();
+
+  // 用戶協議、隱私政策
+  NewsModel newsModels = NewsModel();
+
+  // Bonus 領取紀錄
+  List<BonusAcquisitionHistoryModel> bonusAcquisitionHistory = [];
+
+  // 更新
+  APIUpdateModel upgradeModel = APIUpdateModel();
+
+  //
+  BasicModel();
+  BasicModel.fromJson(
+    Map<String, dynamic> map, {
+    bool needConvert = true,
+    dynamic model,
+    bool isMap = true,
+  }) {
     code = map['code'] ?? 0;
     msg = map['msg'] ?? '';
 
-    //
-    var sas = map['data'];
-    if (sas is Map) {
-      this.dataMap = sas;
-    } else if (sas is List) {
-      dataList = sas;
+    if (!needConvert) return;
+
+    var data = map['data'];
+
+    // if (needConvert) {
+    //   data = isMap ? toMap(map['data'], model) : toList(map['data'], model);
+    // }
+
+    // 設備登錄、蘋果/谷歌/臉書登錄、登出、註銷帳號
+    if (model == LoginModel) {
+      loginModel = LoginModel.fromJson(data);
     }
 
-    var dataMap = map['data'] ?? {};
+    // 用戶詳情
+    if (model == UserProvider) {
+      userModel = UserProvider.fromJson(data);
+    }
 
+    // 更新
+    if (model == APIUpdateModel) {
+      upgradeModel = APIUpdateModel.fromJson(data);
+    }
+
+    // Bonus 獲取紀錄
     if (model == List<BonusAcquisitionHistoryModel>) {
-      data = toList(data, model);
-    } else if (model == APIUpdateModel) {
+      for (var datum in data) {
+        bonusAcquisitionHistory.add(
+          BonusAcquisitionHistoryModel.fromJson(datum),
+        );
+      }
+    }
+  }
+
+  //
+  dynamic toMap(Map<String, dynamic> map, dynamic model) {
+    if (model == APIUpdateModel) {
       // 版本更新
-      data = APIUpdateModel.fromJson(dataMap);
+      return APIUpdateModel.fromJson(map);
     } else if (model == LoginModel) {
       // 登錄
-      data = LoginModel.fromJson(dataMap);
+      return LoginModel.fromJson(map);
     } else if (model == UserProvider) {
       // 獲取用戶訊息
-      data = UserProvider.fromJson(dataMap);
+      return UserProvider.fromJson(map);
     } else if (model == EpisodeModel) {
       // 首頁劇集列表
-
-      // data = EpisodeModel.fromJson(dataList);
       List<EpisodeModel> items = [];
       for (var datum in dataList) {
         items.add(EpisodeModel.fromJson(datum));
       }
-      data = items;
+      return items;
     } else if (model == TheaterDetailModel) {
       // 劇集詳情
-      try {
-        data = TheaterDetailModel.fromJson(dataMap);
-      } catch (e) {
-        print(e);
-      }
+      return TheaterDetailModel.fromJson(map);
     } else if (model == NewsModel) {
       // 劇集詳情
-      try {
-        data = NewsModel.fromJson(dataMap);
-      } catch (e) {
-        print(e);
-      }
+      return NewsModel.fromJson(map);
     } else if (model != null) {
       Logger().e('發生例外，無法解析的數據模型: ${model.toString()}');
     }
   }
 
-  dynamic toList(dynamic data, dynamic model) {
+  //
+  List<dynamic> toList(List<dynamic> data, dynamic model) {
     List<dynamic> items = [];
 
     for (var datum in data) {

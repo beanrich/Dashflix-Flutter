@@ -4,28 +4,23 @@ import 'package:dashflix/root/profile/bonus_acquisition_history/bonus_acquisitio
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
+import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class BonusAcquisitionHistoryPage extends StatelessWidget {
-  BonusAcquisitionHistoryPage({super.key});
-
-  final RefreshController refreshController = RefreshController();
-
-  BonusAcquisitionHistoryProvider watchProvider2(BuildContext context) =>
-      context.watch<BonusAcquisitionHistoryProvider>();
-  BonusAcquisitionHistoryProvider readProvider2(BuildContext context) =>
-      context.read<BonusAcquisitionHistoryProvider>();
+  const BonusAcquisitionHistoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var readProvider = context.read<BonusAcquisitionHistoryProvider>();
-    var watchProvider = context.watch<BonusAcquisitionHistoryProvider>();
+    BonusAcquisitionHistoryProvider readProvider = context
+        .read<BonusAcquisitionHistoryProvider>();
+    BonusAcquisitionHistoryProvider watchProvider = context
+        .watch<BonusAcquisitionHistoryProvider>();
 
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
@@ -34,30 +29,11 @@ class BonusAcquisitionHistoryPage extends StatelessWidget {
           BackgroundTopImage(),
           Column(
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                child: DigiplusNavigationBar.push(
-                  local(context).bonus_acquisition_history,
-                ),
+              DigiplusNavigationBar.push(
+                local(context).bonus_acquisition_history,
               ),
               Expanded(
-                child: SmartRefresher(
-                  onRefresh: () => onRefresh(context),
-                  onLoading: onLoading,
-                  header: DigiplusRefreshHeader(),
-                  controller: refreshController,
-                  child: watchProvider.items.isEmpty
-                      ? EmptyView()
-                      : ListView.separated(
-                          padding: EdgeInsets.all(30),
-                          separatorBuilder: (context, index) =>
-                              20.heightSpace(),
-                          itemCount: watchProvider.items.length,
-                          itemBuilder: (context, index) {
-                            return initCell(readProvider.items[index]);
-                          },
-                        ),
-                ),
+                child: initListView(readProvider, watchProvider, context),
               ),
             ],
           ),
@@ -67,48 +43,71 @@ class BonusAcquisitionHistoryPage extends StatelessWidget {
   }
 
   //
-  Widget initCell(BonusAcquisitionHistoryModel item) {
+  Widget initListView(
+    BonusAcquisitionHistoryProvider readProvider,
+    BonusAcquisitionHistoryProvider watchProvider,
+    BuildContext context,
+  ) {
+    return SmartRefresher(
+      onRefresh: () => readProvider.onRefresh(),
+      onLoading: () => readProvider.onLoading(),
+      header: DigiplusRefreshHeader(),
+      controller: readProvider.refreshController,
+      child: watchProvider.items.isEmpty
+          ? EmptyView()
+          : ListView.separated(
+              padding: EdgeInsets.only(
+                left: 16,
+                right: 16,
+                bottom: MediaQuery.of(context).padding.bottom,
+              ),
+              separatorBuilder: (context, index) => 8.heightSpace(),
+              itemCount: watchProvider.items.length,
+              itemBuilder: (context, index) {
+                return initCell(readProvider, readProvider.items[index]);
+              },
+            ),
+    );
+  }
+
+  //
+  Widget initCell(
+    BonusAcquisitionHistoryProvider readProvider,
+    BonusAcquisitionHistoryModel item,
+  ) {
     return GestureDetector(
+      onTap: () => readProvider.didPressedAt(item),
       child: Container(
-        height: 100,
-        padding: EdgeInsets.all(30),
+        padding: EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.amber,
-          borderRadius: BorderRadius.circular(30),
+          color: Color(0xFF2C2631),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Text('1 Bonus'), Text('2025-09-04')],
+              children: [
+                Text('1 Bonus', style: inter500_14),
+                12.heightSpace(),
+                Text('2025-09-04', style: inter400_12),
+              ],
             ),
             Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [Text('Watch'), Text('Expired')],
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Watch',
+                  style: interStyle(w500, 14, color: Color(0xFF0BE1AF)),
+                ),
+                12.heightSpace(),
+                Text('Expired', style: interStyle(w400, 12, alpha: 179)),
+              ],
             ),
           ],
         ),
       ),
     );
-  }
-
-  //
-  void onRefresh(BuildContext context) {
-    endRefresh();
-
-    readProvider2(context).loadData();
-  }
-
-  //
-  void onLoading() {
-    endRefresh();
-  }
-
-  void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

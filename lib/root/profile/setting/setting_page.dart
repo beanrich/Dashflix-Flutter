@@ -49,12 +49,10 @@ class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
             children: [
               Column(
                 children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12),
-                    child: DigiplusNavigationBar.push(
-                      local(context).settings,
-                      titleTextAlign: TextAlign.center,
-                    ),
+                  // 頂部導航
+                  DigiplusNavigationBar.push(
+                    local(context).settings,
+                    titleTextAlign: TextAlign.center,
                   ),
 
                   // 功能列表

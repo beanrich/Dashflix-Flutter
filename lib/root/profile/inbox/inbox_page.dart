@@ -29,12 +29,9 @@ class InboxPage extends StatelessWidget {
               mainAxisSize: MainAxisSize.max,
               children: [
                 // 頂部導航
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12),
-                  child: DigiplusNavigationBar.push(
-                    local(context).inbox,
-                    titleTextAlign: TextAlign.center,
-                  ),
+                DigiplusNavigationBar.push(
+                  local(context).inbox,
+                  titleTextAlign: TextAlign.center,
                 ),
 
                 // 數據列表

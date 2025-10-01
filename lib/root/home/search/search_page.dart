@@ -36,16 +36,19 @@ class SearchPageState extends State<SearchPage> {
     // textController.is
   }
 
-  void onLoading() {
-    print('onLoading');
-    endRefresh();
-  }
-
+  // 下拉刷新
   void onRefresh() {
     print('onRefresh');
     endRefresh();
   }
 
+  // 上拉加載
+  void onLoading() {
+    print('onLoading');
+    endRefresh();
+  }
+
+  // 結束刷新
   void endRefresh() {
     if (refreshController.isRefresh) refreshController.refreshCompleted();
     if (refreshController.isLoading) refreshController.loadComplete();
@@ -102,7 +105,7 @@ class SearchPageState extends State<SearchPage> {
   Widget initSearchBar() {
     return Container(
       height: 48,
-      padding: EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
           Size32Button(

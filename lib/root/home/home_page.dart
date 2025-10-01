@@ -1,8 +1,9 @@
 import 'dart:ui';
 
 import 'package:dashflix/root/home/home_channel.dart';
+import 'package:dashflix/root/home/home_channel_provider.dart';
 import 'package:dashflix/root/home/home_provider.dart';
-import 'package:dashflix/root/home/search_page.dart';
+import 'package:dashflix/root/home/search/search_page.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -12,15 +13,11 @@ import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  HomeProvider watchProvider2(BuildContext context) =>
-      context.watch<HomeProvider>();
-  HomeProvider readProvider2(BuildContext context) =>
-      context.read<HomeProvider>();
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +44,10 @@ class HomePage extends StatelessWidget {
                     controller: readProvider.pageController,
                     itemCount: watchProvider.channelItems.length,
                     itemBuilder: (context, index) {
-                      return HomeChannel();
+                      return ChangeNotifierProvider(
+                        create: (context) => HomeChannelProvider(),
+                        child: HomeChannel(),
+                      );
                     },
                     onPageChanged: (index) {
                       readProvider.didChangedPage(index);
@@ -80,17 +80,13 @@ class HomePage extends StatelessWidget {
         mainAxisSize: MainAxisSize.max,
         children: [
           GestureDetector(
-            onTap: () {
-              readProvider.didPressedLogo(context);
-            },
+            onTap: () => readProvider.didPressedLogo(context),
             child: Image.asset('assets/images/logo/logo_horizontal.png'),
           ),
           15.widthSpace(),
           Expanded(
             child: GestureDetector(
-              onTap: () {
-                Get.to(SearchPage());
-              },
+              onTap: () => readProvider.didPressedSearchBar(),
               child: Container(
                 height: 42,
                 padding: EdgeInsets.symmetric(horizontal: 15),
@@ -268,21 +264,5 @@ class HomePage extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  //
-  void onRefresh() {
-    endRefresh();
-  }
-
-  //
-  void onLoading() {
-    endRefresh();
-  }
-
-  void endRefresh() {
-    // readProvider(context)
-    // if (refreshController.isRefresh) refreshController.refreshCompleted();
-    // if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

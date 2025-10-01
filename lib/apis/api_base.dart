@@ -18,30 +18,54 @@ String API_SESSION = '';
 String LOCAL_LANGUAGE = '';
 
 // 獲取:
-Future<dynamic> post(
+Future<BasicModel> post(
   String url, {
   Map<String, dynamic>? body,
   dynamic model,
+  bool isMap = true,
 }) async {
   return await apiPost(url, body: body).then((value) {
     // 不需轉換為 model
-    if (model == null) return value;
+    if (value == null || model == null) {
+      return BasicModel();
+    }
 
     // 需要轉換為 model
     try {
-      var item = APIBaseModel.fromJson(value, model: model);
-
-      return item.code == 200 ? item.data : null;
+      return BasicModel.fromJson(value, model: model, isMap: isMap);
     } catch (e) {
       Logger().e(e.toString());
-      return null;
+      return BasicModel();
     }
   });
 }
 
+// 獲取:
+// Future<BasicModel> postList(
+//   String url, {
+//   Map<String, dynamic>? body,
+//   dynamic model,
+//   bool isMap = true,
+// }) async {
+//   return await apiPost(url, body: body).then((value) {
+//     // 不需轉換為 model
+//     if (model == null) return value;
+
+//     // 需要轉換為 model
+//     try {
+//       var item = BasicModel.fromJson(value, model: model, isMap: isMap);
+
+//       return item.code == 200 ? item : BasicModel();
+//     } catch (e) {
+//       Logger().e(e.toString());
+//       return BasicModel();
+//     }
+//   });
+// }
+
 // POST 請求
 // 所有請求的 body 都會自動填充 uid 和 session
-Future apiPost(
+Future<dynamic> apiPost(
   String path, {
   Map<String, dynamic>? body,
   bool isPrintResponseBody = true,
@@ -90,33 +114,30 @@ Future apiPost(
   if (response.statusCode == 200) {
     try {
       final body = json.decode(response.body);
-      var item = APIBaseModel.fromJson(body);
+      var item = BasicModel.fromJson(body, needConvert: false);
 
       if (item.code == 200) {
         if (isPrintResponseBody) {
-          logText += '\n\n';
           log.i(logText);
         }
         return body;
       } else {
         log.e(logText);
         Fluttertoast.showToast(msg: item.msg);
+        return null;
       }
     } catch (e) {
+      logText += '\n\n';
       logText += e.toString();
 
       log.e(logText);
-      // throw (e.toString());
+      return null;
     }
   } else {
     if (isPrintError) {
       Fluttertoast.showToast(msg: '通信失败');
     }
-
-    logText += response.statusCode.toString();
-    logText += '\n';
     logText += response.body.toString();
-
     log.e(logText);
 
     return null;

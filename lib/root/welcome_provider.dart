@@ -14,11 +14,15 @@ class WelcomeProvider with ChangeNotifier {
 
   // 設備登錄、預加載數據
   void preloadData(BuildContext context) {
+    // 防呆: 鎖
     if (isPreloadData) return;
     isPreloadData = true;
 
     //
+    // print('開始 ${DateTime.now()}');
     context.read<UserProvider>().doDeviceLogin().then((_) {
+      // print('結束 ${DateTime.now()}');
+      // return;
       addStepCount();
       load3007_3008();
       addStepCount();

@@ -29,7 +29,10 @@ class ProfilePage extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 16),
             children: [
               // 頂部: 標題
-              DigiplusNavigationBar(local(context).profile),
+              DigiplusNavigationBar(
+                local(context).profile,
+                padding: EdgeInsets.zero,
+              ),
               16.heightSpace(),
 
               // 頂部: 用戶訊息
@@ -74,9 +77,6 @@ class ProfilePage extends StatelessWidget {
                     description: 'V$APP_VERSION',
                     onTap: () => readProvider.didPressedVersionInfo(),
                   ),
-
-                  //
-                  DigiplusLoading(),
                 ],
               ),
             ],
@@ -118,6 +118,8 @@ class ProfilePage extends StatelessWidget {
 
   // 頭像、暱稱、UID
   Widget initProfileView(BuildContext context) {
+    var name = userWatchProvider(context).nickname;
+
     return Row(
       mainAxisSize: MainAxisSize.max,
       children: [
@@ -134,7 +136,7 @@ class ProfilePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                userWatchProvider(context).nickname,
+                name.isEmpty ? local(context).visitor : name,
                 style: inter500_16,
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,

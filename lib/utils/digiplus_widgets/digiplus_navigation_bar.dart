@@ -10,6 +10,7 @@ class DigiplusNavigationBar extends StatelessWidget {
   final bool? showRightClose;
   final TextAlign titleTextAlign;
   final Widget? rightWidget;
+  final EdgeInsets? padding;
   final Function()? onTap;
 
   const DigiplusNavigationBar(
@@ -20,6 +21,7 @@ class DigiplusNavigationBar extends StatelessWidget {
     this.showRightClose = false,
     this.titleTextAlign = TextAlign.left,
     this.rightWidget,
+    this.padding,
     this.onTap,
   });
 
@@ -31,6 +33,7 @@ class DigiplusNavigationBar extends StatelessWidget {
     this.showRightClose = false,
     this.titleTextAlign = TextAlign.left,
     this.rightWidget,
+    this.padding,
     this.onTap,
   });
 
@@ -42,6 +45,7 @@ class DigiplusNavigationBar extends StatelessWidget {
     this.showRightClose = true,
     this.titleTextAlign = TextAlign.left,
     this.rightWidget,
+    this.padding,
     this.onTap,
   });
 
@@ -50,6 +54,7 @@ class DigiplusNavigationBar extends StatelessWidget {
     return Container(
       height: 48,
       margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+      padding: padding ?? EdgeInsets.symmetric(horizontal: 12),
       child: Stack(
         children: [
           // 標題在中間

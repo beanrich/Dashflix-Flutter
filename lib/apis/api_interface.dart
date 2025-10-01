@@ -13,22 +13,20 @@ var api = Api();
 
 class Api {
   // 設備登錄
-  Future<LoginModel?> doDeviceLogin() async {
-    return await post('/user/deviceLogin').then((value) {
+  Future<LoginModel> doDeviceLogin() async {
+    return await post('/user/deviceLogin', model: LoginModel).then((item) {
       try {
-        var item = APIBaseModel.fromJson(value, model: LoginModel);
-
         // 成功後，本地保存 uid 和 session，用於後續調接口時使用
         if (item.code == 200) {
-          API_UID = item.data.uid;
-          API_SESSION = item.data.session;
-          return item.data;
+          API_UID = item.loginModel.uid;
+          API_SESSION = item.loginModel.session;
+          return item.loginModel;
         } else {
-          return null;
+          return LoginModel();
         }
       } catch (e) {
         Logger().e(e.toString());
-        return null;
+        return LoginModel();
       }
     });
   }
@@ -41,7 +39,7 @@ class Api {
     required String authorizationCode,
     required String identityToken,
   }) async {
-    return await post(
+    return (await post(
       '/user/appleLogin',
       body: {
         'openId': openId,
@@ -51,21 +49,21 @@ class Api {
         'identityToken': identityToken,
       },
       model: LoginModel,
-    );
+    )).loginModel;
   }
 
   // 操作: 谷歌登錄
-  Future<LoginModel?> doGoogleLogin({
+  Future<LoginModel> doGoogleLogin({
     required String openId,
     required String email,
     required String avatar,
     required String name,
   }) async {
-    return await post(
+    return (await post(
       '/user/googleLogin',
       body: {'openId': openId, 'email': email, 'avatar': avatar, 'name': name},
       model: LoginModel,
-    );
+    )).loginModel;
   }
 
   // 操作: 臉書登錄
@@ -80,12 +78,19 @@ class Api {
       'avatarUrl': 'avatarUrl',
     };
 
-    return await post('/user/facebookLogin', body: body, model: LoginModel);
+    return (await post(
+      '/user/facebookLogin',
+      body: body,
+      model: LoginModel,
+    )).loginModel;
   }
 
   // 驗證: 獲取最新版本訊息
-  Future<APIUpdateModel?> getLatestVersion() async {
-    return await post('/app/checkUpdateV2', model: APIUpdateModel);
+  Future<APIUpdateModel> getLatestVersion() async {
+    return (await post(
+      '/app/checkUpdateV2',
+      model: APIUpdateModel,
+    )).upgradeModel;
   }
 
   // // 操作: 蘋果支付
@@ -99,22 +104,22 @@ class Api {
   // }
 
   // 獲取: 用戶訊息
-  Future<UserProvider?> loadUserInformation() async {
-    return await post('/user/userBase', model: UserProvider);
+  Future<UserProvider> loadUserInformation() async {
+    return (await post('/user/userBase', model: UserProvider)).userModel;
   }
 
   // 操作: 登出
-  Future<LoginModel?> doLogout() async {
-    return await post('/user/logout').then((value) {
-      var item = APIBaseModel.fromJson(value, model: LoginModel);
+  Future<LoginModel> doLogout() async {
+    return await post('/user/logout').then((item) {
+      // var item = BasicModel.fromJson(value, model: LoginModel);
 
       // 成功後，本地保存 uid 和 session，用於後續調接口時使用
       if (item.code == 200) {
-        API_UID = item.data.uid;
-        API_SESSION = item.data.session;
-        return item.data;
+        API_UID = item.loginModel.uid;
+        API_SESSION = item.loginModel.session;
+        return item.loginModel;
       } else {
-        return null;
+        return LoginModel();
       }
     });
   }
@@ -153,15 +158,15 @@ class Api {
     return await post(
       '/column/zoneColumnListNew',
       body: {'zone_type': '1'},
-    ).then((value) {
-      try {
-        var item = APIBaseModel.fromJson(value, model: EpisodeModel);
+    ).then((item) {
+      // try {
+      //   // var item = BasicModel.fromJson(value, model: EpisodeModel);
 
-        return item.code == 200 ? item.data : null;
-      } catch (e) {
-        Logger().e(e.toString());
-        return null;
-      }
+      //   return item.code == 200 ? item.data : null;
+      // } catch (e) {
+      //   Logger().e(e.toString());
+      //   return null;
+      // }
     });
   }
 
@@ -171,21 +176,21 @@ class Api {
     return await post(
       '/theater/theaterDetailNew',
       body: {'theater_id': tid},
-    ).then((value) {
-      try {
-        var item = APIBaseModel.fromJson(value, model: TheaterDetailModel);
+    ).then((item) {
+      // try {
+      //   // var item = BasicModel.fromJson(value, model: TheaterDetailModel);
 
-        TheaterDetailModel o = item.data;
-        for (var c in o.chapter_list) {
-          if (c.video_url.length > 0) print(c.video_url);
-          // if (c.video_hls_url.length > 0) print(c.video_hls_url);
-        }
+      //   TheaterDetailModel o = item.data;
+      //   for (var c in o.chapter_list) {
+      //     if (c.video_url.length > 0) print(c.video_url);
+      //     // if (c.video_hls_url.length > 0) print(c.video_hls_url);
+      //   }
 
-        return item.code == 200 ? item.data : null;
-      } catch (e) {
-        Logger().e(e.toString());
-        return null;
-      }
+      //   return item.code == 200 ? item.data : null;
+      // } catch (e) {
+      //   Logger().e(e.toString());
+      //   return null;
+      // }
     });
   }
 
@@ -196,20 +201,20 @@ class Api {
   }) async {
     String path = isCollect ? '/theater/toCollect' : '/theater/cancelCollect';
 
-    return await post(
-      path,
-      body: {'theater_id': theaterId},
-      model: UserProvider,
-    );
+    // return (await post(
+    //   path,
+    //   body: {'theater_id': theaterId},
+    //   model: UserProvider,
+    // )).data;
   }
 
   // 操作:
-  Future<NewsModel?> loadNews({String newsId = ''}) async {
-    return await post(
+  Future<NewsModel> loadNews({String newsId = ''}) async {
+    return (await post(
       '/news/newsDetail',
       body: {'news_id': newsId},
       model: NewsModel,
-    );
+    )).newsModels;
   }
 
   // 獲取: 充值方式列表
@@ -227,13 +232,19 @@ class Api {
     return await post('/order/getUnlockList');
   }
 
+  // 獲取: 自動解鎖紀錄
+  Future loadAutoUnlockHistory() async {
+    return await post('/theater/collectList');
+  }
+
   // 獲取: Bonus 獲取紀錄
   Future<List<BonusAcquisitionHistoryModel>>
   loadBonusAcquisitionHistory() async {
-    return await post(
+    return (await post(
       '/order/getCoinList',
-      // model: List<BonusAcquisitionHistoryModel>,
-    );
+      model: List<BonusAcquisitionHistoryModel>,
+      isMap: false,
+    )).bonusAcquisitionHistory;
   }
 
   // 獲取: 未完成

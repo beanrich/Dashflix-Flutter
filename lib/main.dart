@@ -7,8 +7,12 @@ import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/root/short/media_provider.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:dashflix/root/welcome_page.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_loading.dart';
+import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/fonts.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/route_manager.dart';
 import 'package:provider/provider.dart';
@@ -17,7 +21,7 @@ import 'package:dashflix/root/welcome_provider.dart';
 import 'firebase_options.dart';
 
 void main() async {
-  // 非開發中模式
+  // 調試檢查無效值類型
   Provider.debugCheckInvalidValueType = null;
 
   // 當 main 函數中有 await 時，需要先調用此方法否則會有警告
@@ -34,6 +38,15 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 設置 Status Bar 風格
+    // SystemChrome.setSystemUIOverlayStyle(
+    //   const SystemUiOverlayStyle(
+    //     statusBarColor: Colors.deepOrange,
+    //     statusBarIconBrightness: Brightness.light,
+    //     statusBarBrightness: Brightness.light,
+    //   ),
+    // );
+
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => UserProvider()),
@@ -46,11 +59,11 @@ class MainApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ProfileProvider()),
       ],
       child: GetMaterialApp(
+        debugShowCheckedModeBanner: IS_DEVELOP_MODE,
         navigatorObservers: [FlutterSmartDialog.observer],
         builder: FlutterSmartDialog.init(
-          loadingBuilder: (String msg) => initLoadingDialog(),
+          loadingBuilder: (String msg) => initLoadingDialog(msg),
         ),
-        debugShowCheckedModeBanner: IS_DEVELOP_MODE,
         localizationsDelegates:
             AppLocalizations.localizationsDelegates, // 跟隨系統語言
         supportedLocales: [
@@ -64,22 +77,22 @@ class MainApp extends StatelessWidget {
   }
 
   // 初始化: 加載中彈窗樣式
-  Widget initLoadingDialog() {
+  Widget initLoadingDialog(String msg) {
     return Container(
       padding: EdgeInsets.all(30),
       decoration: BoxDecoration(
         color: Colors.black.withAlpha(128),
         borderRadius: BorderRadius.circular(15),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircularProgressIndicator(
-            strokeWidth: 3,
-            valueColor: AlwaysStoppedAnimation(Colors.white),
-          ),
-        ],
-      ),
+      child: msg.isEmpty
+          ? DigiplusLoading()
+          : Column(
+              children: [
+                DigiplusLoading(),
+                4.heightSpace(),
+                Text(msg, style: inter400_12),
+              ],
+            ),
     );
   }
 }

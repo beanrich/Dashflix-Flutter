@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:dashflix/config.dart';
+import 'package:dashflix/root/home/search/search_page.dart';
+import 'package:dashflix/root/home/search/search_provider.dart';
 import 'package:dashflix/root/home/upgrade_dialog.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
@@ -43,6 +45,16 @@ class HomeProvider extends ChangeNotifier {
   // 已切換到當前分頁
   void didSwitchToCurrentTab() {
     print('load data');
+  }
+
+  // 點擊: 搜索條
+  void didPressedSearchBar() {
+    Get.to(
+      ChangeNotifierProvider(
+        create: (context) => SearchProvider(),
+        child: SearchPage(),
+      ),
+    );
   }
 
   // 切換頻道列表

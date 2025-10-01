@@ -233,15 +233,17 @@ class WatchHistoryPage extends StatelessWidget {
     );
   }
 
-  //
+  // 下拉刷新
   void onRefresh() {
     endRefresh();
   }
 
+  // 上拉加載
   void onLoading() {
     endRefresh();
   }
 
+  // 結束刷新
   void endRefresh() {
     if (refreshController.isRefresh) refreshController.refreshCompleted();
     if (refreshController.isLoading) refreshController.loadComplete();

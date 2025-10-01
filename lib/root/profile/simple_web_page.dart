@@ -17,28 +17,25 @@ class SimpleWebPage extends StatelessWidget {
       body: Stack(
         children: [
           BackgroundTopImage(),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 12),
-            child: Column(
-              children: [
-                DigiplusNavigationBar.push(title),
-                Expanded(
-                  child: ListView(
-                    padding: EdgeInsets.only(
-                      bottom: MediaQuery.of(context).padding.bottom,
-                    ),
-                    children: [
-                      Html(
-                        data: content,
-                        style: {
-                          "div": Style(color: Colors.white.withAlpha(128)),
-                        },
-                      ),
-                    ],
+          Column(
+            children: [
+              DigiplusNavigationBar.push(title),
+              Expanded(
+                child: ListView(
+                  padding: EdgeInsets.only(
+                    left: 16,
+                    right: 16,
+                    bottom: MediaQuery.of(context).padding.bottom,
                   ),
+                  children: [
+                    Html(
+                      data: content,
+                      style: {"div": Style(color: Colors.white.withAlpha(128))},
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ],
       ),

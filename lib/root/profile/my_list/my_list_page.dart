@@ -20,31 +20,30 @@ class MyListPage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
-      body: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            DigiplusNavigationBar.push(local(context).my_list),
-            Expanded(
-              child: ListView.separated(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(context).padding.bottom,
-                ),
-                separatorBuilder: (context, index) => 10.heightSpace(),
-                itemCount: sww(watchProvider),
-                itemBuilder: (context, index) {
-                  return initRow(readProvider, context, index);
-                },
+      body: Column(
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          DigiplusNavigationBar.push(local(context).my_list),
+          Expanded(
+            child: ListView.separated(
+              padding: EdgeInsets.only(
+                left: 16,
+                right: 16,
+                bottom: MediaQuery.of(context).padding.bottom,
               ),
+              separatorBuilder: (context, index) => 10.heightSpace(),
+              itemCount: getCount(watchProvider),
+              itemBuilder: (context, index) {
+                return initRow(readProvider, context, index);
+              },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
-  int sww(MyListProvider watchProvider) {
+  int getCount(MyListProvider watchProvider) {
     int a = watchProvider.items.length;
     double c = a / 3.0;
     // int b = a % 3 ==0 ? b / 3

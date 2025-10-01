@@ -35,12 +35,9 @@ class FeedbackPage extends StatelessWidget {
           child: Column(
             children: [
               //
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                child: DigiplusNavigationBar.pop(
-                  local(context).feedback,
-                  titleTextStyle: inter700_20,
-                ),
+              DigiplusNavigationBar.pop(
+                local(context).feedback,
+                titleTextStyle: inter700_20,
               ),
               60.heightSpace(),
 

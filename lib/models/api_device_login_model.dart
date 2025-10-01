@@ -11,9 +11,18 @@ class LoginModel {
 
   LoginModel();
   LoginModel.fromJson(Map<String, dynamic> map) {
-    uid = map['uid'] ?? '';
+    dynamic data = map['uid'];
+    if (data is String) {
+      uid = data;
+    } else if (data is int) {
+      uid = data.toString();
+    } else {
+      uid = '';
+    }
+
+    uid = map['uid'].toString();
     session = map['session'] ?? '';
-    isNew = map['isNew'] ?? '';
+    isNew = map['isNew'] ?? 0;
     bindSocialAward = map['bind_social_award'] ?? 0;
     adShow = map['adShow'] ?? 0;
     isBindSocial = map['isBindSocial'] ?? 0;
