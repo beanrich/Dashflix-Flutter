@@ -1,4 +1,4 @@
-import 'package:dashflix/root/home/drama_cover.dart';
+import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
@@ -192,7 +192,7 @@ class SearchPageState extends State<SearchPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // 左側: 封面圖
-            SizedBox(width: 108, height: 143, child: DramaCover()),
+            SizedBox(width: 108, height: 143, child: MediaCover('')),
             8.widthSpace(),
 
             // 右側: 劇集標題和描述

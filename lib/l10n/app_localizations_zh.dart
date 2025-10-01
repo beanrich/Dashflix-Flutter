@@ -87,13 +87,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get select_all => '全选';
 
   @override
-  String get minutes_ago => '分钟前';
+  String minutes_ago(int value) {
+    return '$value 分钟前';
+  }
 
   @override
-  String get hours_ago => '小时前';
+  String hours_ago(int value) {
+    return '$value 小时前';
+  }
 
   @override
-  String get days_ago => '天前';
+  String days_ago(int value) {
+    return '$value 天前';
+  }
 
   @override
   String get continue_watching => '继续观看';
@@ -285,6 +291,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clear_cache => '清除缓存';
+
+  @override
+  String get just => '刚刚';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -370,13 +379,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get select_all => '全选';
 
   @override
-  String get minutes_ago => '分钟前';
+  String minutes_ago(int value) {
+    return '$value 分钟前';
+  }
 
   @override
-  String get hours_ago => '小时前';
+  String hours_ago(int value) {
+    return '$value 小时前';
+  }
 
   @override
-  String get days_ago => '天前';
+  String days_ago(int value) {
+    return '$value 天前';
+  }
 
   @override
   String get continue_watching => '继续观看';
@@ -568,6 +583,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get clear_cache => '清除缓存';
+
+  @override
+  String get just => '刚刚';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -653,13 +671,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get select_all => '全選';
 
   @override
-  String get minutes_ago => '分鐘前';
+  String minutes_ago(int value) {
+    return '$value 分鐘前';
+  }
 
   @override
-  String get hours_ago => '小時前';
+  String hours_ago(int value) {
+    return '$value 小時前';
+  }
 
   @override
-  String get days_ago => '天前';
+  String days_ago(int value) {
+    return '$value 天前';
+  }
 
   @override
   String get continue_watching => '繼續觀看';
@@ -851,4 +875,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get clear_cache => '清除緩存';
+
+  @override
+  String get just => '剛剛';
 }

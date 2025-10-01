@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/short/dialog/media_detail_dialog.dart';
 import 'package:dashflix/root/short/dialog/episodes_dialog.dart';
 import 'package:dashflix/root/short/dialog/unlock_drama_dialog.dart';
@@ -11,6 +12,7 @@ import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
+import 'package:dashflix/utils/widgets/alert_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:provider/provider.dart';
@@ -42,7 +44,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
       ..addListener(listenerAnimation);
 
     // 自動隱藏控制層
-    autoHideControl();
+    // autoHideControl();
   }
 
   @override
@@ -50,6 +52,15 @@ class ShortDetailPageState extends State<ShortDetailPage>
     timer?.cancel();
     visAnimation.removeListener(listenerAnimation);
     super.dispose();
+  }
+
+  // 自動控制隱藏或展示控制層
+  void autoControl() {
+    if (visController.value >= 1.0) {
+      showControl();
+    } else {
+      hideControl();
+    }
   }
 
   // 延遲 N 秒後隱藏
@@ -97,9 +108,9 @@ class ShortDetailPageState extends State<ShortDetailPage>
           // 數據列表
           PageView.builder(
             scrollDirection: Axis.vertical,
-            itemCount: watchProvider.items.length,
+            itemCount: watchProvider.chapters.length,
             itemBuilder: (context, index) {
-              return initCell(index, watchProvider, readProvider);
+              return initCell(index, readProvider, watchProvider);
             },
             onPageChanged: (value) {
               showControl();
@@ -112,7 +123,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
             child: Opacity(
               opacity: visAnimation.value,
               child: DigiplusNavigationBar.push(
-                'EP ${watchProvider.currentIndex + 1}/${watchProvider.items.length}',
+                'EP ${watchProvider.currentIndex + 1}/${watchProvider.chapters.length}',
                 onTap: () {
                   visController.value >= 1.0 ? showControl() : Get.back();
                 },
@@ -127,8 +138,8 @@ class ShortDetailPageState extends State<ShortDetailPage>
   //
   Widget initCell(
     int index,
-    MediaDetailProvider watchProvider,
     MediaDetailProvider readProvider,
+    MediaDetailProvider watchProvider,
   ) {
     var bottom = MediaQuery.of(context).padding.bottom;
 
@@ -144,16 +155,16 @@ class ShortDetailPageState extends State<ShortDetailPage>
         initPlayerView(watchProvider),
 
         // 中間: 控制層
-        initControlView(watchProvider, readProvider),
+        initControlView(readProvider, watchProvider),
 
         // 右側: 觀影數、劇集清單
-        initRightView(readProvider, context),
+        initRightView(readProvider, watchProvider, context),
 
         // 底部: 劇集訊息
-        initBottonView(bottom),
+        initBottonView(readProvider, watchProvider, bottom),
 
         // 底部: 播放進度
-        initProgressBar(watchProvider, readProvider, bottom),
+        initProgressBar(readProvider, watchProvider, bottom),
       ],
     );
   }
@@ -166,8 +177,12 @@ class ShortDetailPageState extends State<ShortDetailPage>
               watchProvider.videoPlayerController == null
           ? Container(
               color: Color(0xFF4E4E4E),
-              child: DigiplusNetworkImage(
-                'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
+              child: MediaCover(
+                watchProvider.chapters.length > watchProvider.currentIndex
+                    ? watchProvider
+                          .chapters[watchProvider.currentIndex]
+                          .cover_img
+                    : '',
                 fit: BoxFit.contain,
               ),
             )
@@ -212,30 +227,17 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   // 中間: 控制層
   Widget initControlView(
-    MediaDetailProvider watchProvider,
     MediaDetailProvider readProvider,
+    MediaDetailProvider watchProvider,
   ) {
-    // 防呆: 播放器未初始化
-    if (!watchProvider.didInitPlayer) {
-      return SizedBox(
-        child: Center(
-          child: Container(
-            width: 180,
-            height: 100,
-            color: Colors.amber,
-            alignment: Alignment.center,
-            child: Text('假设正在载入中', style: inter500_18),
-          ),
-        ),
-      );
+    // 播放狀態
+    var didInit = watchProvider.didInitPlayer;
+    var isPlaying = false;
+    if (watchProvider.didInitPlayer &&
+        watchProvider.videoPlayerController != null) {
+      isPlaying = watchProvider.videoPlayerController!.value.isPlaying;
     }
 
-    //
-    if (watchProvider.videoPlayerController == null) return Container();
-
-    //
-    var isPlaying =
-        watchProvider.videoPlayerController?.value.isPlaying ?? false;
     var iconAsset = isPlaying
         ? 'assets/images/short/icon_pause_72.png'
         : 'assets/images/short/icon_play_72.png';
@@ -247,7 +249,9 @@ class ShortDetailPageState extends State<ShortDetailPage>
         child: Container(
           color: Colors.transparent,
           alignment: Alignment.center,
-          child: isPlaying
+          child: !didInit
+              ? Container()
+              : isPlaying
               ? null
               : GestureDetector(
                   onTap: () {
@@ -264,28 +268,36 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   // 點擊: 控制層(任意位置)
   void didPressedControlView(MediaDetailProvider readProvider) {
-    // 1. 視頻暫停播放 => 繼續播放
-    // 2. 控制層未展示中 => 展示控制層
-    // 3. 控制層展示中 => 暫停視頻
-    // 4. 隱藏控制層
-    if (readProvider.isPause) {
-      print('1. 視頻暫停播放 => 繼續播放');
+    // 1. 播放器尚未初始化
+    // 2. 視頻暫停播放 => 繼續播放
+    // 3. 控制層未展示中 => 展示控制層
+    // 4. 控制層展示中 => 暫停視頻
+    // 5. 隱藏控制層
+    if (!readProvider.didInitPlayer) {
+      print('1. 播放器尚未初始化');
+      autoControl();
+    } else if (readProvider.isPause) {
+      print('2. 視頻暫停播放 => 繼續播放');
       readProvider.didPressedPlay();
       autoHideControl();
     } else if (visController.isForwardOrCompleted) {
-      print('2. 控制層未展示中 => 展示控制層');
+      print('3. 控制層未展示中 => 展示控制層');
       showControl();
     } else if (visController.value == 0.0) {
-      print('3. 控制層展示中 => 暫停視頻');
+      print('4. 控制層展示中 => 暫停視頻');
       readProvider.didPressedPause();
     } else {
-      print('4. 隱藏控制層');
+      print('5. 隱藏控制層');
       hideControl();
     }
   }
 
   // 右側: 觀影數、劇集清單
-  Widget initRightView(MediaDetailProvider readProvider, BuildContext context) {
+  Widget initRightView(
+    MediaDetailProvider readProvider,
+    MediaDetailProvider watchProvider,
+    BuildContext context,
+  ) {
     return Positioned(
       right: 18,
       bottom: 160,
@@ -295,9 +307,11 @@ class ShortDetailPageState extends State<ShortDetailPage>
           children: [
             // 詳情
             initRightViewCell(
-              'icon_save_48',
+              watchProvider.item.is_collect == 1
+                  ? 'icon_cancel_collect_40'
+                  : 'icon_save_48',
               '12.6k',
-              onTap: () => didPressedDetail(context),
+              onTap: () => readProvider.didPressedCollect(),
             ),
             17.heightSpace(),
 
@@ -346,31 +360,43 @@ class ShortDetailPageState extends State<ShortDetailPage>
   }
 
   // 底部: 劇集訊息
-  Widget initBottonView(double bottom) {
+  Widget initBottonView(
+    MediaDetailProvider readProvider,
+    MediaDetailProvider watchProvider,
+    double bottom,
+  ) {
     return Positioned(
       bottom: bottom + 82,
       left: 0,
       right: 0,
-      child: Opacity(
-        opacity: visAnimation.value,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Crown of the Burning Winter Queen',
-                style: inter500_14,
-                maxLines: 1,
-              ),
-              7.heightSpace(),
-              Text(
-                'You need to play 1 first and then 2 to win. There is no skill in this game, as long as you dare to bet Come and place …',
-                style: inter400_12,
-                maxLines: 2,
-              ),
-            ],
+      child: GestureDetector(
+        onTap: () {
+          if (visController.value <= 0) {
+            readProvider.didPressedDetail(context);
+          }
+        },
+        child: Opacity(
+          opacity: visAnimation.value,
+          child: Container(
+            color: Colors.transparent,
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  watchProvider.item.theater_name,
+                  style: inter500_14,
+                  maxLines: 1,
+                ),
+                7.heightSpace(),
+                AlertText(
+                  watchProvider.item.theater_name,
+                  style: inter400_12,
+                  maxLines: 2,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -379,8 +405,8 @@ class ShortDetailPageState extends State<ShortDetailPage>
 
   // 底部: 播放進度
   Widget initProgressBar(
-    MediaDetailProvider watchProvider,
     MediaDetailProvider readProvider,
+    MediaDetailProvider watchProvider,
     double bottom,
   ) {
     if (!watchProvider.didInitPlayer) return Container();
@@ -451,7 +477,7 @@ class ShortDetailPageState extends State<ShortDetailPage>
       backgroundColor: Colors.transparent,
       builder: (context) {
         return EpisodesDialog(
-          readProvider.items,
+          readProvider.chapters,
           currentIndex: readProvider.currentIndex,
           didPressedAt: (index) {
             print(index);

@@ -1,21 +1,22 @@
 import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/payment_history_model.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class TopUpHistoryProvider extends ChangeNotifier {
   final RefreshController refreshController = RefreshController();
-  List<int> items = [];
+  List<PaymentHistoryModel> items = [];
 
   TopUpHistoryProvider() {
-    for (var i = 0; i < 10; i++) {
-      items.add(i);
-    }
+    // for (var i = 0; i < 10; i++) {
+    //   items.add(i);
+    // }
     loadData();
   }
 
   // 加載: 數據
   void loadData({int pageIndex = 1}) async {
-    await api.loadPaymentList();
+    items = await api.loadPaymentHistory();
   }
 
   // 下拉刷新

@@ -25,9 +25,9 @@
     "sign_out": "登出",
     "my_account": "我的帐号",
     "select_all": "全选",
-    "minutes_ago": "分钟前",
-    "hours_ago": "小时前",
-    "days_ago": "天前",
+    "minutes_ago": "{value} 分钟前",
+    "hours_ago": "{value} 小时前",
+    "days_ago": "{value} 天前",
     "continue_watching": "继续观看",
     "latest_series": "最新剧集",
     "recommended": "推荐给您",
@@ -88,5 +88,6 @@
     "auto_unlock_history": "自动解锁纪录",
     "bonus_acquisition_history": "奖金获取纪录",
     "no_data": "没有数据",
-    "clear_cache": "清除缓存"
+    "clear_cache": "清除缓存",
+    "just": "刚刚"
 }

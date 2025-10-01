@@ -1,10 +1,14 @@
+import 'package:dashflix/models/watch_history_model.dart';
+import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/profile/watch_history/watch_history_provider.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_checkbox.dart';
 import 'package:dashflix/utils/colors.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/widgets/alert_text.dart';
 import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
@@ -14,17 +18,18 @@ import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class WatchHistoryPage extends StatelessWidget {
-  WatchHistoryPage({super.key});
+  const WatchHistoryPage({super.key});
 
-  final refreshController = RefreshController();
-
-  WatchHistoryProvider watchProvider(BuildContext context) =>
-      context.watch<WatchHistoryProvider>();
-  WatchHistoryProvider readProvider(BuildContext context) =>
-      context.read<WatchHistoryProvider>();
+  // WatchHistoryProvider watchProvider(BuildContext context) =>
+  //     context.watch<WatchHistoryProvider>();
+  // WatchHistoryProvider readProvider(BuildContext context) =>
+  //     context.read<WatchHistoryProvider>();
 
   @override
   Widget build(BuildContext context) {
+    WatchHistoryProvider watchProvider = context.watch<WatchHistoryProvider>();
+    WatchHistoryProvider readProvider = context.read<WatchHistoryProvider>();
+
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: Stack(
@@ -39,27 +44,32 @@ class WatchHistoryPage extends StatelessWidget {
               MediaQuery.of(context).padding.top.heightSpace(),
 
               // 導航列
-              initNavigationBar(context),
+              initNavigationBar(readProvider, watchProvider, context),
 
               // 數據列表
               Expanded(
                 child: SmartRefresher(
-                  controller: refreshController,
-                  onRefresh: onRefresh,
-                  onLoading: onLoading,
+                  controller: readProvider.refreshController,
+                  onRefresh: () => readProvider.onRefresh(),
+                  onLoading: () => readProvider.onLoading(),
                   child: ListView.separated(
-                    padding: EdgeInsets.all(12),
-                    separatorBuilder: (context, index) => 12.heightSpace(),
-                    itemCount: watchProvider(context).items.length,
+                    padding: EdgeInsets.all(16),
+                    separatorBuilder: (context, index) => 16.heightSpace(),
+                    itemCount: watchProvider.items.length,
                     itemBuilder: (context, index) {
-                      return initCell(context, index);
+                      return initCell(
+                        readProvider,
+                        watchProvider,
+                        context,
+                        readProvider.items[index],
+                      );
                     },
                   ),
                 ),
               ),
 
               // 刪除按鈕
-              if (watchProvider(context).isEditedMode)
+              if (watchProvider.isEditedMode)
                 Column(
                   children: [
                     20.heightSpace(),
@@ -69,11 +79,11 @@ class WatchHistoryPage extends StatelessWidget {
                         height: 44,
                         text: local(context).delete,
                         textStyle: inter700_16,
-                        colors: watchProvider(context).selectedItems.isEmpty
+                        colors: watchProvider.selectedItems.isEmpty
                             ? [Color(0xFF4B4B4B), Color(0xFF7D7D7D)]
                             : [Color(0xFF5718CC), Color(0xFF9459FF)],
                         onTap: () {
-                          readProvider(context).didPressedDelete();
+                          readProvider.didPressedDelete();
                         },
                       ),
                     ),
@@ -88,7 +98,11 @@ class WatchHistoryPage extends StatelessWidget {
   }
 
   // 頂部導航列
-  Widget initNavigationBar(BuildContext context) {
+  Widget initNavigationBar(
+    WatchHistoryProvider readProvider,
+    WatchHistoryProvider watchProvider,
+    BuildContext context,
+  ) {
     return SizedBox(
       width: double.infinity,
       height: 48,
@@ -103,11 +117,11 @@ class WatchHistoryPage extends StatelessWidget {
               children: [
                 // 左側: 返回按鈕/全選按鈕
                 // isEditedMode true: 全選按鈕, false: 返回按鈕
-                watchProvider(context).isEditedMode
+                watchProvider.isEditedMode
                     ? DigiplusCheckBox(
-                        isSelected: watchProvider(context).isSelectedAll,
+                        isSelected: watchProvider.isSelectedAll,
                         didPressed: (value) {
-                          readProvider(context).didPressedBack();
+                          readProvider.didPressedBack();
                         },
                       )
                     : Size32Button(
@@ -132,120 +146,72 @@ class WatchHistoryPage extends StatelessWidget {
   }
 
   // 數據單元
-  Widget initCell(BuildContext context, int index) {
+  Widget initCell(
+    WatchHistoryProvider readProvider,
+    WatchHistoryProvider watchProvider,
+    BuildContext context,
+    WatchHistoryModel item,
+  ) {
+    // WatchHistoryModel item = readProvider.items[index];
+
     return GestureDetector(
-      onTap: () {
-        readProvider(context).didPressedItem(index);
-      },
+      onTap: () => readProvider.didPressedItem(item),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
-          border: BoxBorder.all(color: Color(0xFF5F34A1), width: 1),
-        ),
-        child: SizedBox(
-          height: 87,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(width: 58, height: 87, color: Colors.red),
-              12.widthSpace(),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        color: Colors.transparent,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 左側封面圖
+            Container(
+              width: 108,
+              height: 143,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
+              clipBehavior: Clip.hardEdge,
+              child: DigiplusNetworkImage(item.cover_img),
+            ),
+            8.widthSpace(),
+
+            // 右側內容
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // 標題
-                        Text('12sdf', style: inter500_14),
-
-                        // 標題右側的勾選按鈕
-                        readProvider(context).isEditedMode
-                            ? DigiplusCheckBox(
-                                boxSize: 12,
-                                symbolkSize: 10,
-                                isSelected: watchProvider(
-                                  context,
-                                ).isSelectedItem(index),
-                                didPressed: (isSelected) {
-                                  readProvider(context).didSelectedItem(index);
-                                },
-                              )
-                            : Container(),
-                      ],
-                    ),
-                    6.heightSpace(),
-                    Row(
-                      children: [
-                        Image.asset('assets/images/home/icon_history.png'),
-                        6.widthSpace(),
-                        // 描述
-                        Text('12sdf', style: inter300_12),
-                      ],
-                    ),
-                    Spacer(),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            clipBehavior: Clip.hardEdge,
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 40,
-                                  height: 4,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(2),
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Color(0xFF00DFA5),
-                                        Color(0xFF60EFFF),
-                                      ],
-                                      begin: AlignmentGeometry.topCenter,
-                                      end: AlignmentGeometry.bottomCenter,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                        Text(
+                          item.theater_name,
+                          style: inter500_12,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        8.widthSpace(),
-                        Text('38:57', style: inter300_12),
-                        8.widthSpace(),
-                        Text('EP 6/50', style: inter300_12),
+                        4.heightSpace(),
+                        Text(
+                          'EP.${item.progress} / EP.${item.last_chapter}',
+                          style: inter400_12_50,
+                        ),
                       ],
                     ),
-                  ],
-                ),
+                  ),
+
+                  // // 標題右側的勾選按鈕
+                  if (readProvider.isEditedMode)
+                    DigiplusCheckBox(
+                      boxSize: 16,
+                      symbolkSize: 12,
+                      isSelected: watchProvider.isSelectedItem(item),
+                      didPressed: (isSelected) {
+                        readProvider.didSelectedItem(item);
+                      },
+                    ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
-  }
-
-  // 下拉刷新
-  void onRefresh() {
-    endRefresh();
-  }
-
-  // 上拉加載
-  void onLoading() {
-    endRefresh();
-  }
-
-  // 結束刷新
-  void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
   }
 }

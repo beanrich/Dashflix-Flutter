@@ -1,21 +1,47 @@
+import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get_core/get_core.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class WatchHistoryProvider extends ChangeNotifier {
+  final refreshController = RefreshController();
   bool isEditedMode = false; // 是否為編輯模式
   bool isSelectedAll = false; // 是否為全選
-  List<int> items = [];
-  List<int> selectedItems = [];
+  List<WatchHistoryModel> items = [];
+  List<WatchHistoryModel> selectedItems = [];
 
   // 填充假數據
   WatchHistoryProvider() {
-    for (var i = 0; i < 10; i++) {
-      items.add(i);
-    }
+    loadData();
+  }
+
+  //
+  void loadData() async {
+    items = await api.loadWatchHistory();
+    notifyListeners();
+  }
+
+  // 下拉刷新
+  void onRefresh() {
+    loadData();
+    endRefresh();
+  }
+
+  // 上拉加載
+  void onLoading() {
+    endRefresh();
+  }
+
+  // 結束刷新
+  void endRefresh() {
+    if (refreshController.isRefresh) refreshController.refreshCompleted();
+    if (refreshController.isLoading) refreshController.loadComplete();
   }
 
   bool isSelectAll() {
@@ -23,9 +49,9 @@ class WatchHistoryProvider extends ChangeNotifier {
   }
 
   // 是否已選中特定 item
-  bool isSelectedItem(int index) {
+  bool isSelectedItem(WatchHistoryModel item) {
     for (var i = 0; i < selectedItems.length; i++) {
-      if (selectedItems[i] == index) {
+      if (selectedItems[i].theater_id == item.theater_id) {
         return true;
       }
     }
@@ -38,7 +64,7 @@ class WatchHistoryProvider extends ChangeNotifier {
       selectedItems.clear();
       if (isSelectedAll != true) {
         for (var i = 0; i < items.length; i++) {
-          selectedItems.add(i);
+          selectedItems.add(items[i]);
         }
       }
       isSelectedAll = isSelectAll();
@@ -57,10 +83,10 @@ class WatchHistoryProvider extends ChangeNotifier {
   }
 
   // 點擊: 選擇/取消選擇 特定劇集
-  void didSelectedItem(int index) {
+  void didSelectedItem(WatchHistoryModel item) {
     // 先判斷是否已選擇 => 刪除
     for (var i = 0; i < selectedItems.length; i++) {
-      if (selectedItems[i] == index) {
+      if (selectedItems[i].theater_id == item.theater_id) {
         selectedItems.removeAt(i);
         isSelectedAll = isSelectAll();
         notifyListeners();
@@ -69,13 +95,13 @@ class WatchHistoryProvider extends ChangeNotifier {
     }
 
     // 未選擇 => 添加
-    selectedItems.add(index);
+    selectedItems.add(item);
     isSelectedAll = isSelectAll();
     notifyListeners();
   }
 
   // 點擊: 劇集
-  void didPressedItem(int index) {
+  void didPressedItem(WatchHistoryModel item) {
     Get.to(
       ChangeNotifierProvider(
         create: (context) => MediaDetailProvider(),
@@ -85,10 +111,27 @@ class WatchHistoryProvider extends ChangeNotifier {
   }
 
   // 點擊: 刪除
-  void didPressedDelete() {
+  void didPressedDelete() async {
+    // 防呆: 未選擇任何視頻
     if (selectedItems.isEmpty) return;
 
-    print('did pressed delete');
+    List<String> ids = [];
+    for (var i = 0; i < selectedItems.length; i++) {
+      ids.add(selectedItems[i].theater_id.toString());
+    }
+
+    SmartDialog.showLoading();
+    await api.deleteWatchHistory(ids);
+    items = await api.loadWatchHistory();
+
+    // 操作删除观影纪录时，当删除后
+    // 1. 列表仍保有数据 => 保留在编辑模式
+    // 2. 列表没有数据 => 结束编辑模式
+    isEditedMode = items.length - ids.length > 0;
+
+    //
+    selectedItems.clear();
+    SmartDialog.dismiss();
 
     notifyListeners();
   }

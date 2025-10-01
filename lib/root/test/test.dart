@@ -300,7 +300,7 @@ class TestPage extends StatelessWidget {
   // 獲取: 劇集詳情
   void didPressedTheaterDetail() {
     // doCollectEpisodes(isCollect: true, theaterId: '1041');
-    api.loadTheaterDetail('10001');
+    // api.loadTheaterDetail('10001');
   }
 
   // 操作: 收藏劇集

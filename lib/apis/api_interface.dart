@@ -1,12 +1,19 @@
-import 'package:dashflix/models/api_base_model.dart';
+import 'dart:convert';
+
+import 'package:dashflix/models/basic_model.dart';
 import 'package:dashflix/models/api_device_login_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
+import 'package:dashflix/models/collect_model.dart';
 import 'package:dashflix/models/episode_model.dart';
+import 'package:dashflix/models/media_detail_model.dart';
+import 'package:dashflix/models/media_model.dart';
+import 'package:dashflix/models/payment_history_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
 import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/apis/api_base.dart';
 import 'package:dashflix/models/user_provider.dart';
+import 'package:dashflix/models/watch_history_model.dart';
 import 'package:logger/web.dart';
 
 var api = Api();
@@ -172,26 +179,27 @@ class Api {
 
   //
   // 操作: 劇集詳情
-  Future<TheaterDetailModel?> loadTheaterDetail(String tid) async {
-    return await post(
+  Future<MediaDetailModel> loadMediaDetail(String theaterId) async {
+    return (await post(
       '/theater/theaterDetailNew',
-      body: {'theater_id': tid},
-    ).then((item) {
-      // try {
-      //   // var item = BasicModel.fromJson(value, model: TheaterDetailModel);
+      body: {'theater_id': theaterId},
+      model: MediaDetailModel,
+    )).mediaDetail;
+    // try {
+    //   // var item = BasicModel.fromJson(value, model: TheaterDetailModel);
 
-      //   TheaterDetailModel o = item.data;
-      //   for (var c in o.chapter_list) {
-      //     if (c.video_url.length > 0) print(c.video_url);
-      //     // if (c.video_hls_url.length > 0) print(c.video_hls_url);
-      //   }
+    //   TheaterDetailModel o = item.data;
+    //   for (var c in o.chapter_list) {
+    //     if (c.video_url.length > 0) print(c.video_url);
+    //     // if (c.video_hls_url.length > 0) print(c.video_hls_url);
+    //   }
 
-      //   return item.code == 200 ? item.data : null;
-      // } catch (e) {
-      //   Logger().e(e.toString());
-      //   return null;
-      // }
-    });
+    //   return item.code == 200 ? item.data : null;
+    // } catch (e) {
+    //   Logger().e(e.toString());
+    //   return null;
+    // }
+    // });
   }
 
   // 操作: 收藏/取消收藏劇集
@@ -217,14 +225,73 @@ class Api {
     )).newsModels;
   }
 
+  // 新增: 觀影紀錄
+  // sourceType: 1.视频详情 2.推荐视频
+  void addWatchRecord({
+    required String chapterID,
+    required String theaterID,
+    required String duration,
+    required String sourceType,
+  }) async {
+    post(
+      '/theater/recordHistory',
+      body: {
+        'chapter_id': chapterID,
+        'theater_id': theaterID,
+        'duration': duration,
+        'source_type': sourceType,
+      },
+    );
+  }
+
+  // 刪除: 觀影紀錄
+  Future deleteWatchHistory(List<String> theaters) async {
+    return await post('/theater/delHistory', body: {'ids': '10001, 10000'});
+  }
+
+  // 獲取: 觀影紀錄
+  Future<List<WatchHistoryModel>> loadWatchHistory() async {
+    return (await post(
+      '/theater/historyList',
+      model: List<WatchHistoryModel>,
+    )).watchHistory;
+  }
+
+  // 操作: 收藏/取消收藏 影集
+  Future doCollect(
+    bool isCollected, {
+    String? chapter_id,
+    String? theater_id,
+    String? auto_unlock,
+  }) async {
+    var path = isCollected ? '/theater/toCollect' : '/theater/cancelCollect';
+
+    return await post(
+      path,
+      body: {
+        'chapter_id': chapter_id,
+        'theater_id': theater_id,
+        'auto_unlock': auto_unlock,
+      },
+    );
+  }
+
+  // 獲取: 收藏的影集列表
+  Future<List<CollectModel>> loadCollectHistory() async {
+    return (await post(
+      '/theater/collectList',
+      model: List<CollectModel>,
+    )).collectItems;
+  }
+
   // 獲取: 充值方式列表
   Future loadPaymentMethodList() async {
     return await post('/order/getOrderMethodNew');
   }
 
-  // 獲取: 充值商品列表
-  Future loadPaymentList() async {
-    return await post('/order/getPaymentList');
+  // 獲取: 充值紀錄
+  Future<List<PaymentHistoryModel>> loadPaymentHistory() async {
+    return (await post('/order/getPaymentList')).paymentHistory;
   }
 
   // 獲取: 劇集解鎖紀錄

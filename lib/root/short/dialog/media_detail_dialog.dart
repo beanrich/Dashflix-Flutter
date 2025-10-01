@@ -1,4 +1,4 @@
-import 'package:dashflix/root/home/drama_cover.dart';
+import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
@@ -104,7 +104,11 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
         Row(
           children: [
             // 封面圖
-            SizedBox(width: 108, height: 143, child: DramaCover(isHot: true)),
+            SizedBox(
+              width: 108,
+              height: 143,
+              child: MediaCover('', isHot: true),
+            ),
             16.widthSpace(),
 
             // 名稱與描述
@@ -144,7 +148,7 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AspectRatio(aspectRatio: 108.0 / 143.0, child: DramaCover()),
+          AspectRatio(aspectRatio: 108.0 / 143.0, child: MediaCover('')),
           8.heightSpace(),
           Text(
             'My Ex Begs me to love him again',

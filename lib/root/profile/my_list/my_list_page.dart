@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:dashflix/models/collect_model.dart';
+import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/my_list/my_list_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -22,11 +24,25 @@ class MyListPage extends StatelessWidget {
       backgroundColor: COLOR_PRIMARY,
       body: Column(
         mainAxisSize: MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           DigiplusNavigationBar.push(local(context).my_list),
+          6.heightSpace(),
+
+          // 結果數量
+          Container(
+            padding: EdgeInsets.only(left: 16),
+            child: Text(
+              '${readProvider.items.length} ${local(context).results}',
+              style: inter400_12_50,
+            ),
+          ),
+
+          // 數據列表
           Expanded(
             child: ListView.separated(
               padding: EdgeInsets.only(
+                top: 8,
                 left: 16,
                 right: 16,
                 bottom: MediaQuery.of(context).padding.bottom,
@@ -67,7 +83,13 @@ class MyListPage extends StatelessWidget {
       widgets.add(
         i >= readProvider.items.length
             ? SizedBox(width: itemWidth, height: itemHeight)
-            : initCell(readProvider, i, itemWidth, itemHeight),
+            : initCell(
+                readProvider,
+                i,
+                readProvider.items[index],
+                itemWidth,
+                itemHeight,
+              ),
       );
     }
 
@@ -80,6 +102,7 @@ class MyListPage extends StatelessWidget {
   Widget initCell(
     MyListProvider readProvider,
     int index,
+    CollectModel item,
     double itemWidth,
     double itemHeight,
   ) {
@@ -97,7 +120,7 @@ class MyListPage extends StatelessWidget {
               clipBehavior: Clip.hardEdge,
               child: Stack(
                 children: [
-                  Container(decoration: BoxDecoration(color: Colors.blue)),
+                  MediaCover(item.cover_img),
                   Positioned(
                     bottom: 0,
                     left: 0,
@@ -108,7 +131,7 @@ class MyListPage extends StatelessWidget {
                       color: Colors.black.withAlpha(128),
                       alignment: Alignment.centerRight,
                       child: Text(
-                        'EP 100',
+                        'EP ${item.last_chapter}',
                         style: inter500_10,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -120,7 +143,7 @@ class MyListPage extends StatelessWidget {
             ),
             8.heightSpace(),
             Text(
-              'Blade Runner',
+              item.theater_name,
               style: inter500_12,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

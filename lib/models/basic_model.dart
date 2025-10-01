@@ -1,10 +1,15 @@
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/api_device_login_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
+import 'package:dashflix/models/collect_model.dart';
 import 'package:dashflix/models/episode_model.dart';
+import 'package:dashflix/models/media_detail_model.dart';
+import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/news_model.dart';
+import 'package:dashflix/models/payment_history_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
 import 'package:dashflix/models/user_provider.dart';
+import 'package:dashflix/models/watch_history_model.dart';
 import 'package:logger/logger.dart';
 
 // 接口基礎數據模型
@@ -29,6 +34,18 @@ class BasicModel {
 
   // 更新
   APIUpdateModel upgradeModel = APIUpdateModel();
+
+  // 視頻詳情
+  MediaDetailModel mediaDetail = MediaDetailModel();
+
+  // 充值紀錄
+  List<PaymentHistoryModel> paymentHistory = [];
+
+  // 觀影紀錄
+  List<WatchHistoryModel> watchHistory = [];
+
+  // 收藏的視頻列表
+  List<CollectModel> collectItems = [];
 
   //
   BasicModel();
@@ -64,12 +81,31 @@ class BasicModel {
       upgradeModel = APIUpdateModel.fromJson(data);
     }
 
+    // 視頻詳情
+    if (model == MediaDetailModel) {
+      mediaDetail = MediaDetailModel.fromJson(data);
+    }
+
     // Bonus 獲取紀錄
     if (model == List<BonusAcquisitionHistoryModel>) {
       for (var datum in data) {
         bonusAcquisitionHistory.add(
           BonusAcquisitionHistoryModel.fromJson(datum),
         );
+      }
+    }
+
+    // 觀影紀錄
+    if (model == List<WatchHistoryModel>) {
+      for (var datum in data) {
+        watchHistory.add(WatchHistoryModel.fromJson(datum));
+      }
+    }
+
+    // 收藏的視頻列表
+    if (model == List<CollectModel>) {
+      for (var datum in data) {
+        collectItems.add(CollectModel.fromJson(datum));
       }
     }
   }

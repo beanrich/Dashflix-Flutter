@@ -1,12 +1,26 @@
 import 'dart:async';
+import 'dart:math';
 
+import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/media_chapter_model.dart';
+import 'package:dashflix/models/media_detail_model.dart';
+import 'package:dashflix/root/short/dialog/media_detail_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:video_player/video_player.dart';
 
 class MediaDetailProvider extends ChangeNotifier {
+  int theaterId = 0;
+
   // 數據相關
-  List<int> items = [];
-  String mediaUrl = '';
+  // List<int> items = [];
+  // String mediaUrl = '';
+  // 視頻詳情
+  MediaDetailModel item = MediaDetailModel();
+  // 視頻章節
+  List<MediaChapterModel> get chapters => item.chapter_list;
+  MediaChapterModel get currentChapter => item.chapter_list[currentIndex];
+  // bool isCollect = false;
 
   // 動畫相關
   // late Animation<double> visAnimation;
@@ -22,26 +36,25 @@ class MediaDetailProvider extends ChangeNotifier {
   bool get isPause => didInitPlayer
       ? !(videoPlayerController?.value.isPlaying ?? false)
       : false;
+  var random = Random();
 
   // 頁面索引
   int currentIndex = 0;
 
   //
-  ShortDetailProvider() {
-    // 假數據
-    for (var i = 0; i < 10; i++) {
-      items.add(i);
-    }
-    mediaUrl =
-        'https://cdn-aws9.spicychiliti.com/hls/od/1100/1/1.m3u8?Expires=1758895602&Signature=R6oJtb2j2oALUH21~-pqQazz33dJvCkbJYWuesdVLfQ-9Z-96HLgc3kwqvxkJHkZzBVnejsCRBJZq701pa5j2OJfSHpvaJbW1jHEtayRQaeP040ka6oXBLgu7ih34YNnn-JPtUrPg5K-QhApPt0TukI7lu2yCa2qdcnEJ-n9xo1reTE8Gwl1T5TPRZWYRy9sSGtfxCQ4FZj~CmN2ja2p90-cv7qWGwudkT0NoOPI0Ft1cmpFdjWPdm1IiXhlt0PxSXKZb4o13okwexp0Zo~DBX5aRZOW2bE4fOwh9wHnNka-6BJvaKU~fcr5BDjyxsBdy031nZAJ7bS9Mir9g4AyZg__&Key-Pair-Id=K38WH8GB1IPOGO';
+  MediaDetailProvider({int? theaterId}) {
+    theaterId = 1020;
+    if (theaterId != null) {
+      this.theaterId = theaterId;
+      loadData(theaterId);
+    } else {
+      item = MediaDetailModel();
 
-    // 初始化: 播放器
-    timer = Timer.periodic(Duration(seconds: 2), (timer) {
-      timer.cancel();
-      if (isDisposed) return;
-      initMediaPlayer();
-    });
-    // initMediaPlayer();
+      var chapter = MediaChapterModel();
+      chapter.video_hls_url =
+          'https://cdn-aws9.spicychiliti.com/hls/od/1100/1/1.m3u8?Expires=1758895602&Signature=R6oJtb2j2oALUH21~-pqQazz33dJvCkbJYWuesdVLfQ-9Z-96HLgc3kwqvxkJHkZzBVnejsCRBJZq701pa5j2OJfSHpvaJbW1jHEtayRQaeP040ka6oXBLgu7ih34YNnn-JPtUrPg5K-QhApPt0TukI7lu2yCa2qdcnEJ-n9xo1reTE8Gwl1T5TPRZWYRy9sSGtfxCQ4FZj~CmN2ja2p90-cv7qWGwudkT0NoOPI0Ft1cmpFdjWPdm1IiXhlt0PxSXKZb4o13okwexp0Zo~DBX5aRZOW2bE4fOwh9wHnNka-6BJvaKU~fcr5BDjyxsBdy031nZAJ7bS9Mir9g4AyZg__&Key-Pair-Id=K38WH8GB1IPOGO';
+      item.chapter_list.add(chapter);
+    }
   }
 
   @override
@@ -53,8 +66,20 @@ class MediaDetailProvider extends ChangeNotifier {
     super.dispose();
   }
 
+  // 獲取: 視頻詳情
+  void loadData(int theaterId) async {
+    // theater/theaterDetailNew
+    SmartDialog.showLoading();
+    item = await api.loadMediaDetail(theaterId.toString());
+    SmartDialog.dismiss();
+    notifyListeners();
+
+    initMediaPlayer();
+  }
+
   // 初始化: 播放器
   void initMediaPlayer() {
+    return;
     print('初始化播放器: 開始');
 
     // 釋放 VideoPlayerController
@@ -62,9 +87,11 @@ class MediaDetailProvider extends ChangeNotifier {
       releaseVideoController();
     }
 
-    // 初始化 VideoPlayerController
-    var url = Uri.parse(mediaUrl);
-    videoPlayerController = VideoPlayerController.networkUrl(url)
+    // 初始化 VideoPlayerController\
+    String url = item.chapter_list.first.video_hls_url;
+    print('即將播放: $url');
+    Uri uri = Uri.parse(url);
+    videoPlayerController = VideoPlayerController.networkUrl(uri)
       ..initialize().then((_) {
         // 防呆: 畫面已關閉
         if (isDisposed) return;
@@ -75,6 +102,14 @@ class MediaDetailProvider extends ChangeNotifier {
         // 通知更新，用於展示第一禎
         notifyListeners();
 
+        // 新增: 觀影紀錄
+        // api.addWatchRecord(
+        //   chapterID: '1',
+        //   theaterID: theaterId.toString(),
+        //   duration: '100',
+        //   sourceType: '1',
+        // );
+
         //
         videoPlayerController?.play();
         videoPlayerController?.setLooping(true);
@@ -82,11 +117,13 @@ class MediaDetailProvider extends ChangeNotifier {
 
         //
         print('初始化播放器: 完畢');
+        notifyListeners();
       });
   }
 
   // 釋放 VideoPlayerController
   void releaseVideoController() {
+    if (!didInitPlayer) return;
     videoPlayerController?.pause();
     videoPlayerController?.removeListener(listenVideoPlayerController);
     videoPlayerController?.dispose();
@@ -150,8 +187,48 @@ class MediaDetailProvider extends ChangeNotifier {
     videoPlayerController?.play();
   }
 
-  //
-  void didPressedDetail() {
+  // 點擊: 收藏/取消收藏
+  void didPressedCollect() async {
     //
+
+    SmartDialog.showLoading();
+    await api.doCollect(
+      item.is_collect == 0,
+      chapter_id: '1',
+      theater_id: '10001',
+      auto_unlock: 'true',
+    );
+    SmartDialog.dismiss();
+
+    //
+    item.is_collect = 1;
+    notifyListeners();
+  }
+
+  // 點擊: 影集訊息
+  void didPressedDetail(BuildContext context) {
+    // 防呆: 控制層在隱藏狀態下被點擊
+    // if (visController.value >= 1.0) {
+    //   showControl();
+    //   return;
+    // }
+
+    videoPlayerController?.pause();
+
+    // 正常流程
+    // stopAutoHideControl();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return MediaDetailDialog(
+          statusBarHeight: MediaQuery.of(context).padding.top,
+        );
+      },
+    ).then((_) {
+      // autoHideControl();
+      videoPlayerController?.play();
+    });
   }
 }

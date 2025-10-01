@@ -29,7 +29,7 @@ class HomeChannelProvider extends ChangeNotifier {
   void didPressedMedia(int index) {
     Get.to(
       ChangeNotifierProvider(
-        create: (context) => MediaDetailProvider(),
+        create: (context) => MediaDetailProvider(theaterId: 1041),
         child: ShortDetailPage(),
       ),
     );

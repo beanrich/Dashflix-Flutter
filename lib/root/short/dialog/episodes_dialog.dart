@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:dashflix/models/media_chapter_model.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
@@ -7,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
 class EpisodesDialog extends StatefulWidget {
-  final List<int> items; // 劇集數據
+  final List<MediaChapterModel> items; // 劇集數據
   final int currentIndex; // 當前集數索引
   final int pageSize; // 每頁展示的劇集數量, 預設 30
   final Function(int index)? didPressedAt;

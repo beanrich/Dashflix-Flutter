@@ -1,4 +1,4 @@
-import 'package:dashflix/root/home/drama_cover.dart';
+import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/auto_unlock_history/auto_unlock_history_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
@@ -76,7 +76,7 @@ class AutoUnlockHistoryPage extends StatelessWidget {
         ),
         child: Row(
           children: [
-            SizedBox(width: 108, height: 143, child: DramaCover()),
+            SizedBox(width: 108, height: 143, child: MediaCover('')),
             8.widthSpace(),
             Expanded(
               child: Column(

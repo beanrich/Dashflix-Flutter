@@ -142,9 +142,10 @@ class HomeProvider extends ChangeNotifier {
 
   // 點擊: 劇集
   void didPressedMedia() {
+    print('觀影紀錄的繼續');
     Get.to(
       ChangeNotifierProvider(
-        create: (context) => MediaDetailProvider(),
+        create: (context) => MediaDetailProvider(theaterId: 4001),
         child: ShortDetailPage(),
       ),
     );

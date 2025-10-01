@@ -51,12 +51,30 @@
     "@my_account": {},
     "select_all": "Select All",
     "@select_all": {},
-    "minutes_ago": "minutes ago",
-    "@minutes_ago": {},
-    "hours_ago": "hours ago",
-    "@hours_ago": {},
-    "days_ago": "days ago",
-    "@days_ago": {},
+    "minutes_ago": "{value} minutes ago",
+    "@minutes_ago": {
+        "placeholders": {
+            "value": {
+                "type": "int"
+            }
+        }
+    },
+    "hours_ago": "{value} hours ago",
+    "@hours_ago": {
+        "placeholders": {
+            "value": {
+                "type": "int"
+            }
+        }
+    },
+    "days_ago": "{value} days ago",
+    "@days_ago": {
+        "placeholders": {
+            "value": {
+                "type": "int"
+            }
+        }
+    },
     "continue_watching": "Continue Watching",
     "@continue_watching": {},
     "latest_series": "Latest Series",
@@ -205,5 +223,7 @@
     "no_data": "No Data",
     "@no_data": {},
     "clear_cache": "Clear Cache",
-    "@clear_cache": {}
+    "@clear_cache": {},
+    "just": "Just",
+    "@just": {}
 }

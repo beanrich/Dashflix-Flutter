@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:dashflix/models/api_base_model.dart';
+import 'package:dashflix/models/basic_model.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';

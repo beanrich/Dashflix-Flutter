@@ -78,21 +78,15 @@ class MainApp extends StatelessWidget {
 
   // 初始化: 加載中彈窗樣式
   Widget initLoadingDialog(String msg) {
-    return Container(
-      padding: EdgeInsets.all(30),
-      decoration: BoxDecoration(
-        color: Colors.black.withAlpha(128),
-        borderRadius: BorderRadius.circular(15),
+    return Center(
+      child: Container(
+        padding: EdgeInsets.all(30),
+        decoration: BoxDecoration(
+          color: Colors.black.withAlpha(128),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        child: DigiplusLoading(),
       ),
-      child: msg.isEmpty
-          ? DigiplusLoading()
-          : Column(
-              children: [
-                DigiplusLoading(),
-                4.heightSpace(),
-                Text(msg, style: inter400_12),
-              ],
-            ),
     );
   }
 }

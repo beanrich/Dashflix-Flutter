@@ -32,6 +32,7 @@ TextStyle inter400_10_50 = interStyle(w400, 10, alpha: 128);
 TextStyle inter300_12 = interStyle(w300, 12);
 TextStyle inter300_10 = interStyle(w300, 10);
 TextStyle inter300_10_50 = interStyle(w300, 10, alpha: 128);
+TextStyle interAlert = interStyle(w400, 12, color: Colors.red); // 臨時
 
 //
 FontWeight w300 = FontWeight.w300;

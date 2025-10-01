@@ -87,13 +87,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get select_all => 'Select All';
 
   @override
-  String get minutes_ago => 'minutes ago';
+  String minutes_ago(int value) {
+    return '$value minutes ago';
+  }
 
   @override
-  String get hours_ago => 'hours ago';
+  String hours_ago(int value) {
+    return '$value hours ago';
+  }
 
   @override
-  String get days_ago => 'days ago';
+  String days_ago(int value) {
+    return '$value days ago';
+  }
 
   @override
   String get continue_watching => 'Continue Watching';
@@ -289,4 +295,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clear_cache => 'Clear Cache';
+
+  @override
+  String get just => 'Just';
 }

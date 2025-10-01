@@ -25,9 +25,9 @@
     "sign_out": "登出",
     "my_account": "我的帳號",
     "select_all": "全選",
-    "minutes_ago": "分鐘前",
-    "hours_ago": "小時前",
-    "days_ago": "天前",
+    "minutes_ago": "{value} 分鐘前",
+    "hours_ago": "{value} 小時前",
+    "days_ago": "{value} 天前",
     "continue_watching": "繼續觀看",
     "latest_series": "最新劇集",
     "recommended": "推薦給您",
@@ -88,5 +88,6 @@
     "auto_unlock_history": "自動解鎖紀錄",
     "bonus_acquisition_history": "獎金獲取紀錄",
     "no_data": "沒有數據",
-    "clear_cache": "清除緩存"
+    "clear_cache": "清除緩存",
+    "just": "剛剛"
 }

@@ -259,20 +259,20 @@ abstract class AppLocalizations {
   /// No description provided for @minutes_ago.
   ///
   /// In en, this message translates to:
-  /// **'minutes ago'**
-  String get minutes_ago;
+  /// **'{value} minutes ago'**
+  String minutes_ago(int value);
 
   /// No description provided for @hours_ago.
   ///
   /// In en, this message translates to:
-  /// **'hours ago'**
-  String get hours_ago;
+  /// **'{value} hours ago'**
+  String hours_ago(int value);
 
   /// No description provided for @days_ago.
   ///
   /// In en, this message translates to:
-  /// **'days ago'**
-  String get days_ago;
+  /// **'{value} days ago'**
+  String days_ago(int value);
 
   /// No description provided for @continue_watching.
   ///
@@ -639,6 +639,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear Cache'**
   String get clear_cache;
+
+  /// No description provided for @just.
+  ///
+  /// In en, this message translates to:
+  /// **'Just'**
+  String get just;
 }
 
 class _AppLocalizationsDelegate

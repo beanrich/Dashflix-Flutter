@@ -3,11 +3,19 @@ import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
 
 // 劇集封面圖
-class DramaCover extends StatelessWidget {
-  bool isHot;
-  bool isNew;
+class MediaCover extends StatelessWidget {
+  final String url;
+  final bool isHot;
+  final bool isNew;
+  final BoxFit fit;
 
-  DramaCover({super.key, this.isHot = false, this.isNew = false});
+  const MediaCover(
+    this.url, {
+    super.key,
+    this.isHot = false,
+    this.isNew = false,
+    this.fit = BoxFit.cover,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +29,10 @@ class DramaCover extends StatelessWidget {
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
               clipBehavior: Clip.hardEdge,
               child: DigiplusNetworkImage(
-                'https://lumiere-a.akamaihd.net/v1/images/hoppers-teaserposter-ph_33738603.jpeg',
+                url.isNotEmpty
+                    ? url
+                    : 'https://lumiere-a.akamaihd.net/v1/images/hoppers-teaserposter-ph_33738603.jpeg',
+                fit: fit,
               ),
             ),
           ),
