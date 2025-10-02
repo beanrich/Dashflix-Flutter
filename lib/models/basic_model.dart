@@ -1,3 +1,4 @@
+import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/api_device_login_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
@@ -7,6 +8,7 @@ import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/models/payment_history_model.dart';
+import 'package:dashflix/models/sign_result_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
@@ -46,6 +48,12 @@ class BasicModel {
 
   // 收藏的視頻列表
   List<CollectModel> collectItems = [];
+
+  // 活動資訊
+  ActivityInfoModel activityInfo = ActivityInfoModel();
+
+  // 簽到結果
+  SignResultModel signResult = SignResultModel();
 
   //
   BasicModel();
@@ -107,6 +115,16 @@ class BasicModel {
       for (var datum in data) {
         collectItems.add(CollectModel.fromJson(datum));
       }
+    }
+
+    // 活動資訊
+    if (model == ActivityInfoModel) {
+      activityInfo = ActivityInfoModel.fromJson(data);
+    }
+
+    // 簽到結果
+    if (model == SignResultModel) {
+      signResult = SignResultModel.fromJson(data);
     }
   }
 
