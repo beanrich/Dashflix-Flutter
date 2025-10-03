@@ -1,5 +1,4 @@
 import 'package:dashflix/models/user_provider.dart';
-import 'package:dashflix/root/profile/dialog/activation_code_dialog.dart';
 import 'package:dashflix/root/profile/my_account/my_account_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -8,17 +7,15 @@ import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
 class MyAccountPage extends StatelessWidget {
   const MyAccountPage({super.key});
 
-  MyAccountProvider readProvider(BuildContext context) =>
-      context.read<MyAccountProvider>();
-
   @override
   Widget build(BuildContext context) {
+    MyAccountProvider readProvider = context.read<MyAccountProvider>();
+
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: Column(
@@ -29,7 +26,7 @@ class MyAccountPage extends StatelessWidget {
             local(context).my_account,
             rightWidget: GestureDetector(
               onTap: () {
-                Get.bottomSheet(ActivationCodeDialog());
+                readProvider.didPressedActivationCode();
               },
               child: Text(
                 local(context).activation_code,
@@ -82,7 +79,7 @@ class MyAccountPage extends StatelessWidget {
                   height: 40,
                   text: local(context).top_up,
                   textStyle: inter700_16,
-                  onTap: () => readProvider(context).didPressedTopUp(),
+                  onTap: () => readProvider.didPressedTopUp(),
                 ),
                 24.heightSpace(),
 
@@ -91,24 +88,20 @@ class MyAccountPage extends StatelessWidget {
                   children: [
                     initCell(
                       local(context).top_up_history,
-                      onTap: () =>
-                          readProvider(context).didPressedTopUpHistory(),
+                      onTap: () => readProvider.didPressedTopUpHistory(),
                     ),
                     initCell(
                       local(context).ep_unlock_history,
-                      onTap: () => readProvider(
-                        context,
-                      ).didPressedEpisodeUnlockHistory(),
+                      onTap: () =>
+                          readProvider.didPressedEpisodeUnlockHistory(),
                     ),
                     initCell(
                       local(context).auto_unlock_history,
-                      onTap: () =>
-                          readProvider(context).didPressedAutoUnlockHistory(),
+                      onTap: () => readProvider.didPressedAutoUnlockHistory(),
                     ),
                     initCell(
                       local(context).bonus_acquisition_history,
-                      onTap: () =>
-                          readProvider(context).didPressedBonusHistory(),
+                      onTap: () => readProvider.didPressedBonusHistory(),
                     ),
                   ],
                 ),

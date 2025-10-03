@@ -8,6 +8,7 @@ import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/widgets/alert_text.dart';
+import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -44,15 +45,22 @@ class SearchPage extends StatelessWidget {
                   controller: readProvider.refreshController,
                   onRefresh: () => readProvider.onRefresh(),
                   onLoading: () => readProvider.onLoading(),
+                  enablePullUp: watchProvider.items.length % 10 == 0,
                   header: DigiplusRefreshHeader(),
-                  child: ListView.separated(
-                    padding: EdgeInsets.all(16),
-                    separatorBuilder: (context, index) => 16.heightSpace(),
-                    itemCount: watchProvider.items.length,
-                    itemBuilder: (context, index) {
-                      return initCell(readProvider, readProvider.items[index]);
-                    },
-                  ),
+                  child: watchProvider.items.isEmpty
+                      ? EmptyView()
+                      : ListView.separated(
+                          padding: EdgeInsets.all(16),
+                          separatorBuilder: (context, index) =>
+                              16.heightSpace(),
+                          itemCount: watchProvider.items.length,
+                          itemBuilder: (context, index) {
+                            return initCell(
+                              readProvider,
+                              readProvider.items[index],
+                            );
+                          },
+                        ),
                 ),
               ),
 
@@ -101,9 +109,9 @@ class SearchPage extends StatelessWidget {
                         hintStyle: inter400_16_50,
                         border: InputBorder.none,
                       ),
-                      onChanged: (value) {
-                        // setState(() {});
-                        print(200);
+                      textCapitalization: TextCapitalization.words,
+                      onSubmitted: (value) {
+                        readProvider.didChangedKeyword(value);
                       },
                     ),
                   ),
@@ -119,11 +127,7 @@ class SearchPage extends StatelessWidget {
                           ),
                         )
                       : GestureDetector(
-                          onTap: () {
-                            readProvider.textController.clear();
-                            // setState(() {});
-                            print(999);
-                          },
+                          onTap: () => readProvider.textController.clear(),
                           child: Container(
                             width: 20,
                             height: 20,
@@ -161,7 +165,15 @@ class SearchPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // 左側: 封面圖
-            SizedBox(width: 108, height: 143, child: MediaCover(item)),
+            SizedBox(
+              width: 108,
+              height: 143,
+              child: MediaCover(
+                imageUrl: item.cover_img,
+                tag: item.tags_id,
+                playCount: item.play_count,
+              ),
+            ),
             8.widthSpace(),
 
             // 右側: 劇集標題和描述

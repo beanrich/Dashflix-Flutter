@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/subscription_package_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/store/store_info_dialog.dart';
 import 'package:dashflix/root/store/subscription_success_dialog.dart';
@@ -16,9 +18,13 @@ class StoreProvider extends ChangeNotifier {
   final InAppPurchase _inAppPurchase = InAppPurchase.instance;
   late StreamSubscription<List<PurchaseDetails>> _subscription;
 
+  // 可供訂閱的套餐列表
+  List<SubscriptionPackageModel> items = [];
+
   //
   StoreProvider({bool showBack = false}) {
     isShowBack = showBack;
+    loadData();
   }
 
   @override
@@ -92,6 +98,9 @@ class StoreProvider extends ChangeNotifier {
       userReadProvider(context!).updateUserInformation();
     }
 
+    items = await api.loadSubscriptionPackageList();
+    notifyListeners();
+
     endRefresh();
   }
 
@@ -124,8 +133,8 @@ class StoreProvider extends ChangeNotifier {
   }
 
   // 點擊: 套餐按鈕
-  void didPressedPackage(int index) {
-    print('didPressedPackage $index');
+  void didPressedPackage(SubscriptionPackageModel item) {
+    print('didPressedPackage ${item.title}');
   }
 
   // 訂閱成功 => 顯示訂閱成功彈窗

@@ -2,8 +2,8 @@ import 'dart:ui';
 
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
-import 'package:dashflix/root/home/home_channel.dart';
-import 'package:dashflix/root/home/home_channel_provider.dart';
+import 'package:dashflix/root/home/home_channel/home_channel_view.dart';
+import 'package:dashflix/root/home/home_channel/home_channel_provider.dart';
 import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/home/search/search_page.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
@@ -38,7 +38,7 @@ class HomePage extends StatelessWidget {
                 12.heightSpace(),
 
                 // 頻道切換
-                initChannelSwitchView(watchProvider, readProvider),
+                initChannelSwitchView(readProvider, watchProvider),
 
                 // 子頁面
                 Expanded(
@@ -47,8 +47,11 @@ class HomePage extends StatelessWidget {
                     itemCount: watchProvider.channelItems.length,
                     itemBuilder: (context, index) {
                       return ChangeNotifierProvider(
-                        create: (context) => HomeChannelProvider(),
-                        child: HomeChannel(),
+                        create: (context) => HomeChannelProvider(
+                          index,
+                          readProvider.channelItems[index].column_type_id,
+                        ),
+                        child: HomeChannelView(),
                       );
                     },
                     onPageChanged: (index) {
@@ -122,52 +125,60 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // 頻道切換
+  // 頻道標題列表
   Widget initChannelSwitchView(
-    HomeProvider watchProvider,
     HomeProvider readProvider,
+    HomeProvider watchProvider,
   ) {
     return SizedBox(
       height: 50,
-      child: Stack(
-        children: [
-          // 微笑圖示
-          Positioned(
-            left: watchProvider.smileOffset,
-            top: 27,
-            child: Image.asset('assets/images/home/icon_smile.png'),
-          ),
-
-          // 頻道標題列表
-          ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: watchProvider.channelItems.length,
-            itemBuilder: (context, index) {
-              return initChannelTitleView(readProvider, index);
-            },
-          ),
-        ],
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: watchProvider.channelItems.length,
+        itemBuilder: (context, index) {
+          return initChannelTitleView(readProvider, watchProvider, index);
+        },
       ),
     );
   }
 
   // 初始化: 頻道標題
-  Widget initChannelTitleView(HomeProvider readProvider, int index) {
-    String title = readProvider.channelItems[index];
+  Widget initChannelTitleView(
+    HomeProvider readProvider,
+    HomeProvider watchProvider,
+    int index,
+  ) {
+    String title = readProvider.channelItems[index].column_type_name;
     TextStyle style = index == readProvider.channelIndex
         ? inter600_18
         : inter400_14_50;
 
     return GestureDetector(
       onTap: () => readProvider.didPressedChannel(index),
-      child: Column(
+      child: Stack(
         children: [
-          Container(
-            height: 30,
-            padding: EdgeInsets.symmetric(horizontal: 12),
-            alignment: Alignment.center,
-            child: Text(title, style: style),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                height: 30,
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                alignment: Alignment.center,
+                child: Text(title, style: style),
+              ),
+            ],
           ),
+
+          // 微笑圖示
+          if (index == watchProvider.channelIndex)
+            Positioned(
+              bottom: 10,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Image.asset('assets/images/home/icon_smile.png'),
+              ),
+            ),
         ],
       ),
     );
@@ -180,6 +191,9 @@ class HomePage extends StatelessWidget {
     return Center(
       child: Stack(
         children: [
+          // 加個底版，避免穿透點擊
+          Container(width: 343, height: 84, color: Colors.transparent),
+
           // 毛玻璃
           ClipRRect(
             borderRadius: BorderRadius.circular(6),

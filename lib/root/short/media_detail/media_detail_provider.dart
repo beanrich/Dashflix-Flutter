@@ -149,7 +149,17 @@ class MediaDetailProvider extends ChangeNotifier {
 
   // 點擊: 返回回按鈕
   void didPressedBack() {
-    visController.value >= 1.0 ? showControl() : Get.back();
+    if (visController.value >= 1.0) {
+      showControl();
+    } else {
+      api.addWatchRecord(
+        chapterID: currentChapter.chapter_id,
+        theaterID: currentChapter.theater_id,
+        duration: videoPlayerController!.value.position.inSeconds,
+        sourceType: '1',
+      );
+      Get.back();
+    }
   }
 
   // 點擊: 控制層(任意位置)
@@ -161,9 +171,9 @@ class MediaDetailProvider extends ChangeNotifier {
     // 5. 控制層展示中 => 暫停視頻
     // 6. 隱藏控制層
 
-    //
-    print(currentChapter.is_unlock);
-    print(currentChapter.is_ad_unlock);
+    // //
+    // print(currentChapter.is_unlock);
+    // print(currentChapter.is_ad_unlock);
 
     //
     if (!didInitPlayer) {

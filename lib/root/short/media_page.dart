@@ -5,6 +5,7 @@ import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MediaPage extends StatelessWidget {
   MediaPage({super.key});
@@ -17,14 +18,19 @@ class MediaPage extends StatelessWidget {
     ShortProvider readProvider = context.read<ShortProvider>();
 
     return Scaffold(
-      body: PageView.builder(
-        controller: pageController,
-        onPageChanged: (index) => readProvider.didChangedPage(index),
-        scrollDirection: Axis.vertical,
-        itemCount: watchProvider.items.length,
-        itemBuilder: (context, index) {
-          return initCell(context, index);
-        },
+      body: SmartRefresher(
+        controller: readProvider.refreshController,
+        onRefresh: () => readProvider.onRefresh(),
+        onLoading: () => readProvider.onLoading(),
+        child: PageView.builder(
+          controller: pageController,
+          onPageChanged: (index) => readProvider.didChangedPage(index),
+          scrollDirection: Axis.vertical,
+          itemCount: watchProvider.items.length,
+          itemBuilder: (context, index) {
+            return initCell(context, index);
+          },
+        ),
       ),
     );
   }

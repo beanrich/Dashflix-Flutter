@@ -52,6 +52,7 @@ class WatchHistoryPage extends StatelessWidget {
                   controller: readProvider.refreshController,
                   onRefresh: () => readProvider.onRefresh(),
                   onLoading: () => readProvider.onLoading(),
+                  enablePullUp: watchProvider.items.length % 10 == 0,
                   child: ListView.separated(
                     padding: EdgeInsets.all(16),
                     separatorBuilder: (context, index) => 16.heightSpace(),

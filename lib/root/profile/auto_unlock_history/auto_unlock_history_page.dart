@@ -78,7 +78,11 @@ class AutoUnlockHistoryPage extends StatelessWidget {
         ),
         child: Row(
           children: [
-            SizedBox(width: 108, height: 143, child: MediaCover(MediaModel())),
+            SizedBox(
+              width: 108,
+              height: 143,
+              child: MediaCover(imageUrl: 'testtest', tag: '', playCount: 0),
+            ),
             8.widthSpace(),
             Expanded(
               child: Column(

@@ -3,6 +3,7 @@ import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 import 'package:provider/provider.dart';
@@ -12,30 +13,39 @@ class SearchProvider extends ChangeNotifier {
   var textController = TextEditingController();
   var refreshController = RefreshController();
 
+  String keyword = '';
   List<MediaModel> items = [];
 
   //
   SearchProvider() {
-    loadData();
+    // loadData();
+    // textController.
   }
 
   //
-  Future loadData() async {
-    print('loadData');
-    items = await api.doSearch('My');
+  Future loadData(int pageIndex) async {
+    pageIndex == 0 ? SmartDialog.showLoading() : null;
+    var items = await api.doSearch(keyword, pageIndex: pageIndex);
+    pageIndex == 0 ? SmartDialog.dismiss() : null;
+
+    if (pageIndex == 0) {
+      this.items = items;
+    } else {
+      this.items.addAll(items);
+    }
     notifyListeners();
   }
 
   // 下拉刷新
   void onRefresh() async {
-    print('onRefresh');
-    await loadData();
+    await loadData(1);
     endRefresh();
   }
 
   // 上拉加載
-  void onLoading() {
-    print('onLoading');
+  void onLoading() async {
+    int pageIndex = (items.length / 10).toInt();
+    await loadData(pageIndex);
     endRefresh();
   }
 
@@ -43,6 +53,15 @@ class SearchProvider extends ChangeNotifier {
   void endRefresh() {
     if (refreshController.isRefresh) refreshController.refreshCompleted();
     if (refreshController.isLoading) refreshController.loadComplete();
+  }
+
+  // 已改變搜索文字
+  void didChangedKeyword(String text) async {
+    keyword = text;
+
+    await loadData(1);
+
+    notifyListeners();
   }
 
   // 點擊: 搜索結果

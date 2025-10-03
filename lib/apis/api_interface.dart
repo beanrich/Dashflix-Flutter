@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/basic_model.dart';
+import 'package:dashflix/models/home_channel_media_model.dart';
+import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
@@ -10,6 +12,7 @@ import 'package:dashflix/models/episode_model.dart';
 import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/payment_history_model.dart';
+import 'package:dashflix/models/subscription_package_model.dart';
 import 'package:dashflix/models/watch_advertisement_reward_model.dart';
 import 'package:dashflix/models/sign_result_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
@@ -149,25 +152,44 @@ class Api {
     return await post('/ad/getShowAdConfigV2');
   }
 
-  // 獲取: 待驗證
-  Future loadHomeChannelList() async {
-    return await post('/column/zoneColumnListNew', body: {'zone_type': '1'});
+  // 獲取: 首頁頻道列表
+  Future<List<HomeChannelModel>> loadHomeChannelList() async {
+    return (await post(
+      '/column/zoneColumnListV2',
+      model: List<HomeChannelModel>,
+    )).channelItems;
   }
 
-  // 獲取: 待驗證
-  Future loadHomeChannelList2() async {
-    return await post('/column/columnTypeList', body: {'columnTypePid': '1'});
+  // 獲取: 首頁頻道視頻列表
+  Future<List<HomeChannelMediaModel>> loadHomeMediaList(int channelId) async {
+    return (await post(
+      '/column/zoneColumnDataV2',
+      body: {'columnTypeId': channelId},
+      model: List<HomeChannelMediaModel>,
+    )).channelMediaItems;
   }
 
-  // 獲取: 待驗證
-  Future loadHomeChannelList3() async {
+  // 搜索: 劇集
+  Future<List<MediaModel>> doSearch(
+    String keyword, {
+    int pageIndex = 0,
+    int pageSize = 10,
+  }) async {
+    return (await post(
+      '/search',
+      body: {'keyword': keyword, 'page': pageIndex, 'pageSize': pageSize},
+      model: List<MediaModel>,
+    )).mediaItems;
+  }
+
+  // 獲取: 短視頻列表
+  Future loadShortMedias() async {
     return await post(
-      '/column/columnTheaterList',
-      body: {'columnTypePid': '1'},
+      '/column/GetColumnsByTypeCode',
+      body: {'columnTypeCode': 'short'},
     );
   }
 
-  //
   // 操作: 首頁劇集列表
   Future<List<EpisodeModel>?> loadHomeList() async {
     return await post(
@@ -185,7 +207,6 @@ class Api {
     });
   }
 
-  //
   // 獲取: 劇集詳情
   Future<MediaDetailModel> loadMediaDetail(String theaterId) async {
     return (await post(
@@ -210,16 +231,18 @@ class Api {
     // });
   }
 
+  //
+  Future loadMoreLike() async {
+    return await post('/search/moreLike');
+  }
+
   // 獲取: 觀看廣告可解鎖的章節數
   Future<int> loadWatchAdUnlockCount(int theater_id) async {
-    var s = (await post(
+    return (await post(
       '/activity/getAdRewardEp',
       body: {'theater_id': theater_id.toString()},
       model: WatchAdvertisementRewardModel,
     )).adRewardModel.counts;
-
-    print(s);
-    return Future.value(s);
   }
 
   // 操作: 付費解鎖劇集裡的特定章節
@@ -275,19 +298,6 @@ class Api {
       body: {'news_id': newsId},
       model: NewsModel,
     )).newsModels;
-  }
-
-  // 搜索: 劇集
-  Future<List<MediaModel>> doSearch(
-    String keyword, {
-    int pageIndex = 0,
-    int pageSize = 10,
-  }) async {
-    return (await post(
-      '/search',
-      body: {'keyword': keyword, 'page': pageIndex, 'pageSize': pageSize},
-      model: List<MediaModel>,
-    )).mediaItems;
   }
 
   // 新增: 觀影紀錄
@@ -349,9 +359,12 @@ class Api {
     )).collectItems;
   }
 
-  // 獲取: 充值方式列表
-  Future loadPaymentMethodList() async {
-    return await post('/order/getOrderMethodNew');
+  // 獲取: 訂閱套餐列表
+  Future<List<SubscriptionPackageModel>> loadSubscriptionPackageList() async {
+    return (await post(
+      '/product/getProductList',
+      model: List<SubscriptionPackageModel>,
+    )).subscriptionPackageItems;
   }
 
   // 獲取: 充值紀錄
@@ -381,6 +394,15 @@ class Api {
       model: List<BonusAcquisitionHistoryModel>,
       isMap: false,
     )).bonusAcquisitionHistory;
+  }
+
+  // 操作: 兌換邀請碼
+  Future doRedemption(String code) async {
+    return await post(
+      '/user/exchangeGiftCode',
+      body: {'giftCode': code},
+      displayToast: true,
+    );
   }
 
   /*

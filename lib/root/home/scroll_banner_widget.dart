@@ -1,12 +1,19 @@
+import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:flutter/material.dart';
 
 class ScrollBannerWidget extends StatefulWidget {
-  final List<int> items;
+  final List<HomeChannelColumnModel> items;
   final int currentIndex; // 當前索引
+  final Function(HomeChannelColumnModel item)? onTap;
 
-  const ScrollBannerWidget(this.items, {super.key, this.currentIndex = 0});
+  const ScrollBannerWidget(
+    this.items, {
+    super.key,
+    this.currentIndex = 0,
+    this.onTap,
+  });
 
   @override
   ScrollBannerWidgetState createState() => ScrollBannerWidgetState();
@@ -57,9 +64,13 @@ class ScrollBannerWidgetState extends State<ScrollBannerWidget> {
   }
 
   Widget initCell(int index) {
+    HomeChannelColumnModel item = widget.items[index];
+
     return GestureDetector(
       onTap: () {
-        print(index);
+        if (widget.onTap != null) {
+          widget.onTap!(item);
+        }
       },
       child: AspectRatio(
         aspectRatio: 338.0 / 190.0,
@@ -71,7 +82,7 @@ class ScrollBannerWidgetState extends State<ScrollBannerWidget> {
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
           clipBehavior: Clip.hardEdge,
           child: DigiplusNetworkImage(
-            'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1458152028i/27282454.jpg',
+            item.img_url,
             placeholder: 'assets/images/utils/placeholder_horizontal_large.png',
           ),
         ),

@@ -108,7 +108,7 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
             SizedBox(
               width: 108,
               height: 143,
-              child: MediaCover(MediaModel(), isHot: true),
+              child: MediaCover(imageUrl: 'testtest', tag: '', playCount: 0),
             ),
             16.widthSpace(),
 
@@ -151,7 +151,7 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
         children: [
           AspectRatio(
             aspectRatio: 108.0 / 143.0,
-            child: MediaCover(MediaModel()),
+            child: MediaCover(imageUrl: 'testtest', tag: '', playCount: 0),
           ),
           8.heightSpace(),
           Text(

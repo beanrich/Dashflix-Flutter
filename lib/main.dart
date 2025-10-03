@@ -1,4 +1,5 @@
 import 'package:dashflix/config.dart';
+import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/profile/profile_provider.dart';
@@ -47,14 +48,18 @@ class MainApp extends StatelessWidget {
     //   ),
     // );
 
+    //
+    globalContext ??= globalContext;
+
+    //
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => UserProvider()),
         ChangeNotifierProvider(create: (context) => WelcomeProvider()),
         ChangeNotifierProvider(create: (context) => RootProvider()),
         ChangeNotifierProvider(create: (context) => HomeProvider()),
-        ChangeNotifierProvider(create: (context) => RewardProvider()),
         ChangeNotifierProvider(create: (context) => ShortProvider()),
+        ChangeNotifierProvider(create: (context) => RewardProvider()),
         ChangeNotifierProvider(create: (context) => StoreProvider()),
         ChangeNotifierProvider(create: (context) => ProfileProvider()),
       ],
@@ -63,6 +68,10 @@ class MainApp extends StatelessWidget {
         navigatorObservers: [FlutterSmartDialog.observer],
         builder: FlutterSmartDialog.init(
           loadingBuilder: (String msg) => initLoadingDialog(msg),
+        ),
+        theme: ThemeData(
+          highlightColor: Colors.transparent,
+          splashColor: Colors.transparent,
         ),
         localizationsDelegates:
             AppLocalizations.localizationsDelegates, // 跟隨系統語言

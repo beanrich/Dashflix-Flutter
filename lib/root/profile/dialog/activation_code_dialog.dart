@@ -7,7 +7,9 @@ import 'package:flutter/services.dart';
 import 'package:get/route_manager.dart';
 
 class ActivationCodeDialog extends StatefulWidget {
-  const ActivationCodeDialog({super.key});
+  final Function(String text)? didPressedSubmit;
+
+  const ActivationCodeDialog({super.key, this.didPressedSubmit});
 
   @override
   ActivationCodeDialogState createState() => ActivationCodeDialogState();
@@ -69,6 +71,7 @@ class ActivationCodeDialogState extends State<ActivationCodeDialog> {
                 FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
               ],
               maxLength: 8,
+              textCapitalization: TextCapitalization.none,
               onChanged: (value) {
                 setState(() {
                   isAllowed = value.length == 8;
@@ -83,11 +86,10 @@ class ActivationCodeDialogState extends State<ActivationCodeDialog> {
             onTap: () {
               if (!isAllowed) return;
 
-              print('did pressed submit');
-              print('最多八位，只允許小寫字母和數字');
-
-              print('數據不正確，清空輸入框');
-              print('數據正確，介面變成會員狀態');
+              String text = textEditingController.text;
+              if (widget.didPressedSubmit != null) {
+                widget.didPressedSubmit!(text);
+              }
             },
             child: Opacity(
               opacity: isAllowed ? 1.0 : 0.5,

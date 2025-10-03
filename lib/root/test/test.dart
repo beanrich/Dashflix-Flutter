@@ -378,8 +378,17 @@ class TestPage extends StatelessWidget {
   }
 
   //
-  void loadAnnouncement() {
+  void loadAnnouncement() async {
     // api.loadAnnouncement();
-    api.loadActivityInfo();
+    // api.loadActivityInfo();
+
+    // var items = await api.loadHomeChannelList();
+    // for (var item in items) {
+    //   print(item.column_type_id);
+    // }
+    // print(items.length);
+    // api.loadMoreLike();
+    // await api.loadHomeMediaList(103);
+    await api.loadShortMedias();
   }
 }

@@ -1,5 +1,7 @@
 import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/home_channel_media_model.dart';
+import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
 import 'package:dashflix/models/collect_model.dart';
@@ -8,6 +10,7 @@ import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/models/payment_history_model.dart';
+import 'package:dashflix/models/subscription_package_model.dart';
 import 'package:dashflix/models/watch_advertisement_reward_model.dart';
 import 'package:dashflix/models/sign_result_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
@@ -31,6 +34,12 @@ class BasicModel {
 
   // 用戶協議、隱私政策
   NewsModel newsModels = NewsModel();
+
+  // 首頁頻道列表
+  List<HomeChannelModel> channelItems = [];
+
+  // 首頁頻道視頻列表
+  List<HomeChannelMediaModel> channelMediaItems = [];
 
   // Bonus 領取紀錄
   List<BonusAcquisitionHistoryModel> bonusAcquisitionHistory = [];
@@ -61,6 +70,9 @@ class BasicModel {
 
   // 簽到結果
   SignResultModel signResult = SignResultModel();
+
+  // 可供訂閱的套餐列表
+  List<SubscriptionPackageModel> subscriptionPackageItems = [];
 
   //
   BasicModel();
@@ -94,6 +106,20 @@ class BasicModel {
     // 更新
     if (model == APIUpdateModel) {
       upgradeModel = APIUpdateModel.fromJson(data);
+    }
+
+    // 首頁頻道列表
+    if (model == List<HomeChannelModel>) {
+      for (var datum in data) {
+        channelItems.add(HomeChannelModel.fromJson(datum));
+      }
+    }
+
+    // 首頁頻道視頻列表
+    if (model == List<HomeChannelMediaModel>) {
+      for (var datum in data) {
+        channelMediaItems.add(HomeChannelMediaModel.fromJson(datum));
+      }
     }
 
     // 視頻列表
@@ -145,6 +171,14 @@ class BasicModel {
     // 觀看廣告可解鎖的章節數
     if (model == WatchAdvertisementRewardModel) {
       adRewardModel = WatchAdvertisementRewardModel.fromJson(data);
+    }
+
+    // 可供訂閱的套餐列表
+    if (model == List<SubscriptionPackageModel>) {
+      var list = data['paymentGears'];
+      for (var datum in list) {
+        subscriptionPackageItems.add(SubscriptionPackageModel.fromJson(datum));
+      }
     }
   }
 }

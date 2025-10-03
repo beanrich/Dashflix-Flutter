@@ -42,8 +42,6 @@ class RootPage extends StatelessWidget {
       backgroundColor: COLOR_PRIMARY,
       body: pages.elementAt(watchProvider.pageIndex),
       bottomNavigationBar: BottomNavigationBar(
-        showSelectedLabels: true,
-        showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
         selectedItemColor: Color(0xFF852EFF),
         unselectedItemColor: Colors.white,

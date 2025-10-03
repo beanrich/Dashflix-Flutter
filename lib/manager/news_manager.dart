@@ -1,7 +1,11 @@
 import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/home_channel_media_model.dart';
+import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/news_model.dart';
+import 'package:flutter/material.dart';
 
-final news = NewsManager();
+//
+BuildContext? globalContext;
 
 // 反饋
 NewsModel newsFeedback = NewsModel();
@@ -11,4 +15,8 @@ NewsModel newsUserAgreement = NewsModel(); // 用戶
 //
 APIUpdateModel updateModel = APIUpdateModel();
 
-class NewsManager {}
+// 首頁頻道列表
+List<HomeChannelModel> homeChannelItems = [];
+
+// 首頁頻道視頻列表
+List<List<HomeChannelMediaModel>> homeChannelMediaItems = [];

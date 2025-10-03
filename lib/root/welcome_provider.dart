@@ -1,6 +1,7 @@
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/root_page.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,7 @@ import 'package:provider/provider.dart';
 
 class WelcomeProvider with ChangeNotifier {
   bool isPreloadData = false;
-  int stepTotal = 5;
+  int stepTotal = 6;
   int stepCount = 0;
 
   // 設備登錄、預加載數據
@@ -19,13 +20,8 @@ class WelcomeProvider with ChangeNotifier {
     isPreloadData = true;
 
     //
-    // print('開始 ${DateTime.now()}');
     context.read<UserProvider>().doDeviceLogin().then((_) {
-      // print('結束 ${DateTime.now()}');
-      // return;
       addStepCount();
-      // load3007_3008();
-      // addStepCount();
 
       // 獲取: 首頁公告
       api.loadAnnouncement().then((_) {
@@ -48,6 +44,28 @@ class WelcomeProvider with ChangeNotifier {
       api.getLatestVersion().then((item) {
         updateModel = item;
         addStepCount();
+      });
+
+      // 獲取: 首頁頻道列表
+      api.loadHomeChannelList().then((items) async {
+        homeChannelItems = items;
+        addStepCount();
+
+        for (var _ in items) {
+          homeChannelMediaItems.add([]);
+        }
+
+        // 加載首頁視頻列表
+        // for (int i = 0; i < items.length; i++) {
+        //   api.loadHomeMediaList(items[i].column_type_id).then((items) {
+        //     homeChannelMediaItems[i] = items;
+
+        //     // 僅阻塞加載第一個頻道的數據
+        //     if (i == 0) {
+        //       addStepCount();
+        //     }
+        //   });
+        // }
       });
     });
   }

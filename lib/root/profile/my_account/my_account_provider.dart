@@ -1,7 +1,9 @@
+import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/root/profile/auto_unlock_history/auto_unlock_history_page.dart';
 import 'package:dashflix/root/profile/auto_unlock_history/auto_unlock_history_provider.dart';
 import 'package:dashflix/root/profile/bonus_acquisition_history/bonus_acquisition_history_page.dart';
 import 'package:dashflix/root/profile/bonus_acquisition_history/bonus_acquisition_history_provider.dart';
+import 'package:dashflix/root/profile/dialog/activation_code_dialog.dart';
 import 'package:dashflix/root/profile/episode_unlock_history/episode_unlock_history_page.dart';
 import 'package:dashflix/root/profile/episode_unlock_history/episode_unlock_history_provider.dart';
 import 'package:dashflix/root/profile/top_up_history/top_up_history_page.dart';
@@ -14,6 +16,18 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/utils.dart';
 
 class MyAccountProvider extends ChangeNotifier {
+  // 點擊: 激活碼
+  void didPressedActivationCode() {
+    Get.bottomSheet(
+      ActivationCodeDialog(
+        didPressedSubmit: (text) async {
+          await api.doRedemption(text);
+          notifyListeners();
+        },
+      ),
+    );
+  }
+
   // 點擊: 充值
   void didPressedTopUp() {
     Get.to(

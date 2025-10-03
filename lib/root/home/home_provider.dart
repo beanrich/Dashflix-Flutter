@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/config.dart';
+import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/home/search/search_page.dart';
 import 'package:dashflix/root/home/search/search_provider.dart';
@@ -16,8 +18,9 @@ import 'package:get/state_manager.dart';
 import 'package:provider/provider.dart';
 
 class HomeProvider extends ChangeNotifier {
+  List<HomeChannelModel> channelItems = [];
   // 頻道相關
-  var channelItems = ['For You', 'New', 'Original', 'Revenger', 'Kin'];
+  // var channelItems = ['For You', 'New', 'Original', 'Revenger', 'Kin'];
   int channelIndex = 0;
   var channelItemWidth = [];
   bool isAnimation = false;
@@ -34,13 +37,17 @@ class HomeProvider extends ChangeNotifier {
     //
     pageController = PageController(initialPage: 0);
 
+    //
+    channelItems = homeChannelItems;
+    notifyListeners();
+
     // 臨時
     initSmileLocation();
     loadWatchedHistory();
   }
 
   // 臨時
-  void initSmileLocation() {
+  void initSmileLocation() async {
     Timer(Duration(milliseconds: 100), () {
       moveSmileToPage(channelIndex);
     });
@@ -140,7 +147,7 @@ class HomeProvider extends ChangeNotifier {
     for (var i = 0; i < channelItems.length; i++) {
       TextStyle style = i == targetPageIndex ? inter600_18 : inter400_14_50;
 
-      Size textSize = channelItems[i].size(style);
+      Size textSize = channelItems[i].column_type_name.size(style);
 
       channelItemWidth.add(12 + textSize.width + 12);
     }

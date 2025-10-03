@@ -1,10 +1,12 @@
 import 'dart:io';
 
+import 'package:dashflix/models/subscription_package_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
+import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/extension/text.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -108,32 +110,9 @@ class StorePage extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                   33.heightSpace(),
-                  initPaymentCell(
-                    context,
-                    0,
-                    local(context).weekly_pass,
-                    99,
-                    Color(0xFF002594),
-                    false,
-                  ),
-                  16.heightSpace(),
-                  initPaymentCell(
-                    context,
-                    1,
-                    local(context).monthly_pass,
-                    199,
-                    Color(0xFF783F05),
-                    false,
-                  ),
-                  16.heightSpace(),
-                  initPaymentCell(
-                    context,
-                    2,
-                    local(context).annual_pass,
-                    999,
-                    Color(0xFF4E32A7),
-                    false,
-                  ),
+
+                  // 套餐列表
+                  initPackagesView(readProvider),
 
                   // 臨時
                   16.heightSpace(),
@@ -266,26 +245,73 @@ class StorePage extends StatelessWidget {
     );
   }
 
+  // 初始化: 套餐列表
+  Widget initPackagesView(StoreProvider readProvider) {
+    List<Widget> widgets = [];
+
+    for (var item in readProvider.items) {
+      if (widgets.isNotEmpty) {
+        widgets.add(8.heightSpace());
+      }
+      widgets.add(initPaymentCell(readProvider, item, true));
+    }
+
+    return Column(children: widgets);
+  }
+
   //
   Widget initPaymentCell(
-    BuildContext context,
-    int index,
-    String title,
-    int price,
-    Color textColor,
+    StoreProvider readProvider,
+    SubscriptionPackageModel item,
+
     bool isEnabled,
   ) {
-    String imageColor = index == 0
-        ? 'blue'
-        : index == 1
-        ? 'yellow'
-        : 'purple';
-    isEnabled = true;
+    Color textColor = Colors.red;
+    String imageColor = '';
+
+    // 臨時測試
+    if (item.title == '5000金币') {
+      item.day = 1;
+    } else if (item.title == '1000金币') {
+      item.day = 3;
+    } else if (item.title == '10000金币') {
+      item.day = 7;
+    } else if (item.title == '50 coins') {
+      item.day = 30;
+    } else if (item.title == '周订阅99') {
+      item.day = 365;
+    } else {
+      return Container();
+    }
+
+    // 根據天數選擇背景圖和文字顏色
+    switch (item.day) {
+      case 1:
+        textColor = Color(0xFF6D5000);
+        imageColor = 'gold';
+        break;
+      case 3:
+        textColor = Color(0xFF0C4565);
+        imageColor = 'sky';
+        break;
+      case 7:
+        textColor = Color(0xFF6F2C00);
+        imageColor = 'skin';
+        break;
+      case 30:
+        textColor = Color(0xFF0E0E60);
+        imageColor = 'blue';
+        break;
+      case 365:
+        textColor = Color(0xFF4A156B);
+        imageColor = 'purple';
+        break;
+    }
 
     return GestureDetector(
       onTap: () {
         if (isEnabled) {
-          context.read<StoreProvider>().didPressedPackage(index);
+          readProvider.didPressedPackage(item);
         }
       },
       child: Opacity(
@@ -310,7 +336,10 @@ class StorePage extends StatelessWidget {
                   children: [
                     Image.asset('assets/images/store/icon_bonus.png'),
                     16.widthSpace(),
-                    Text(title, style: interStyle(w700, 18, color: textColor)),
+                    Text(
+                      item.title,
+                      style: interStyle(w700, 18, color: textColor),
+                    ),
                     Spacer(),
                     Row(
                       children: [
@@ -325,7 +354,7 @@ class StorePage extends StatelessWidget {
                           ],
                         ),
                         Text(
-                          price.toString(),
+                          item.amount.formatThousandsPlaceholder(),
                           style: interStyle(w700, 24, color: textColor),
                         ),
                       ],

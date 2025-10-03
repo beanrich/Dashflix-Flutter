@@ -19,6 +19,7 @@ class MediaModel {
   int last_chapter = 0;
   String tags_id = '';
   String update_time = '';
+  int play_count = 0;
 
   MediaModel();
   MediaModel.fromJson(Map<String, dynamic> map) {
@@ -42,5 +43,6 @@ class MediaModel {
     last_chapter = map['last_chapter'] ?? 0;
     tags_id = map['tags_id'] ?? '';
     update_time = map['update_time'] ?? '';
+    play_count = map['play_count'] ?? 0;
   }
 }
