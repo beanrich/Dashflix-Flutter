@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/config.dart';
+import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/home/search/search_page.dart';
 import 'package:dashflix/root/home/search/search_provider.dart';
 import 'package:dashflix/root/home/upgrade_dialog.dart';
@@ -24,6 +26,7 @@ class HomeProvider extends ChangeNotifier {
   late PageController? pageController;
 
   //
+  List<WatchHistoryModel> watchedHistory = []; // 觀影歷史
   bool isDisplayWatchedView = true;
 
   //
@@ -33,6 +36,7 @@ class HomeProvider extends ChangeNotifier {
 
     // 臨時
     initSmileLocation();
+    loadWatchedHistory();
   }
 
   // 臨時
@@ -42,9 +46,16 @@ class HomeProvider extends ChangeNotifier {
     });
   }
 
+  // 獲取: 觀影歷史
+  void loadWatchedHistory() async {
+    watchedHistory = await api.loadWatchHistory();
+    isDisplayWatchedView = watchedHistory.isNotEmpty;
+    notifyListeners();
+  }
+
   // 已切換到當前分頁
   void didSwitchToCurrentTab() {
-    print('load data');
+    loadWatchedHistory();
   }
 
   // 點擊: 搜索條
@@ -140,15 +151,19 @@ class HomeProvider extends ChangeNotifier {
     // Nothing
   }
 
-  // 點擊: 劇集
-  void didPressedMedia() {
-    print('觀影紀錄的繼續');
+  // 點擊: 最近一次的觀影紀錄
+  void didPressedWatchHistory(WatchHistoryModel item) {
     Get.to(
       ChangeNotifierProvider(
-        create: (context) => MediaDetailProvider(theaterId: 4001),
-        child: ShortDetailPage(),
+        create: (context) => MediaDetailProvider(
+          theaterId: item.theater_id,
+          initialIndex: item.recent_chapter_id,
+        ),
+        child: MediaDetailPage(),
       ),
-    );
+    )?.then((_) {
+      loadWatchedHistory();
+    });
   }
 
   // 點擊: 關閉最近看過的劇集

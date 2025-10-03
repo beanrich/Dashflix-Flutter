@@ -1,7 +1,6 @@
 import 'dart:async';
-import 'dart:io';
 
-import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/store/store_info_dialog.dart';
 import 'package:dashflix/root/store/subscription_success_dialog.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +10,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 class StoreProvider extends ChangeNotifier {
   final RefreshController refreshController = RefreshController();
   bool isShowBack = false; // 是否展示返回按鈕
+  late BuildContext context;
 
   //
   final InAppPurchase _inAppPurchase = InAppPurchase.instance;
@@ -20,9 +20,6 @@ class StoreProvider extends ChangeNotifier {
   StoreProvider({bool showBack = false}) {
     isShowBack = showBack;
     loadData();
-
-    //
-    // ccc();
   }
 
   @override
@@ -32,7 +29,6 @@ class StoreProvider extends ChangeNotifier {
   }
 
   void ccc() async {
-    print('ccc');
     // _subscription.cancel();
     final Stream<List<PurchaseDetails>> purchaseUpdated =
         _inAppPurchase.purchaseStream;
@@ -86,7 +82,7 @@ class StoreProvider extends ChangeNotifier {
 
   void loadData() async {
     // await api.loadPaymentList();
-    ccc();
+    userReadProvider(context).updateUserInformation();
 
     endRefresh();
   }
@@ -94,11 +90,6 @@ class StoreProvider extends ChangeNotifier {
   // 下拉刷新
   void onRefresh() async {
     loadData();
-  }
-
-  // 上拉加載
-  void onLoading() {
-    endRefresh();
   }
 
   // 結束刷新
@@ -133,8 +124,9 @@ class StoreProvider extends ChangeNotifier {
   void didSubscriptionSuccessful(BuildContext context) {
     showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (context) {
-        return SubscriptionSuccessDialog();
+        return SubscriptionSuccessDialog(packageName: '套餐名', dueDate: '截止日');
       },
     );
   }

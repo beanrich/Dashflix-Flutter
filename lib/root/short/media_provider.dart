@@ -34,7 +34,7 @@ class ShortProvider extends ChangeNotifier {
     Get.to(
       ChangeNotifierProvider(
         create: (context) => MediaDetailProvider(),
-        child: ShortDetailPage(),
+        child: MediaDetailPage(),
       ),
     );
   }

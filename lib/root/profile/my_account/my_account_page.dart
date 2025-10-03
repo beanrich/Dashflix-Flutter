@@ -1,3 +1,4 @@
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/dialog/activation_code_dialog.dart';
 import 'package:dashflix/root/profile/my_account/my_account_provider.dart';
 import 'package:dashflix/utils/colors.dart';
@@ -57,7 +58,9 @@ class MyAccountPage extends StatelessWidget {
                             ),
                             8.widthSpace(),
                             Text(
-                              1000.formatThousandsPlaceholder(),
+                              userWatchProvider(
+                                context,
+                              ).bonus.formatThousandsPlaceholder(),
                               style: inter700_36,
                             ),
                           ],

@@ -172,6 +172,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'To change plans, cancel your current subscription in the Google Play first.';
 
   @override
+  String get store_tip5 =>
+      'To change plans, cancel your current subscription in the Apple Store first.';
+
+  @override
   String get weekly_pass => 'Weekly Pass';
 
   @override
@@ -190,8 +194,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get congratulations => 'Congratulations!';
 
   @override
-  String get subscription_success_tip =>
-      'You successfully purchased the MONTHLY PASS.\n\nThe renewal date will be on';
+  String subscription_success_tip(String name) {
+    return 'You successfully purchased the $name.\n\nThe renewal date will be on';
+  }
 
   @override
   String get confirm => 'Confirm';
@@ -246,7 +251,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quit => 'Quit';
 
   @override
-  String get upgrade_tip1 => 'New Version\nAvailable';
+  String upgrade_tip1(String split) {
+    return 'New Version${split}Available';
+  }
 
   @override
   String get upgrade_tip2 => 'Your Dashflix is the latest version';
@@ -298,4 +305,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get just => 'Just';
+
+  @override
+  String get update_now => 'Update Now';
+
+  @override
+  String get unlock_tip =>
+      'The in-between stories are fascinating. Don\'t miss them!';
+
+  @override
+  String get one_day_pass => '1 DAY PASS';
+
+  @override
+  String get dashflix_pass => 'DASHFLIX PASS';
 }

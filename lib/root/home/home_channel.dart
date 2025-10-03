@@ -1,3 +1,4 @@
+import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/home/home_channel_provider.dart';
 import 'package:dashflix/root/home/scroll_banner_widget.dart';
@@ -61,7 +62,10 @@ class HomeChannel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AspectRatio(aspectRatio: 108.0 / 143.0, child: MediaCover('')),
+          AspectRatio(
+            aspectRatio: 108.0 / 143.0,
+            child: MediaCover(MediaModel()),
+          ),
           8.heightSpace(),
           Text(
             'My Ex Begs me to love him again',

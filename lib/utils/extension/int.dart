@@ -31,6 +31,17 @@ extension DigiplusInt on int {
         : local(context).minutes_ago(minutes);
   }
 
+  // 格式化: 以 K、M 的符號展示數字
+  String formatReadability() {
+    if (this >= 1000000) {
+      return '${(this / 1000000.0).toInt()}M';
+    } else if (this >= 1000) {
+      return '${(this / 1000.0).toInt()}K';
+    } else {
+      return toString();
+    }
+  }
+
   //
   Widget widthSpace({double height = 1, Color color = Colors.transparent}) {
     return Container(width: toDouble(), height: height, color: color);

@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:dashflix/utils/colors.dart';
@@ -19,6 +22,8 @@ class StorePage extends StatelessWidget {
   Widget build(BuildContext context) {
     StoreProvider readProvider = context.read<StoreProvider>();
     StoreProvider watchProvider = context.watch<StoreProvider>();
+
+    readProvider.context = context;
 
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
@@ -68,14 +73,12 @@ class StorePage extends StatelessWidget {
             child: SmartRefresher(
               controller: readProvider.refreshController,
               onRefresh: () => readProvider.onRefresh(),
-              onLoading: () => readProvider.onLoading(),
               header: DigiplusRefreshHeader(),
               child: ListView(
                 children: [
-                  // 我的方案
-                  initMyPlanCell(context),
+                  // 我的訂閱
+                  initMineSubscribeCell(context),
 
-                  39.heightSpace(),
                   Text(
                     local(context).store_tip1,
                     style: inter400_18,
@@ -133,23 +136,23 @@ class StorePage extends StatelessWidget {
                   ),
 
                   // 臨時
-                  // 16.heightSpace(),
-                  // Container(
-                  //   padding: EdgeInsets.symmetric(horizontal: 18),
-                  //   child: GestureDetector(
-                  //     onTap: () {
-                  //       context.read<StoreProvider>().didSubscriptionSuccessful(
-                  //         context,
-                  //       );
-                  //     },
-                  //     child: Container(
-                  //       height: 44,
-                  //       color: Colors.green,
-                  //       alignment: Alignment.center,
-                  //       child: Text('臨時: 訂閱成功彈窗'),
-                  //     ),
-                  //   ),
-                  // ),
+                  16.heightSpace(),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 18),
+                    child: GestureDetector(
+                      onTap: () {
+                        context.read<StoreProvider>().didSubscriptionSuccessful(
+                          context,
+                        );
+                      },
+                      child: Container(
+                        height: 44,
+                        color: Colors.green,
+                        alignment: Alignment.center,
+                        child: Text('臨時: 訂閱成功彈窗'),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -160,7 +163,41 @@ class StorePage extends StatelessWidget {
   }
 
   // 我的訂閱
-  Widget initMyPlanCell(BuildContext context) {
+  Widget initMineSubscribeCell(BuildContext context) {
+    UserProvider userProvider = userReadProvider(context);
+
+    // 防呆: 非訂閱中或普通用戶
+    if (userProvider.is_subscription == 1 || userProvider.user_type <= 0) {
+      return Container();
+    }
+
+    // 特權類型 和 背景圖片
+    String title = '';
+    String image = '';
+    switch (userProvider.user_type) {
+      case 2:
+        title = local(context).weekly_pass;
+        image = 'assets/images/store/background_blue.png';
+      case 3:
+        title = local(context).annual_pass;
+        image = 'assets/images/store/background_purple.png';
+      case 4:
+        title = local(context).monthly_pass;
+        image = 'assets/images/store/background_yellow.png';
+      case 5:
+        title = local(context).one_day_pass;
+        image = 'assets/images/store/background_blue.png';
+      default:
+        title = local(context).dashflix_pass;
+        image = 'assets/images/store/background_blue.png';
+    }
+
+    // 續約日期
+    var date = DateTime.fromMillisecondsSinceEpoch(
+      userProvider.user_svip_expire_time,
+    );
+    var dateText = '${date.day}/${date.month}, ${date.year}';
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 18),
       child: Column(
@@ -174,12 +211,7 @@ class StorePage extends StatelessWidget {
             clipBehavior: Clip.hardEdge,
             child: Stack(
               children: [
-                Positioned.fill(
-                  child: Image.asset(
-                    'assets/images/store/background_blue.png',
-                    fit: BoxFit.fill,
-                  ),
-                ),
+                Positioned.fill(child: Image.asset(image, fit: BoxFit.fill)),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 22),
                   alignment: Alignment.center,
@@ -202,7 +234,7 @@ class StorePage extends StatelessWidget {
                           ),
                           8.heightSpace(),
                           Text(
-                            '${local(context).renewal_data_at}: 03/07, 2025',
+                            '${local(context).renewal_data_at}: $dateText',
                             style: interStyle(
                               w400,
                               12,
@@ -221,11 +253,14 @@ class StorePage extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: Text(
-              local(context).store_tip4,
+              Platform.isIOS
+                  ? local(context).store_tip5
+                  : local(context).store_tip4,
               style: inter400_10,
               textAlign: TextAlign.center,
             ),
           ),
+          39.heightSpace(),
         ],
       ),
     );

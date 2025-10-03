@@ -104,10 +104,15 @@ class WatchHistoryProvider extends ChangeNotifier {
   void didPressedItem(WatchHistoryModel item) {
     Get.to(
       ChangeNotifierProvider(
-        create: (context) => MediaDetailProvider(),
-        child: ShortDetailPage(),
+        create: (context) => MediaDetailProvider(
+          theaterId: item.theater_id,
+          initialIndex: item.recent_chapter_id,
+        ),
+        child: MediaDetailPage(),
       ),
-    );
+    )?.then((_) {
+      refreshController.requestRefresh();
+    });
   }
 
   // 點擊: 刪除

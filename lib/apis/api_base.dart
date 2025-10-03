@@ -23,8 +23,11 @@ Future<BasicModel> post(
   Map<String, dynamic>? body,
   dynamic model,
   bool isMap = true,
+  bool displayToast = false,
 }) async {
-  return await apiPost(url, body: body).then((value) {
+  return await apiPost(url, body: body, displayToast: displayToast).then((
+    value,
+  ) {
     // 不需轉換為 model
     if (value == null || model == null) {
       return BasicModel();
@@ -70,6 +73,7 @@ Future<dynamic> apiPost(
   Map<String, dynamic>? body,
   bool isPrintResponseBody = true,
   bool isPrintError = true,
+  bool displayToast = false,
 }) async {
   var log = Logger();
   var domain = IS_DEVELOP_MODE ? URL_DOMAIN_UAT : URL_DOMAIN_ONLINE;
@@ -122,6 +126,10 @@ Future<dynamic> apiPost(
         }
         return body;
       } else {
+        if (displayToast) {
+          Fluttertoast.showToast(msg: item.msg);
+        }
+
         log.e(logText);
         Fluttertoast.showToast(msg: item.msg);
         return null;

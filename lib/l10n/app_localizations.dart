@@ -406,6 +406,12 @@ abstract class AppLocalizations {
   /// **'To change plans, cancel your current subscription in the Google Play first.'**
   String get store_tip4;
 
+  /// No description provided for @store_tip5.
+  ///
+  /// In en, this message translates to:
+  /// **'To change plans, cancel your current subscription in the Apple Store first.'**
+  String get store_tip5;
+
   /// No description provided for @weekly_pass.
   ///
   /// In en, this message translates to:
@@ -445,8 +451,8 @@ abstract class AppLocalizations {
   /// No description provided for @subscription_success_tip.
   ///
   /// In en, this message translates to:
-  /// **'You successfully purchased the MONTHLY PASS.\n\nThe renewal date will be on'**
-  String get subscription_success_tip;
+  /// **'You successfully purchased the {name}.\n\nThe renewal date will be on'**
+  String subscription_success_tip(String name);
 
   /// No description provided for @confirm.
   ///
@@ -541,8 +547,8 @@ abstract class AppLocalizations {
   /// No description provided for @upgrade_tip1.
   ///
   /// In en, this message translates to:
-  /// **'New Version\nAvailable'**
-  String get upgrade_tip1;
+  /// **'New Version{split}Available'**
+  String upgrade_tip1(String split);
 
   /// No description provided for @upgrade_tip2.
   ///
@@ -645,6 +651,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Just'**
   String get just;
+
+  /// No description provided for @update_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get update_now;
+
+  /// No description provided for @unlock_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'The in-between stories are fascinating. Don\'t miss them!'**
+  String get unlock_tip;
+
+  /// No description provided for @one_day_pass.
+  ///
+  /// In en, this message translates to:
+  /// **'1 DAY PASS'**
+  String get one_day_pass;
+
+  /// No description provided for @dashflix_pass.
+  ///
+  /// In en, this message translates to:
+  /// **'DASHFLIX PASS'**
+  String get dashflix_pass;
 }
 
 class _AppLocalizationsDelegate

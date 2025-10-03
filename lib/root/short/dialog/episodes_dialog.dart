@@ -1,19 +1,24 @@
 import 'dart:math';
 
 import 'package:dashflix/models/media_chapter_model.dart';
+import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/route_manager.dart';
 
 class EpisodesDialog extends StatefulWidget {
+  final MediaDetailModel item;
   final List<MediaChapterModel> items; // 劇集數據
   final int currentIndex; // 當前集數索引
   final int pageSize; // 每頁展示的劇集數量, 預設 30
   final Function(int index)? didPressedAt;
 
   const EpisodesDialog(
+    this.item,
     this.items, {
     super.key,
     this.currentIndex = 0,
@@ -38,6 +43,10 @@ class EpisodesDialogState extends State<EpisodesDialog> {
     currentIndex = widget.currentIndex;
     pageIndex = (currentIndex / widget.pageSize).floor();
     pageSize = widget.pageSize;
+
+    print(widget.items.length);
+    print(widget.items.length);
+    print(widget.items.length);
   }
 
   @override
@@ -57,7 +66,12 @@ class EpisodesDialogState extends State<EpisodesDialog> {
           // 劇集名稱
           Container(
             padding: EdgeInsets.symmetric(horizontal: 18),
-            child: Text('The Missing Daughter', style: inter500_18),
+            child: Text(
+              widget.item.theater_name,
+              style: inter500_18,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
 
           // 分頁
@@ -179,6 +193,7 @@ class EpisodesDialogState extends State<EpisodesDialog> {
 
           return initCell(
             mediaIndex,
+            context,
             isViewed: mediaIndex < currentIndex,
             isLock: mediaIndex >= lockIndex,
           );
@@ -187,11 +202,19 @@ class EpisodesDialogState extends State<EpisodesDialog> {
     );
   }
 
-  Widget initCell(int index, {bool isViewed = false, bool isLock = false}) {
+  Widget initCell(
+    int index,
+    BuildContext context, {
+    bool isViewed = false,
+    bool isLock = false,
+  }) {
     return GestureDetector(
       onTap: () {
-        // 防呆: 點擊已看過的 或 未解鎖的
-        if (isViewed || isLock) return;
+        // 防呆: 點擊未解鎖的
+        if (isLock) {
+          Fluttertoast.showToast(msg: local(context).unlock_tip);
+          return;
+        }
 
         //
         setState(() {

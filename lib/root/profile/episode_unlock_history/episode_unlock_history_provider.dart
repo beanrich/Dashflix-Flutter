@@ -7,9 +7,6 @@ class EpisodeUnlockHistoryProvider extends ChangeNotifier {
   List<int> items = [];
 
   EpisodeUnlockHistoryProvider() {
-    for (var i = 0; i < 10; i++) {
-      items.add(i);
-    }
     loadData();
   }
 

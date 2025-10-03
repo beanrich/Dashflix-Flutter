@@ -4,12 +4,16 @@ import 'package:dashflix/models/collect_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/my_list/my_list_provider.dart';
 import 'package:dashflix/utils/colors.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/utils.dart';
+import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 //
 class MyListPage extends StatelessWidget {
@@ -40,18 +44,26 @@ class MyListPage extends StatelessWidget {
 
           // 數據列表
           Expanded(
-            child: ListView.separated(
-              padding: EdgeInsets.only(
-                top: 8,
-                left: 16,
-                right: 16,
-                bottom: MediaQuery.of(context).padding.bottom,
-              ),
-              separatorBuilder: (context, index) => 10.heightSpace(),
-              itemCount: getCount(watchProvider),
-              itemBuilder: (context, index) {
-                return initRow(readProvider, context, index);
-              },
+            child: SmartRefresher(
+              controller: readProvider.refreshController,
+              onRefresh: () => readProvider.onRefresh(),
+              onLoading: () => readProvider.onLoading(),
+              header: DigiplusRefreshHeader(),
+              child: watchProvider.items.isEmpty
+                  ? EmptyView()
+                  : ListView.separated(
+                      padding: EdgeInsets.only(
+                        top: 8,
+                        left: 16,
+                        right: 16,
+                        bottom: MediaQuery.of(context).padding.bottom,
+                      ),
+                      separatorBuilder: (context, index) => 10.heightSpace(),
+                      itemCount: getCount(watchProvider),
+                      itemBuilder: (context, index) {
+                        return initRow(readProvider, context, index);
+                      },
+                    ),
             ),
           ),
         ],
@@ -78,15 +90,14 @@ class MyListPage extends StatelessWidget {
     double itemWidth = (maxWidth - 2 * 16 - 2 * 12) / 3.0;
     double itemHeight = itemWidth * (124.0 / 88.0);
 
+    // 當 i 超過 items 數量時，添加空白 Cell
     for (var i = index; i < index + 3; i++) {
-      // 當 i 超過 items 數量時，添加空白 Cell
       widgets.add(
         i >= readProvider.items.length
             ? SizedBox(width: itemWidth, height: itemHeight)
             : initCell(
                 readProvider,
-                i,
-                readProvider.items[index],
+                readProvider.items[i],
                 itemWidth,
                 itemHeight,
               ),
@@ -101,13 +112,12 @@ class MyListPage extends StatelessWidget {
 
   Widget initCell(
     MyListProvider readProvider,
-    int index,
     CollectModel item,
     double itemWidth,
     double itemHeight,
   ) {
     return GestureDetector(
-      onTap: () => readProvider.didPressedAt(index),
+      onTap: () => readProvider.didPressedAt(item),
       child: Container(
         constraints: BoxConstraints(maxWidth: itemWidth),
         child: Column(
@@ -120,7 +130,7 @@ class MyListPage extends StatelessWidget {
               clipBehavior: Clip.hardEdge,
               child: Stack(
                 children: [
-                  MediaCover(item.cover_img),
+                  // MediaCover(item),
                   Positioned(
                     bottom: 0,
                     left: 0,

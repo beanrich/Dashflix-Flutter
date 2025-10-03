@@ -1,5 +1,5 @@
 import 'package:dashflix/models/api_update_model.dart';
-import 'package:dashflix/models/api_device_login_model.dart';
+import 'package:dashflix/models/login_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
 import 'package:dashflix/models/collect_model.dart';
 import 'package:dashflix/models/episode_model.dart';
@@ -7,6 +7,7 @@ import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/models/payment_history_model.dart';
+import 'package:dashflix/models/watch_advertisement_reward_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
@@ -35,6 +36,9 @@ class BasicModel {
   // 更新
   APIUpdateModel upgradeModel = APIUpdateModel();
 
+  // 視頻列表
+  List<MediaModel> mediaItems = [];
+
   // 視頻詳情
   MediaDetailModel mediaDetail = MediaDetailModel();
 
@@ -46,6 +50,9 @@ class BasicModel {
 
   // 收藏的視頻列表
   List<CollectModel> collectItems = [];
+
+  // 觀觀看廣告可解鎖的章節數
+  WatchAdvertisementRewardModel adRewardModel = WatchAdvertisementRewardModel();
 
   //
   BasicModel();
@@ -62,8 +69,8 @@ class BasicModel {
 
     var data = map['data'];
 
-    // if (needConvert) {
-    //   data = isMap ? toMap(map['data'], model) : toList(map['data'], model);
+    // if (isMap && model == null) {
+    //   dataMap = data;
     // }
 
     // 設備登錄、蘋果/谷歌/臉書登錄、登出、註銷帳號
@@ -79,6 +86,14 @@ class BasicModel {
     // 更新
     if (model == APIUpdateModel) {
       upgradeModel = APIUpdateModel.fromJson(data);
+    }
+
+    // 視頻列表
+    if (model == List<MediaModel>) {
+      var list = data['list'] ?? [];
+      for (var datum in list) {
+        mediaItems.add(MediaModel.fromJson(datum));
+      }
     }
 
     // 視頻詳情
@@ -108,47 +123,10 @@ class BasicModel {
         collectItems.add(CollectModel.fromJson(datum));
       }
     }
-  }
 
-  //
-  dynamic toMap(Map<String, dynamic> map, dynamic model) {
-    if (model == APIUpdateModel) {
-      // 版本更新
-      return APIUpdateModel.fromJson(map);
-    } else if (model == LoginModel) {
-      // 登錄
-      return LoginModel.fromJson(map);
-    } else if (model == UserProvider) {
-      // 獲取用戶訊息
-      return UserProvider.fromJson(map);
-    } else if (model == EpisodeModel) {
-      // 首頁劇集列表
-      List<EpisodeModel> items = [];
-      for (var datum in dataList) {
-        items.add(EpisodeModel.fromJson(datum));
-      }
-      return items;
-    } else if (model == TheaterDetailModel) {
-      // 劇集詳情
-      return TheaterDetailModel.fromJson(map);
-    } else if (model == NewsModel) {
-      // 劇集詳情
-      return NewsModel.fromJson(map);
-    } else if (model != null) {
-      Logger().e('發生例外，無法解析的數據模型: ${model.toString()}');
+    // 觀看廣告可解鎖的章節數
+    if (model == WatchAdvertisementRewardModel) {
+      adRewardModel = WatchAdvertisementRewardModel.fromJson(data);
     }
-  }
-
-  //
-  List<dynamic> toList(List<dynamic> data, dynamic model) {
-    List<dynamic> items = [];
-
-    for (var datum in data) {
-      if (model == BonusAcquisitionHistoryModel) {
-        items.add(BonusAcquisitionHistoryModel.fromJson(datum));
-      }
-    }
-
-    return items;
   }
 }

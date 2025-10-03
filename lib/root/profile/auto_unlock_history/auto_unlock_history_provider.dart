@@ -1,15 +1,14 @@
 import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/collect_model.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class AutoUnlockHistoryProvider extends ChangeNotifier {
   final RefreshController refreshController = RefreshController();
-  List<int> items = [];
+  List<CollectModel> items = [];
 
   AutoUnlockHistoryProvider() {
-    for (var i = 0; i < 10; i++) {
-      items.add(i);
-    }
+    onRefresh();
   }
 
   // 下拉刷新

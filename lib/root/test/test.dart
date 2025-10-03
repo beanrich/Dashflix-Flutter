@@ -34,6 +34,7 @@ class TestPage extends StatelessWidget {
           initCell('googleLogin', testGoogleLogin),
           initCell('loadUserInformation', api.loadUserInformation),
           initCell('showLoading', showLoading),
+          initCell('loadAnnouncement', loadAnnouncement),
           // initCell('版本升級判斷', didPressedVersion),
           // initCell('判斷本地語言', checkLocalLanguage),
           // initCell('Facebook Login', didPressedFacebookLogin),
@@ -374,5 +375,11 @@ class TestPage extends StatelessWidget {
       timer.cancel();
       SmartDialog.dismiss();
     });
+  }
+
+  //
+  void loadAnnouncement() {
+    // api.loadAnnouncement();
+    api.loadActivityInfo();
   }
 }

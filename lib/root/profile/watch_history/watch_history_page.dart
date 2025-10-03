@@ -152,8 +152,6 @@ class WatchHistoryPage extends StatelessWidget {
     BuildContext context,
     WatchHistoryModel item,
   ) {
-    // WatchHistoryModel item = readProvider.items[index];
-
     return GestureDetector(
       onTap: () => readProvider.didPressedItem(item),
       child: Container(
@@ -189,7 +187,7 @@ class WatchHistoryPage extends StatelessWidget {
                         ),
                         4.heightSpace(),
                         Text(
-                          'EP.${item.progress} / EP.${item.last_chapter}',
+                          'EP.${item.recent_chapter_id} / EP.${item.last_chapter}',
                           style: inter400_12_50,
                         ),
                       ],

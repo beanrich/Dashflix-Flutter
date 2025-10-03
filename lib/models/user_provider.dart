@@ -27,10 +27,20 @@ class UserProvider extends ChangeNotifier {
   int limit_ad_count = 0;
   int link_theater_id = 0;
   int unReadMessageNums = 0;
+
+  // 用戶類型:
+  // 0: 無
+  // 1. 特殊通行證
+  // 2. 周訂閱特權
+  // 3. 年訂閱特權
+  // 4. 月訂閱特權
+  // 5. 一天特權
+  // 6. 三天特權
   int user_type = 0;
-  int is_subscription = 0;
-  int user_svip_expire_time = 0;
-  int subscription_end_time = 0;
+
+  int is_subscription = 0; // 是否為訂閱中 0: 否 1: 是
+  int user_svip_expire_time = 0; // 到期日
+  int subscription_end_time = 0; // 棄用
   String create_time = '';
   int bonusExpireDays = 0;
   int expiringBonusCount = 0;
@@ -157,6 +167,9 @@ class UserProvider extends ChangeNotifier {
     print('更新用戶訊息');
     print('uid = $uid');
     print('nickname = $nickname');
+    print('is_subscription = $is_subscription');
+    print('user_type = $user_type');
+    print('user_svip_expire_time = $user_svip_expire_time');
 
     notifyListeners();
   }

@@ -1,16 +1,18 @@
+import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/widgets/alert_text.dart';
 import 'package:flutter/material.dart';
 
 // 劇集封面圖
 class MediaCover extends StatelessWidget {
-  final String url;
+  final MediaModel item;
   final bool isHot;
   final bool isNew;
   final BoxFit fit;
 
   const MediaCover(
-    this.url, {
+    this.item, {
     super.key,
     this.isHot = false,
     this.isNew = false,
@@ -29,8 +31,8 @@ class MediaCover extends StatelessWidget {
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
               clipBehavior: Clip.hardEdge,
               child: DigiplusNetworkImage(
-                url.isNotEmpty
-                    ? url
+                item.cover_img.isNotEmpty
+                    ? item.cover_img
                     : 'https://lumiere-a.akamaihd.net/v1/images/hoppers-teaserposter-ph_33738603.jpeg',
                 fit: fit,
               ),
@@ -64,7 +66,7 @@ class MediaCover extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Icon(Icons.arrow_right_rounded, color: Colors.white, size: 18),
-                Text('210.9k', style: inter500_10),
+                AlertText('观影次数', style: inter500_10),
               ],
             ),
           ),

@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:dashflix/models/user_provider.dart';
+import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/home/home_channel.dart';
 import 'package:dashflix/root/home/home_channel_provider.dart';
 import 'package:dashflix/root/home/home_provider.dart';
@@ -57,8 +59,12 @@ class HomePage extends StatelessWidget {
               ],
             ),
 
-            // 底部提示框: 最近看過的劇集
-            if (watchProvider.isDisplayWatchedView)
+            // 底部提示框: 最近看過的劇集( 非訪客才展示 )
+            // if (!userWatchProvider(context).isVisitor &&
+            //     watchProvider.isDisplayWatchedView &&
+            //     watchProvider.watchedHistory.isNotEmpty)
+            if (watchProvider.isDisplayWatchedView &&
+                watchProvider.watchedHistory.isNotEmpty)
               Positioned(
                 bottom: 8,
                 left: 0,
@@ -169,6 +175,8 @@ class HomePage extends StatelessWidget {
 
   // 底部提示框: 最近看過的劇集
   Widget initWatchedView(HomeProvider readProvider, BuildContext context) {
+    WatchHistoryModel item = readProvider.watchedHistory.first;
+
     return Center(
       child: Stack(
         children: [
@@ -195,9 +203,7 @@ class HomePage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   clipBehavior: Clip.hardEdge,
-                  child: DigiplusNetworkImage(
-                    'https://deslivresdeslivres.wordpress.com/wp-content/uploads/2016/02/zootopia.jpg',
-                  ),
+                  child: DigiplusNetworkImage(item.cover_img),
                 ),
                 12.widthSpace(),
                 Expanded(
@@ -205,13 +211,16 @@ class HomePage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Don’t Mess with the CEO’x Wife',
+                        item.theater_name,
                         style: inter600_12,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                       ),
                       5.heightSpace(),
-                      Text('EP 6/50', style: inter300_12),
+                      Text(
+                        'EP ${item.recent_chapter_id}/${item.last_chapter}',
+                        style: inter300_12,
+                      ),
                       Spacer(),
                       Container(
                         width: double.infinity,
@@ -245,7 +254,7 @@ class HomePage extends StatelessWidget {
                       height: 23,
                       text: local(context).go_on,
                       textStyle: inter500_12,
-                      onTap: () => readProvider.didPressedMedia(),
+                      onTap: () => readProvider.didPressedWatchHistory(item),
                     ),
                   ],
                 ),

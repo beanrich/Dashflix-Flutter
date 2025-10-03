@@ -1,3 +1,4 @@
+import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
@@ -107,7 +108,7 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
             SizedBox(
               width: 108,
               height: 143,
-              child: MediaCover('', isHot: true),
+              child: MediaCover(MediaModel(), isHot: true),
             ),
             16.widthSpace(),
 
@@ -148,7 +149,10 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AspectRatio(aspectRatio: 108.0 / 143.0, child: MediaCover('')),
+          AspectRatio(
+            aspectRatio: 108.0 / 143.0,
+            child: MediaCover(MediaModel()),
+          ),
           8.heightSpace(),
           Text(
             'My Ex Begs me to love him again',

@@ -57,7 +57,7 @@ class UpgradeDialog extends StatelessWidget {
                 Positioned(
                   left: 16,
                   child: DigiplusGradientText(
-                    local(context).upgrade_tip1,
+                    local(context).upgrade_tip1('\n'),
                     style: TextStyle(
                       fontWeight: w800,
                       fontSize: 28,

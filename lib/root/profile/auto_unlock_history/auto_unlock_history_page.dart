@@ -1,3 +1,4 @@
+import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/auto_unlock_history/auto_unlock_history_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
@@ -7,6 +8,7 @@ import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
+import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -29,9 +31,7 @@ class AutoUnlockHistoryPage extends StatelessWidget {
           Column(
             children: [
               DigiplusNavigationBar.push(local(context).auto_unlock_history),
-              Expanded(
-                child: initListView(readProvider, watchProvider, context),
-              ),
+              Expanded(child: initList(readProvider, watchProvider, context)),
             ],
           ),
         ],
@@ -40,7 +40,7 @@ class AutoUnlockHistoryPage extends StatelessWidget {
   }
 
   //
-  Widget initListView(
+  Widget initList(
     AutoUnlockHistoryProvider readProvider,
     AutoUnlockHistoryProvider watchProvider,
     BuildContext context,
@@ -50,18 +50,20 @@ class AutoUnlockHistoryPage extends StatelessWidget {
       onLoading: readProvider.onLoading,
       header: DigiplusRefreshHeader(),
       controller: readProvider.refreshController,
-      child: ListView.separated(
-        padding: EdgeInsets.only(
-          left: 16,
-          right: 16,
-          bottom: MediaQuery.of(context).padding.bottom,
-        ),
-        separatorBuilder: (context, index) => 16.heightSpace(),
-        itemCount: watchProvider.items.length,
-        itemBuilder: (context, index) {
-          return initCell(readProvider, index);
-        },
-      ),
+      child: watchProvider.items.isEmpty
+          ? EmptyView()
+          : ListView.separated(
+              padding: EdgeInsets.only(
+                left: 16,
+                right: 16,
+                bottom: MediaQuery.of(context).padding.bottom,
+              ),
+              separatorBuilder: (context, index) => 16.heightSpace(),
+              itemCount: watchProvider.items.length,
+              itemBuilder: (context, index) {
+                return initCell(readProvider, index);
+              },
+            ),
     );
   }
 
@@ -76,7 +78,7 @@ class AutoUnlockHistoryPage extends StatelessWidget {
         ),
         child: Row(
           children: [
-            SizedBox(width: 108, height: 143, child: MediaCover('')),
+            SizedBox(width: 108, height: 143, child: MediaCover(MediaModel())),
             8.widthSpace(),
             Expanded(
               child: Column(

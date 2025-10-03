@@ -170,6 +170,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get store_tip4 => '要更改计划，请先在 Google Play 中取消您当前的订阅。';
 
   @override
+  String get store_tip5 => '要更改计划，请先在 Apple Store 中取消您当前的订阅。';
+
+  @override
   String get weekly_pass => '周票';
 
   @override
@@ -188,7 +191,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get congratulations => '恭喜!';
 
   @override
-  String get subscription_success_tip => '您已成功购买月票。\n\n续订日期为';
+  String subscription_success_tip(String name) {
+    return '您已成功购买$name。\n\n续订日期为';
+  }
 
   @override
   String get confirm => '确认';
@@ -242,7 +247,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quit => '离开';
 
   @override
-  String get upgrade_tip1 => '有新版本\n可用';
+  String upgrade_tip1(String split) {
+    return '有新版本$split可用';
+  }
 
   @override
   String get upgrade_tip2 => '您的 Dashflix 是最新版本';
@@ -294,6 +301,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get just => '刚刚';
+
+  @override
+  String get update_now => '立即更新';
+
+  @override
+  String get unlock_tip => '中间的故事很精彩，千万不要错过！';
+
+  @override
+  String get one_day_pass => '1天订阅';
+
+  @override
+  String get dashflix_pass => '特殊通行证';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -462,6 +481,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get store_tip4 => '要更改计划，请先在 Google Play 中取消您当前的订阅。';
 
   @override
+  String get store_tip5 => '要更改计划，请先在 Apple Store 中取消您当前的订阅。';
+
+  @override
   String get weekly_pass => '周票';
 
   @override
@@ -480,7 +502,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get congratulations => '恭喜!';
 
   @override
-  String get subscription_success_tip => '您已成功购买月票。\n\n续订日期为';
+  String subscription_success_tip(String name) {
+    return '您已成功购买$name。\n\n续订日期为';
+  }
 
   @override
   String get confirm => '确认';
@@ -534,7 +558,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get quit => '离开';
 
   @override
-  String get upgrade_tip1 => '有新版本\n可用';
+  String upgrade_tip1(String split) {
+    return '有新版本$split可用';
+  }
 
   @override
   String get upgrade_tip2 => '您的 Dashflix 是最新版本';
@@ -586,6 +612,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get just => '刚刚';
+
+  @override
+  String get update_now => '立即更新';
+
+  @override
+  String get unlock_tip => '中间的故事很精彩，千万不要错过！';
+
+  @override
+  String get one_day_pass => '1天订阅';
+
+  @override
+  String get dashflix_pass => '特殊通行证';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -754,6 +792,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get store_tip4 => '要更改計劃，請先在 Google Play 中取消您當前的訂閱。';
 
   @override
+  String get store_tip5 => '要更改計劃，請先在 Apple Store 中取消您當前的訂閱。';
+
+  @override
   String get weekly_pass => '週票';
 
   @override
@@ -772,7 +813,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get congratulations => '恭喜!';
 
   @override
-  String get subscription_success_tip => '您已成功購買月票。\n\n續訂日期為';
+  String subscription_success_tip(String name) {
+    return '您已成功購買$name。\n\n續訂日期為';
+  }
 
   @override
   String get confirm => '確認';
@@ -826,7 +869,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get quit => '離開';
 
   @override
-  String get upgrade_tip1 => '有新版本\n可用';
+  String upgrade_tip1(String split) {
+    return '有新版本$split可用';
+  }
 
   @override
   String get upgrade_tip2 => '您的 Dashflix 是最新版本';
@@ -878,4 +923,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get just => '剛剛';
+
+  @override
+  String get update_now => '立即更新';
+
+  @override
+  String get unlock_tip => '中間的故事很精彩，千萬不要錯過！';
+
+  @override
+  String get one_day_pass => '1天訂閱';
+
+  @override
+  String get dashflix_pass => '特殊通行證';
 }

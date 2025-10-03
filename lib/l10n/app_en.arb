@@ -125,6 +125,8 @@
     "@store_tip3": {},
     "store_tip4": "To change plans, cancel your current subscription in the Google Play first.",
     "@store_tip4": {},
+    "store_tip5": "To change plans, cancel your current subscription in the Apple Store first.",
+    "@store_tip5": {},
     "weekly_pass": "Weekly Pass",
     "@weekly_pass": {},
     "monthly_pass": "Monthly Pass",
@@ -137,8 +139,14 @@
     "@information": {},
     "congratulations": "Congratulations!",
     "@congratulations": {},
-    "subscription_success_tip": "You successfully purchased the MONTHLY PASS.\n\nThe renewal date will be on",
-    "@subscription_success_tip": {},
+    "subscription_success_tip": "You successfully purchased the {name}.\n\nThe renewal date will be on",
+    "@subscription_success_tip": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
     "confirm": "Confirm",
     "@confirm": {},
     "episodes": "Episodes",
@@ -190,8 +198,14 @@
     "@submit": {},
     "quit": "Quit",
     "@quit": {},
-    "upgrade_tip1": "New Version\nAvailable",
-    "@upgrade_tip1": {},
+    "upgrade_tip1": "New Version{split}Available",
+    "@upgrade_tip1": {
+        "placeholders": {
+            "split": {
+                "type": "String"
+            }
+        }
+    },
     "upgrade_tip2": "Your Dashflix is the latest version",
     "@upgrade_tip2": {},
     "upgrade_now": "Update Now",
@@ -225,5 +239,13 @@
     "clear_cache": "Clear Cache",
     "@clear_cache": {},
     "just": "Just",
-    "@just": {}
+    "@just": {},
+    "update_now": "Update Now",
+    "@update_now": {},
+    "unlock_tip": "The in-between stories are fascinating. Don't miss them!",
+    "@unlock_tip": {},
+    "one_day_pass": "1 DAY PASS",
+    "@one_day_pass": {},
+    "dashflix_pass": "DASHFLIX PASS",
+    "@dashflix_pass": {}
 }

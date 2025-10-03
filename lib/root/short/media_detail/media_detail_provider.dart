@@ -4,57 +4,70 @@ import 'dart:math';
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/models/media_chapter_model.dart';
 import 'package:dashflix/models/media_detail_model.dart';
+import 'package:dashflix/models/user_provider.dart';
+import 'package:dashflix/root/short/dialog/episodes_dialog.dart';
 import 'package:dashflix/root/short/dialog/media_detail_dialog.dart';
+import 'package:dashflix/root/short/dialog/unlock_chapter_dialog.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
+import 'package:dashflix/root/store/store_page.dart';
+import 'package:dashflix/root/store/store_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
+import 'package:get/get.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
 
 class MediaDetailProvider extends ChangeNotifier {
-  int theaterId = 0;
+  int theaterId = 0; // 影集 ID
 
-  // 數據相關
-  // List<int> items = [];
-  // String mediaUrl = '';
+  //
+  PageController pageController = PageController();
+  late SharedPreferences prefs;
+  BuildContext? context;
+
   // 視頻詳情
   MediaDetailModel item = MediaDetailModel();
+
   // 視頻章節
   List<MediaChapterModel> get chapters => item.chapter_list;
   MediaChapterModel get currentChapter => item.chapter_list[currentIndex];
-  // bool isCollect = false;
+  int currentIndex = 0; // 章節索引
 
   // 動畫相關
-  // late Animation<double> visAnimation;
-  // late AnimationController visController;
+  late Animation<double> visAnimation;
+  late AnimationController visController;
   Timer? timer;
 
   // 播放器相關
   bool didInitPlayer = false; // 是否已初始化播放器
   late VideoPlayerController? videoPlayerController;
   bool isDisposed = false;
+  bool isLoading = true; // 是否加載中
 
   // 是否暫停播放
   bool get isPause => didInitPlayer
       ? !(videoPlayerController?.value.isPlaying ?? false)
       : false;
-  var random = Random();
 
-  // 頁面索引
-  int currentIndex = 0;
+  // 是否勾選: 自動解鎖下一集
+  bool isAutoUnlockNextChapter = true;
+  String isAutoUnlockNextChapterKey(int id) =>
+      'KEY_AUTO_UNLOCK_NEXT_CHAPTER_$id';
+  int watchAdUnlockCount = 0; // 觀看廣告可解鎖的章節數, 不同劇集有不同設置
 
-  //
-  MediaDetailProvider({int? theaterId}) {
-    theaterId = 1020;
-    if (theaterId != null) {
-      this.theaterId = theaterId;
-      loadData(theaterId);
-    } else {
-      item = MediaDetailModel();
+  bool isDragProgressBar = false; // 正在拖動進度條
 
-      var chapter = MediaChapterModel();
-      chapter.video_hls_url =
-          'https://cdn-aws9.spicychiliti.com/hls/od/1100/1/1.m3u8?Expires=1758895602&Signature=R6oJtb2j2oALUH21~-pqQazz33dJvCkbJYWuesdVLfQ-9Z-96HLgc3kwqvxkJHkZzBVnejsCRBJZq701pa5j2OJfSHpvaJbW1jHEtayRQaeP040ka6oXBLgu7ih34YNnn-JPtUrPg5K-QhApPt0TukI7lu2yCa2qdcnEJ-n9xo1reTE8Gwl1T5TPRZWYRy9sSGtfxCQ4FZj~CmN2ja2p90-cv7qWGwudkT0NoOPI0Ft1cmpFdjWPdm1IiXhlt0PxSXKZb4o13okwexp0Zo~DBX5aRZOW2bE4fOwh9wHnNka-6BJvaKU~fcr5BDjyxsBdy031nZAJ7bS9Mir9g4AyZg__&Key-Pair-Id=K38WH8GB1IPOGO';
-      item.chapter_list.add(chapter);
-    }
+  // theaterId: 影集 ID
+  // initialIndex: 加載完成後要播放的章節索引
+  MediaDetailProvider({int theaterId = 1041, int initialIndex = 0}) {
+    this.theaterId = theaterId;
+
+    // 本地加載: 是否自動解鎖下一集
+    loadLocal(theaterId);
+
+    // 獲取: 視頻詳情
+    loadData(theaterId, max(0, initialIndex - 1));
   }
 
   @override
@@ -66,20 +79,165 @@ class MediaDetailProvider extends ChangeNotifier {
     super.dispose();
   }
 
+  // 本地加載: 是否自動解鎖下一集
+  void loadLocal(int id) async {
+    prefs = await SharedPreferences.getInstance();
+
+    // 預設自動解鎖下一個章節
+    String key = isAutoUnlockNextChapterKey(id);
+    isAutoUnlockNextChapter = prefs.getBool(key) ?? true;
+  }
+
+  // 設置 BuildContext
+  void setBuildContext(BuildContext context) {
+    if (this.context == null || this.context != context) {
+      this.context = context;
+    }
+  }
+
+  @EliteAnnotation('動畫相關 開始')
+  // 初始化: 動畫( 由 MediaDetailPage 調用 )
+  void initAnimation(MediaDetailPageState state) {
+    visController = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: state,
+    );
+    visAnimation = Tween<double>(begin: 1, end: 0).animate(visController)
+      ..addListener(listenerAnimation);
+  }
+
+  // 自動控制隱藏或展示控制層
+  void autoControl() {
+    print('autoControl');
+    visController.value >= 1.0 ? showControl() : hideControl();
+  }
+
+  // 延遲 N 秒後隱藏
+  void autoHideControl({int seconds = 3}) {
+    print('autoHideControl');
+    timer?.cancel();
+    timer = Timer.periodic(Duration(seconds: seconds), (_) {
+      timer?.cancel();
+      hideControl();
+    });
+  }
+
+  // 取消自動隱藏控制層
+  void stopAutoHideControl() {
+    print('stopAutoHideControl');
+    timer?.cancel();
+  }
+
+  // 展示控制層
+  void showControl() {
+    print('showControl');
+    visController.reverse();
+    autoHideControl();
+  }
+
+  // 隱藏控制層
+  void hideControl() {
+    print('hideControl');
+    timer?.cancel();
+    visController.forward();
+  }
+
+  //
+  void listenerAnimation() {
+    notifyListeners();
+  }
+
+  // 點擊: 返回回按鈕
+  void didPressedBack() {
+    visController.value >= 1.0 ? showControl() : Get.back();
+  }
+
+  // 點擊: 控制層(任意位置)
+  void didPressedControlView(BuildContext context) {
+    // 1. 播放器尚未初始化
+    // 2. 未解鎖的章節
+    // 3. 視頻暫停播放 => 繼續播放
+    // 4. 控制層未展示中 => 展示控制層
+    // 5. 控制層展示中 => 暫停視頻
+    // 6. 隱藏控制層
+
+    //
+    print(currentChapter.is_unlock);
+    print(currentChapter.is_ad_unlock);
+
+    //
+    if (!didInitPlayer) {
+      print('1. 播放器尚未初始化');
+      autoControl();
+    } else if (currentChapter.is_unlock != true &&
+        currentChapter.is_ad_unlock) {
+      print('2. 未解鎖的章節');
+      showUnlockDialog(context);
+    } else if (isPause) {
+      print('3. 視頻暫停播放 => 繼續播放');
+      didPressedPlay();
+      autoHideControl();
+    } else if (visController.isForwardOrCompleted) {
+      print('4. 控制層未展示中 => 展示控制層');
+      showControl();
+    } else if (visController.value == 0.0) {
+      print('5. 控制層展示中 => 暫停視頻');
+      didPressedPause();
+    } else {
+      print('6. 隱藏控制層');
+      hideControl();
+    }
+  }
+
+  // 點擊: 劇集列表
+  void didPressedList(BuildContext context) {
+    // 防呆: 控制層在隱藏狀態下被點擊
+    if (visController.value >= 1.0) {
+      showControl();
+      return;
+    }
+
+    // 正常流程
+    stopAutoHideControl();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return EpisodesDialog(
+          item,
+          chapters,
+          currentIndex: currentIndex,
+          didPressedAt: (index) {
+            didChangedPage(index, context);
+          },
+        );
+      },
+    ).then((_) {
+      autoHideControl();
+    });
+  }
+
   // 獲取: 視頻詳情
-  void loadData(int theaterId) async {
-    // theater/theaterDetailNew
+  void loadData(int theaterId, int initialIndex) async {
     SmartDialog.showLoading();
+
+    // 獲取: 視頻詳情
     item = await api.loadMediaDetail(theaterId.toString());
+
+    // 獲取: 觀看廣告可解鎖的章節數
+    watchAdUnlockCount = await api.loadWatchAdUnlockCount(theaterId);
     SmartDialog.dismiss();
     notifyListeners();
 
-    initMediaPlayer();
+    // 跳轉到指定章節
+    pageController.jumpToPage(initialIndex);
+    didChangedPage(initialIndex, context!);
   }
 
   // 初始化: 播放器
+  @EliteAnnotation('播放器相關')
   void initMediaPlayer() {
-    return;
     print('初始化播放器: 開始');
 
     // 釋放 VideoPlayerController
@@ -87,8 +245,8 @@ class MediaDetailProvider extends ChangeNotifier {
       releaseVideoController();
     }
 
-    // 初始化 VideoPlayerController\
-    String url = item.chapter_list.first.video_hls_url;
+    // 初始化 VideoPlayerController
+    String url = item.chapter_list[currentIndex].video_hls_url;
     print('即將播放: $url');
     Uri uri = Uri.parse(url);
     videoPlayerController = VideoPlayerController.networkUrl(uri)
@@ -102,14 +260,6 @@ class MediaDetailProvider extends ChangeNotifier {
         // 通知更新，用於展示第一禎
         notifyListeners();
 
-        // 新增: 觀影紀錄
-        // api.addWatchRecord(
-        //   chapterID: '1',
-        //   theaterID: theaterId.toString(),
-        //   duration: '100',
-        //   sourceType: '1',
-        // );
-
         //
         videoPlayerController?.play();
         videoPlayerController?.setLooping(true);
@@ -118,12 +268,24 @@ class MediaDetailProvider extends ChangeNotifier {
         //
         print('初始化播放器: 完畢');
         notifyListeners();
+        autoHideControl();
       });
   }
 
   // 釋放 VideoPlayerController
   void releaseVideoController() {
     if (!didInitPlayer) return;
+
+    // 新增: 觀影紀錄
+    if (videoPlayerController != null) {
+      api.addWatchRecord(
+        chapterID: currentChapter.chapter_id,
+        theaterID: currentChapter.theater_id,
+        duration: videoPlayerController!.value.position.inSeconds,
+        sourceType: '1',
+      );
+    }
+
     videoPlayerController?.pause();
     videoPlayerController?.removeListener(listenVideoPlayerController);
     videoPlayerController?.dispose();
@@ -149,23 +311,133 @@ class MediaDetailProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  //
-  // void listenerAnimation() {
-  //   notifyListeners();
-  // }
-
+  @EliteAnnotation('點擊事件、操作行為')
   // 已換頁
-  void didChangedPage(int value) {
-    currentIndex = value;
+  void didChangedPage(int index, BuildContext context) {
+    print('didChangedPage $index');
+
+    // 展示控制層
+    showControl();
+
+    // 更新索引
+    currentIndex = index;
     notifyListeners();
 
-    // 重置播放進度
+    //
     releaseVideoController();
-    initMediaPlayer();
+
+    // 免費觀看
+    if (currentChapter.is_unlock && !currentChapter.is_ad_unlock) {
+      print('開始播放');
+      initMediaPlayer();
+      return;
+    }
+
+    print(currentChapter.is_unlock);
+    print(currentChapter.is_ad_unlock);
+    print('付費解鎖？');
+
+    // 付費或解鎖觀看
+    showUnlockDialog(context);
   }
 
+  // 顯示: 解鎖彈窗
+  void showUnlockDialog(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return StatefulBuilder(
+          builder: (BuildContext context, setState) {
+            return UnlockChapterDialog(
+              currentChapter,
+              index: currentIndex + 1,
+              isAutoUnlockNextChapter: isAutoUnlockNextChapter,
+              watchAdUnlockCount: watchAdUnlockCount,
+              didPressedUnlock: () => didPressedUnlockChapter(context),
+              didPressedWatchAd: () => didPressedWatchAd(),
+              didChancedAutoUnlockStatus: (isSelected) {
+                didChancedAutoUnlockStatus(isSelected);
+                setState(() {});
+              },
+            );
+          },
+        );
+      },
+    ).then((_) {
+      showControl();
+      autoHideControl();
+    });
+  }
+
+  // 點擊: 解鎖章節
+  void didPressedUnlockChapter(BuildContext context) async {
+    var readUserProvider = context.read<UserProvider>();
+
+    // 持有的 Bonus 是否可用於解鎖該章節
+    // 是: 調用接口進行扣款
+    // 否: 跳轉到充值頁
+    if (readUserProvider.bonus >= item.price) {
+      await api.doPaymentUnlockChapter(
+        chapter_id: currentChapter.chapter_id,
+        theater_id: currentChapter.theater_id,
+      );
+
+      silentDoCollect(); // 靜默執行: 收藏劇集
+      print('未完待續');
+    } else {
+      Get.to(
+        ChangeNotifierProvider(
+          create: (context) => StoreProvider(showBack: true),
+          child: StorePage(),
+        ),
+      );
+    }
+  }
+
+  // 點擊: 觀看廣告解鎖
+  void didPressedWatchAd() async {
+    print('didPressedWatchAd');
+
+    var isSuccessed = await api.doWatchAdUnlockChapter(
+      chapter_id: currentChapter.chapter_id,
+      theater_id: currentChapter.theater_id,
+    );
+
+    //
+    if (isSuccessed) {
+      item.chapter_list[currentIndex].is_unlock = false;
+      silentDoCollect(); // 靜默執行: 收藏劇集
+      initMediaPlayer();
+    } else {}
+  }
+
+  // 靜默執行: 收藏劇集
+  void silentDoCollect() {
+    api.doCollect(
+      true, // 收藏
+      theater_id: currentChapter.theater_id,
+      chapter_id: currentChapter.chapter_id,
+      auto_unlock: isAutoUnlockNextChapter,
+    );
+  }
+
+  // 已改變: 自動解鎖下一級的狀態
+  void didChancedAutoUnlockStatus(bool isSelected) {
+    isAutoUnlockNextChapter = !isAutoUnlockNextChapter;
+
+    // 用戶設置跟隨影集
+    prefs.setBool(
+      isAutoUnlockNextChapterKey(theaterId),
+      isAutoUnlockNextChapter,
+    );
+  }
+
+  @EliteAnnotation('進度條行為相關 開始')
   // 已開始拖動進度條
   void didStartDrag() {
+    isDragProgressBar = true;
     videoPlayerController?.pause();
   }
 
@@ -173,45 +445,49 @@ class MediaDetailProvider extends ChangeNotifier {
   void didFinishedDrag(int seconds) {
     var duration = Duration(seconds: seconds);
     videoPlayerController?.seekTo(duration).then((_) {
+      isDragProgressBar = false;
       videoPlayerController?.play();
     });
   }
 
-  //
+  // 點擊暫停
   void didPressedPause() {
     videoPlayerController?.pause();
   }
 
-  //
+  // 點擊播放
   void didPressedPlay() {
     videoPlayerController?.play();
   }
 
+  @EliteAnnotation('右側、下方操作項相關')
   // 點擊: 收藏/取消收藏
   void didPressedCollect() async {
-    //
+    // 防呆: 控制層未展示
+    if (visController.value >= 1.0) return;
 
+    //
+    bool isCollected = item.is_collect == 1;
+
+    //
     SmartDialog.showLoading();
     await api.doCollect(
-      item.is_collect == 0,
-      chapter_id: '1',
-      theater_id: '10001',
-      auto_unlock: 'true',
+      !isCollected,
+      theater_id: theaterId,
+      chapter_id: currentChapter.chapter_id,
+      auto_unlock: isAutoUnlockNextChapter,
     );
     SmartDialog.dismiss();
 
     //
-    item.is_collect = 1;
+    item.is_collect = isCollected ? 0 : 1;
     notifyListeners();
   }
 
   // 點擊: 影集訊息
   void didPressedDetail(BuildContext context) {
     // 防呆: 控制層在隱藏狀態下被點擊
-    // if (visController.value >= 1.0) {
-    //   showControl();
-    //   return;
-    // }
+    if (visController.value <= 0) return;
 
     videoPlayerController?.pause();
 
@@ -231,4 +507,9 @@ class MediaDetailProvider extends ChangeNotifier {
       videoPlayerController?.play();
     });
   }
+}
+
+class EliteAnnotation {
+  final String message;
+  const EliteAnnotation(this.message);
 }

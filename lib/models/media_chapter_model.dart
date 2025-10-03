@@ -8,8 +8,8 @@ class MediaChapterModel {
   int like_amount = 0;
   int is_vip = 0;
   String video_hls_url = '';
-  int is_unlock = 0;
-  int is_ad_unlock = 0;
+  bool is_unlock = false;
+  bool is_ad_unlock = false;
   int subscription_price = 0;
   int special_discount_type = 0;
   int special_discount_price = 0;
@@ -26,8 +26,8 @@ class MediaChapterModel {
     like_amount = map['like_amount'] ?? 0;
     is_vip = map['is_vip'] ?? 0;
     video_hls_url = map['video_hls_url'] ?? '';
-    is_unlock = map['is_unlock'] ?? 0;
-    is_ad_unlock = map['is_ad_unlock'] ?? 0;
+    is_unlock = (map['is_unlock'] ?? 0) == 1;
+    is_ad_unlock = (map['is_ad_unlock'] ?? 0) == 1;
     subscription_price = map['subscription_price'] ?? 0;
     special_discount_type = map['special_discount_type'] ?? 0;
     special_discount_price = map['special_discount_price'] ?? 0;

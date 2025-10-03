@@ -1,61 +1,29 @@
+import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
+import 'package:dashflix/root/home/search/search_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/widgets/alert_text.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class SearchPage extends StatefulWidget {
+class SearchPage extends StatelessWidget {
   const SearchPage({super.key});
 
   @override
-  SearchPageState createState() => SearchPageState();
-}
-
-class SearchPageState extends State<SearchPage> {
-  var textController = TextEditingController();
-  var refreshController = RefreshController();
-
-  @override
-  void initState() {
-    super.initState();
-
-    // controller.text = '222';
-
-    textController.addListener(() {
-      // textController.
-    });
-
-    // textController.is
-  }
-
-  // 下拉刷新
-  void onRefresh() {
-    print('onRefresh');
-    endRefresh();
-  }
-
-  // 上拉加載
-  void onLoading() {
-    print('onLoading');
-    endRefresh();
-  }
-
-  // 結束刷新
-  void endRefresh() {
-    if (refreshController.isRefresh) refreshController.refreshCompleted();
-    if (refreshController.isLoading) refreshController.loadComplete();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    SearchProvider readProvider = context.read<SearchProvider>();
+    SearchProvider watchProvider = context.watch<SearchProvider>();
+
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: Stack(
@@ -68,25 +36,21 @@ class SearchPageState extends State<SearchPage> {
               MediaQuery.of(context).padding.top.heightSpace(),
 
               // 搜索條
-              initSearchBar(),
+              initSearchBar(readProvider, context),
 
               // 結果列表
               Expanded(
                 child: SmartRefresher(
-                  controller: refreshController,
-                  onRefresh: endRefresh,
-                  onLoading: onLoading,
+                  controller: readProvider.refreshController,
+                  onRefresh: () => readProvider.onRefresh(),
+                  onLoading: () => readProvider.onLoading(),
                   header: DigiplusRefreshHeader(),
                   child: ListView.separated(
                     padding: EdgeInsets.all(16),
                     separatorBuilder: (context, index) => 16.heightSpace(),
-                    itemCount: 3,
+                    itemCount: watchProvider.items.length,
                     itemBuilder: (context, index) {
-                      return index == 0
-                          ? initCell(index)
-                          : index == 1
-                          ? initCell(index, isHot: true)
-                          : initCell(index, isNow: true);
+                      return initCell(readProvider, readProvider.items[index]);
                     },
                   ),
                 ),
@@ -102,7 +66,7 @@ class SearchPageState extends State<SearchPage> {
   }
 
   // 頂部: 搜索條
-  Widget initSearchBar() {
+  Widget initSearchBar(SearchProvider readProvider, BuildContext context) {
     return Container(
       height: 48,
       padding: EdgeInsets.symmetric(horizontal: 12),
@@ -130,7 +94,7 @@ class SearchPageState extends State<SearchPage> {
                 children: [
                   Expanded(
                     child: TextField(
-                      controller: textController,
+                      controller: readProvider.textController,
                       style: inter400_16,
                       decoration: InputDecoration(
                         hintText: local(context).search_tip,
@@ -138,13 +102,14 @@ class SearchPageState extends State<SearchPage> {
                         border: InputBorder.none,
                       ),
                       onChanged: (value) {
-                        setState(() {});
+                        // setState(() {});
+                        print(200);
                       },
                     ),
                   ),
 
                   //
-                  textController.text.isEmpty
+                  readProvider.textController.text.isEmpty
                       ? GestureDetector(
                           onTap: didPressedSearch,
                           child: Icon(
@@ -155,8 +120,9 @@ class SearchPageState extends State<SearchPage> {
                         )
                       : GestureDetector(
                           onTap: () {
-                            textController.clear();
-                            setState(() {});
+                            readProvider.textController.clear();
+                            // setState(() {});
+                            print(999);
                           },
                           child: Container(
                             width: 20,
@@ -181,28 +147,41 @@ class SearchPageState extends State<SearchPage> {
     );
   }
 
-  Widget initCell(int index, {bool isHot = false, bool isNow = false}) {
+  Widget initCell(
+    SearchProvider readProvider,
+    MediaModel item, {
+    bool isHot = false,
+    bool isNow = false,
+  }) {
     return GestureDetector(
-      onTap: () {
-        print(index);
-      },
+      onTap: () => readProvider.didPressedMedia(item),
       child: Container(
         color: Colors.transparent,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // 左側: 封面圖
-            SizedBox(width: 108, height: 143, child: MediaCover('')),
+            SizedBox(width: 108, height: 143, child: MediaCover(item)),
             8.widthSpace(),
 
             // 右側: 劇集標題和描述
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('data', style: inter500_12),
-                4.heightSpace(),
-                Text('234234', style: inter400_12_50),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.theater_name,
+                    style: inter500_12,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+
+                  8.heightSpace(),
+                  AlertText('关键词', style: inter400_12_50),
+                  8.heightSpace(),
+                  AlertText('视频介绍', style: inter400_12_50),
+                ],
+              ),
             ),
           ],
         ),

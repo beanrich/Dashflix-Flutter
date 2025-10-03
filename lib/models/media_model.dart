@@ -20,6 +20,7 @@ class MediaModel {
   String tags_id = '';
   String update_time = '';
 
+  MediaModel();
   MediaModel.fromJson(Map<String, dynamic> map) {
     hash_uuid = map['hash_uuid'] ?? '';
     app_id = map['app_id'] ?? 0;

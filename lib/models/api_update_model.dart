@@ -1,4 +1,6 @@
 // 版本更新
+import 'package:dashflix/config.dart';
+
 class APIUpdateModel {
   String minimumVersion = ''; // 最低支持版本
   String latestVersion = ''; // 最新版本
@@ -26,6 +28,55 @@ class APIUpdateModel {
     cn = UpdateLanguageModel.fromJson(data);
     data = map['TC'] ?? {};
     tc = UpdateLanguageModel.fromJson(data);
+  }
+
+  // 判斷: 是否需要升級
+  bool isNeedUpgrade() {
+    // 防呆
+    if (latestVersion.isEmpty) return false;
+
+    // 格式化版本號字符串
+    String targetVersion = latestVersion;
+    targetVersion = targetVersion.replaceAll('v', '');
+    targetVersion = targetVersion.replaceAll('V', '');
+    String currentVersion = APP_VERSION;
+    currentVersion = currentVersion.replaceAll('v', '');
+    currentVersion = currentVersion.replaceAll('V', '');
+
+    // 轉化本地版本號為 List<int>
+    var currentSplit = currentVersion.split('.');
+    List<int> currentValue = [];
+    for (var i = 0; i < currentSplit.length; i++) {
+      currentValue.add(int.tryParse(currentSplit[i]) ?? 0);
+    }
+
+    // 轉化目標版本號為 List<int>
+    var targetSplit = targetVersion.split('.');
+    List<int> targetValues = [];
+    for (var i = 0; i < targetSplit.length; i++) {
+      targetValues.add(int.tryParse(targetSplit[i]) ?? 0);
+    }
+
+    // 比較最高位
+    if (targetValues[0] > currentValue[0]) {
+      return true;
+    }
+
+    // 比較中間位
+    if (targetValues[0] == currentValue[0]) {
+      if (targetValues[1] > currentValue[1]) {
+        return true;
+      }
+
+      // 比較最末位
+      if (targetValues[1] == currentValue[1]) {
+        if (targetValues[2] > currentValue[2]) {
+          return true;
+        }
+      }
+    }
+
+    return false;
   }
 }
 

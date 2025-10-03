@@ -1,10 +1,10 @@
 import 'package:dashflix/config.dart';
+import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
-import 'package:dashflix/utils/digiplus_widgets/property_declaration.dart';
 import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -17,16 +17,23 @@ class VersionInfoPage extends StatefulWidget {
 }
 
 class VersionInfoPageState extends State<VersionInfoPage> {
-  bool isNeedUpdate = true;
+  bool isNeedUpdate = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    isNeedUpdate = updateModel.isNeedUpgrade();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.red,
+      backgroundColor: COLOR_PRIMARY,
       body: Stack(
         children: [
           // 背景圖
-          // BackgroundTopImage(),
+          BackgroundTopImage(),
 
           // 頂部導航
           DigiplusNavigationBar.push(local(context).version_info),
@@ -34,13 +41,13 @@ class VersionInfoPageState extends State<VersionInfoPage> {
           // 中間內容
           Center(
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image.asset('assets/images/profile/icon_rocket.png'),
                 24.heightSpace(),
                 Text(
                   isNeedUpdate
-                      ? '${local(context).upgrade_tip1}!'
+                      ? '${local(context).upgrade_tip1(' ')}!'
                       : '${local(context).upgrade_tip2}!',
                   style: inter500_16,
                 ),
@@ -49,9 +56,9 @@ class VersionInfoPageState extends State<VersionInfoPage> {
                 46.heightSpace(),
                 if (isNeedUpdate)
                   PurpleGradientButton(
-                    width: 288,
+                    width: 144,
                     height: 44,
-                    text: local(context).go_on,
+                    text: local(context).update_now,
                     onTap: () => didPressedUpdate(),
                   ),
               ],
