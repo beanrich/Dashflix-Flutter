@@ -23,7 +23,7 @@ class StorePage extends StatelessWidget {
     StoreProvider readProvider = context.read<StoreProvider>();
     StoreProvider watchProvider = context.watch<StoreProvider>();
 
-    readProvider.context = context;
+    readProvider.setBuildContext(context);
 
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,

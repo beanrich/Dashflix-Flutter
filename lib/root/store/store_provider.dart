@@ -10,7 +10,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 class StoreProvider extends ChangeNotifier {
   final RefreshController refreshController = RefreshController();
   bool isShowBack = false; // 是否展示返回按鈕
-  late BuildContext context;
+  BuildContext? context;
 
   //
   final InAppPurchase _inAppPurchase = InAppPurchase.instance;
@@ -19,13 +19,20 @@ class StoreProvider extends ChangeNotifier {
   //
   StoreProvider({bool showBack = false}) {
     isShowBack = showBack;
-    loadData();
   }
 
   @override
   void dispose() {
     _subscription.cancel();
     super.dispose();
+  }
+
+  // 設置 BuildContext
+  void setBuildContext(BuildContext context) {
+    if (this.context == null || this.context != context) {
+      this.context = context;
+      loadData();
+    }
   }
 
   void ccc() async {
@@ -81,8 +88,9 @@ class StoreProvider extends ChangeNotifier {
   }
 
   void loadData() async {
-    // await api.loadPaymentList();
-    userReadProvider(context).updateUserInformation();
+    if (context != null) {
+      userReadProvider(context!).updateUserInformation();
+    }
 
     endRefresh();
   }

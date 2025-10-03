@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/basic_model.dart';
 import 'package:dashflix/models/login_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
@@ -10,6 +11,7 @@ import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/payment_history_model.dart';
 import 'package:dashflix/models/watch_advertisement_reward_model.dart';
+import 'package:dashflix/models/sign_result_model.dart';
 import 'package:dashflix/models/theater_detail_model.dart';
 import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/apis/api_base.dart';
@@ -104,11 +106,6 @@ class Api {
   // 獲取: 首頁公告
   Future loadAnnouncement() async {
     return await post('/messages/announcement');
-  }
-
-  // 獲取: 活動訊息？
-  Future loadActivityInfo() async {
-    return await post('/activity/getActivityInfo');
   }
 
   // // 操作: 蘋果支付
@@ -399,7 +396,7 @@ class Api {
 /theater/recordHistory
 /app/popupV2
 /app/overlayAD
-/activity/SnsActivity
+
 /column/columnTypeList
 /ad/getShowAdConfigV2
 /column/zoneColumnListNew
@@ -407,11 +404,10 @@ class Api {
 /user/bindAppsflyer
 /user/bindFcmRegistrationToken
 /messages/announcement
-/activity/getActivityInfo
-/activity/sign
+
 /activity/award
 /activity/watchAd
-/activity/extraCheckIn7
+/activity/extraCheckIn7 - spec 已移除 7D vip
 /theater/historyList
 /theater/delHistory
 /theater/collectList
@@ -434,6 +430,71 @@ class Api {
 /user/facebookLogin
 /user/googleLogin
 /user/appleLogin
-/user/userBase
+
 */
+
+  /*
+用戶簽到 /activity/sign → /activity/getActivityInfo → /user/userBase
+完成社群任務 /activity/SnsActivity → /activity/getActivityInfo → /user/userBase
+點擊＋５bonus activity/award → activity/getActivityInfo → user/userBase
+*/
+
+  // 獲取: 活動任務資訊
+  // 用途: 獲取所有活動任務（簽到、新手任務、每日任務、社群任務）
+  // 調用時機: 進入獎勵頁面時、任務完成後刷新
+  // 返回: 所有活動任務的狀態和資訊
+  Future<ActivityInfoModel> loadActivityInfo() async {
+    return (await post(
+      '/activity/getActivityInfo',
+      model: ActivityInfoModel,
+    )).activityInfo;
+  }
+
+  /// 操作: 用戶簽到
+  /// 用途: 用戶每日簽到，獲取簽到獎勵
+  /// 調用時機: 用戶點擊簽到按鈕
+  /// 參數:
+  ///   - activityId: 活動 ID
+  /// 返回: 簽到結果（簽到天數、獎勵數量、明日獎勵、一日通行證到期時間）
+  Future<SignResultModel> doSign({required String activityId}) async {
+    return (await post(
+      '/activity/sign',
+      body: {'activity_id': activityId},
+      model: SignResultModel,
+    )).signResult;
+  }
+
+  /// 操作: 領取任務獎勵
+  /// 用途: 領取各種任務獎勵（登入任務、觀看集數獎勵等）
+  /// 調用時機: 任務完成後點擊領取、登入任務自動領取
+  /// 參數:
+  ///   - activityId: 活動 ID
+  ///   - activityValueId: 活動任務項 ID
+  /// 返回: 基本響應（成功/失敗）
+  Future<BasicModel> doClaimTaskAward({
+    required String activityId,
+    required String activityValueId,
+  }) async {
+    return await post(
+      '/activity/award',
+      body: {'activity_id': activityId, 'activity_value_id': activityValueId},
+    );
+  }
+
+  /// 操作: 領取社群任務獎勵
+  /// 用途: 完成社群任務（Facebook/TikTok）後領取獎勵
+  /// 調用時機: 用戶訪問社群頁面後返回 App 時調用
+  /// 參數:
+  ///   - activityId: 活動 ID
+  ///   - activityValueId: 活動任務項 ID
+  /// 返回: 基本響應（成功/失敗）
+  Future<BasicModel> doClaimSocialTaskAward({
+    required String activityId,
+    required String activityValueId,
+  }) async {
+    return await post(
+      '/activity/SnsActivity',
+      body: {'activity_id': activityId, 'activity_value_id': activityValueId},
+    );
+  }
 }
