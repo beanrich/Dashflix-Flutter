@@ -3,7 +3,8 @@ plugins {
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
-    id("com.google.gms.google-services") version "4.4.3" apply false
+    id("com.google.gms.google-services") version "4.3.15" apply false
+//    id("kotlin-android")
 }
 
 android {
@@ -46,17 +47,7 @@ flutter {
 
 dependencies {
     implementation("com.google.android.gms:play-services-auth:21.3.0")
-    implementation("com.google.gms:google-services:4.4.2")
-
-//    implementation("androidx.credentials:credentials:1.6.0-alpha05")
-//    implementation("androidx.credentials:credentials-play-services-auth:1.6.0-alpha05")
-//    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
-
-//    implementation("com.google.android.gms:play-services-ads-identifier:18.2.0")
-//    implementation("com.google.android.gms:play-services-ads:24.2.0")
-//    implementation("com.google.android.exoplayer:exoplayer:2.19.1")
-
-
+    implementation("com.google.gms:google-services:4.3.14")
     implementation("com.facebook.android:facebook-login:latest.release")
     implementation(platform("com.google.firebase:firebase-bom:34.3.0"))
     implementation("com.google.firebase:firebase-analytics")

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/models/media_chapter_model.dart';
 import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/utils/extension/int.dart';
@@ -31,6 +32,8 @@ class EpisodesDialog extends StatefulWidget {
 }
 
 class EpisodesDialogState extends State<EpisodesDialog> {
+  MediaDetailModel get item => widget.item;
+
   int currentIndex = 0;
   int lockIndex = 15;
   int pageIndex = 0; // 頁面索引

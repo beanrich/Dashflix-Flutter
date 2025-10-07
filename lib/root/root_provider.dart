@@ -61,7 +61,7 @@ class RootProvider extends ChangeNotifier {
         context!.read<HomeProvider>().didSwitchToCurrentTab();
         break;
       case 1:
-        context!.read<ShortProvider>().didSwitchToCurrentTab();
+        context!.read<MediaProvider>().didSwitchToCurrentTab();
         break;
       case 2:
         context!.read<StoreProvider>().didSwitchToCurrentTab();

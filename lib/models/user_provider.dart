@@ -122,6 +122,52 @@ class UserProvider extends ChangeNotifier {
     return Future.value(false);
   }
 
+  // 操作: 蘋果登入
+  Future<bool> doAppleSignIn({
+    required String openId,
+    required String email,
+    required String name,
+    required String authorizationCode,
+    required String identityToken,
+  }) async {
+    var item = await api.doAppleLogin(
+      openId: openId,
+      email: email,
+      name: name,
+      authorizationCode: authorizationCode,
+      identityToken: identityToken,
+    );
+
+    if (item != null) {
+      isBindSocial = item.isBindSocial;
+      await updateUserInformation();
+    }
+
+    return Future.value(item != null);
+  }
+
+  // 操作: 臉書登入
+  Future<bool> doFacebookSignIn({
+    required String openId,
+    required String email,
+    required String name,
+    required String avatarUrl,
+  }) async {
+    var item = await api.doFacebookLogin({
+      'openId': openId,
+      'email': email,
+      'name': name,
+      'avatarUrl': avatarUrl,
+    });
+
+    if (item != null) {
+      isBindSocial = item.isBindSocial;
+      await updateUserInformation();
+    }
+
+    return Future.value(item != null);
+  }
+
   // 操作: 登出
   Future doLogout() async {
     await api.doLogout();

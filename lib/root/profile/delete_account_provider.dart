@@ -44,9 +44,12 @@ class DeleteAccountProvider extends ChangeNotifier {
     await api.doDeleteAccount();
     if (!context.mounted) return;
     context.read<UserProvider>().doDeviceLogin().then((_) {
-      if (!context.mounted) return;
-      context.read<RootProvider>().changePage(0);
-      Get.offAll(RootPage());
+      Get.offAll(
+        ChangeNotifierProvider(
+          create: (context) => RootProvider(),
+          child: RootPage(),
+        ),
+      );
     });
   }
 }

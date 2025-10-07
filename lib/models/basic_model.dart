@@ -1,19 +1,19 @@
 import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
 import 'package:dashflix/models/collect_model.dart';
-import 'package:dashflix/models/episode_model.dart';
 import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
+import 'package:dashflix/models/more_you_like_media_model.dart';
 import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/models/payment_history_model.dart';
 import 'package:dashflix/models/subscription_package_model.dart';
 import 'package:dashflix/models/watch_advertisement_reward_model.dart';
 import 'package:dashflix/models/sign_result_model.dart';
-import 'package:dashflix/models/theater_detail_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
 import 'package:logger/logger.dart';
@@ -41,6 +41,9 @@ class BasicModel {
   // 首頁頻道視頻列表
   List<HomeChannelMediaModel> channelMediaItems = [];
 
+  // 猜你喜歡的視頻
+  List<MoreYouLikeMediaModel> moreYouLikeItems = [];
+
   // Bonus 領取紀錄
   List<BonusAcquisitionHistoryModel> bonusAcquisitionHistory = [];
 
@@ -52,6 +55,9 @@ class BasicModel {
 
   // 視頻詳情
   MediaDetailModel mediaDetail = MediaDetailModel();
+
+  // 短視頻列表
+  List<HomeChannelColumnModel> shortItems = [];
 
   // 充值紀錄
   List<PaymentHistoryModel> paymentHistory = [];
@@ -133,6 +139,21 @@ class BasicModel {
     // 視頻詳情
     if (model == MediaDetailModel) {
       mediaDetail = MediaDetailModel.fromJson(data);
+    }
+
+    // 短視頻列表
+    if (model == List<HomeChannelColumnModel>) {
+      for (var datum in data) {
+        shortItems.add(HomeChannelColumnModel.fromJson(datum));
+      }
+    }
+
+    // 猜你喜歡的視頻
+    if (model == List<MoreYouLikeMediaModel>) {
+      var list = data['list'];
+      for (var datum in list) {
+        moreYouLikeItems.add(MoreYouLikeMediaModel.fromJson(datum));
+      }
     }
 
     // Bonus 獲取紀錄

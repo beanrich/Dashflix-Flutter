@@ -1,11 +1,12 @@
 import 'package:dashflix/models/home_channel_column_model.dart';
-import 'package:dashflix/models/media_model.dart';
+import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/home/home_channel/home_channel_provider.dart';
 import 'package:dashflix/root/home/scroll_banner_widget.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/widgets/alert_text.dart';
 import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -19,12 +20,9 @@ class HomeChannelView extends StatelessWidget {
     HomeChannelProvider readProvider = context.read<HomeChannelProvider>();
     HomeChannelProvider watchProvider = context.watch<HomeChannelProvider>();
 
-    readProvider.setBuildContext(context);
-
     return SmartRefresher(
       controller: readProvider.refreshController,
       onRefresh: () => readProvider.onRefresh(),
-      onLoading: () => readProvider.onLoading(),
       header: DigiplusRefreshHeader(),
       child: watchProvider.items.isEmpty
           ? EmptyView()
@@ -38,7 +36,11 @@ class HomeChannelView extends StatelessWidget {
                           readProvider.didPressedMedia(item);
                         },
                       )
-                    : initGridView(readProvider, watchProvider);
+                    : initGridView(
+                        readProvider,
+                        watchProvider,
+                        readProvider.items[index],
+                      );
               },
             ),
     );
@@ -47,21 +49,35 @@ class HomeChannelView extends StatelessWidget {
   Widget initGridView(
     HomeChannelProvider readProvider,
     HomeChannelProvider watchProvider,
+    HomeChannelMediaModel item,
   ) {
-    return GridView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 16),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        mainAxisSpacing: 16.0,
-        crossAxisSpacing: 10.0,
-        childAspectRatio: 108.0 / 209.0,
-      ),
-      physics: const NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
-      itemCount: watchProvider.items[1].columns.length,
-      itemBuilder: (context, index) {
-        return initCell(readProvider, watchProvider.items[1].columns[index]);
-      },
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // 區塊標題
+        if (item.column_type_name.isNotEmpty)
+          Column(
+            children: [
+              Text(item.column_type_name, style: inter700_16),
+              12.heightSpace(),
+            ],
+          ),
+        GridView.builder(
+          padding: EdgeInsets.symmetric(horizontal: 16),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            mainAxisSpacing: 16.0,
+            crossAxisSpacing: 10.0,
+            childAspectRatio: 108.0 / 209.0,
+          ),
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: item.columns.length,
+          itemBuilder: (context, index) {
+            return initCell(readProvider, item.columns[index]);
+          },
+        ),
+      ],
     );
   }
 
@@ -85,9 +101,12 @@ class HomeChannelView extends StatelessWidget {
             ),
           ),
           8.heightSpace(),
-          Text(item.column_title, style: inter500_12, maxLines: 2),
+          SizedBox(
+            height: 34,
+            child: Text(item.column_title, style: inter500_12, maxLines: 2),
+          ),
           4.heightSpace(),
-          Text(item.column_remake, style: inter400_12_50, maxLines: 1),
+          AlertText('视频标签', style: inter400_12_50, maxLines: 1),
         ],
       ),
     );

@@ -112,12 +112,12 @@ class SettingProvider extends ChangeNotifier {
     await context.read<UserProvider>().doLogout();
     SmartDialog.dismiss();
 
-    if (!context.mounted) return;
-
-    // 切換底部導航到首頁
-    context.read<RootProvider>().changePage(0);
-
     // 返回主頁
-    Get.offAll(RootPage());
+    Get.offAll(
+      ChangeNotifierProvider(
+        create: (context) => RootProvider(),
+        child: RootPage(),
+      ),
+    );
   }
 }

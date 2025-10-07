@@ -9,11 +9,8 @@ import 'package:dashflix/root/short/media_provider.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:dashflix/root/welcome_page.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_loading.dart';
-import 'package:dashflix/utils/extension/int.dart';
-import 'package:dashflix/utils/fonts.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/route_manager.dart';
 import 'package:provider/provider.dart';
@@ -58,7 +55,7 @@ class MainApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => WelcomeProvider()),
         ChangeNotifierProvider(create: (context) => RootProvider()),
         ChangeNotifierProvider(create: (context) => HomeProvider()),
-        ChangeNotifierProvider(create: (context) => ShortProvider()),
+        ChangeNotifierProvider(create: (context) => MediaProvider()),
         ChangeNotifierProvider(create: (context) => RewardProvider()),
         ChangeNotifierProvider(create: (context) => StoreProvider()),
         ChangeNotifierProvider(create: (context) => ProfileProvider()),

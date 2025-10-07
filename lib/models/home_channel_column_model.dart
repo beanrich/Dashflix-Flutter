@@ -12,6 +12,7 @@ class HomeChannelColumnModel {
   int tag_color = 0;
   String tag_title = '';
   MediaModel jump_info = MediaModel();
+  MediaModel theater = MediaModel();
 
   HomeChannelColumnModel();
   HomeChannelColumnModel.fromJson(Map<String, dynamic> map) {
@@ -25,6 +26,7 @@ class HomeChannelColumnModel {
     sort = map['sort'] ?? 0;
     tag_color = map['tag_color'] ?? 0;
     tag_title = map['tag_title'] ?? '';
-    jump_info = MediaModel.fromJson(map['jump_info']);
+    jump_info = MediaModel.fromJson(map['jump_info'] ?? {});
+    theater = MediaModel.fromJson(map['theater'] ?? {});
   }
 }

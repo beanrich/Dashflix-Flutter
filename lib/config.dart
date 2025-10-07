@@ -11,7 +11,8 @@ String URL_DOMAIN_UAT = 'https://c66-dashflix-api.dgfat.com/apis'; // UAT 環境
 // String URL_DOMAIN_UAT = 'http://10.28.3.196:8080/apis'; // Lewis 環境
 
 // 穩定環境
-// String URL_DOMAIN_UAT = 'https://api2.spicychiliti.com/apis'; // UAT 環境
+// String URL_DOMAIN_UAT = 'https://api2.spicychiliti.com/apis'; // 舊項目開發環境
+// String URL_DOMAIN_UAT = 'https://api.going-mars.com/apis'; // 舊項目線上環境
 String URL_DOMAIN_ONLINE = 'https://api.going-mars.com/apis'; // 線上環境
 String URL_APP_ID = '8000';
 String URL_CHANNEL_ID = '500007';

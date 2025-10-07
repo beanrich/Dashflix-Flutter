@@ -100,7 +100,7 @@ class MediaDetailPageState extends State<MediaDetailPage>
         initRightView(readProvider, watchProvider, context),
 
         // 底部: 劇集訊息
-        initBottonView(readProvider, watchProvider, context, bottom),
+        initBottomView(readProvider, watchProvider, context, bottom),
 
         // 底部: 播放進度
         initProgressBar(readProvider, watchProvider, bottom),
@@ -290,7 +290,7 @@ class MediaDetailPageState extends State<MediaDetailPage>
   }
 
   // 底部: 劇集訊息
-  Widget initBottonView(
+  Widget initBottomView(
     MediaDetailProvider readProvider,
     MediaDetailProvider watchProvider,
     BuildContext context,

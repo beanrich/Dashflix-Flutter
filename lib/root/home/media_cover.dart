@@ -33,10 +33,10 @@ class MediaCover extends StatelessWidget {
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
               clipBehavior: Clip.hardEdge,
               child: DigiplusNetworkImage(
-                imageUrl.isNotEmpty
-                    ? imageUrl
-                    : 'https://lumiere-a.akamaihd.net/v1/images/hoppers-teaserposter-ph_33738603.jpeg',
+                imageUrl,
                 fit: fit,
+                placeholder:
+                    'assets/images/utils/placeholder_vertical_small.png',
               ),
             ),
           ),

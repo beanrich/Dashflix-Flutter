@@ -1,3 +1,5 @@
+import 'package:dashflix/models/home_channel_column_model.dart';
+import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/root/short/media_provider.dart';
 import 'package:dashflix/utils/extension/int.dart';
@@ -14,10 +16,11 @@ class MediaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ShortProvider watchProvider = context.watch<ShortProvider>();
-    ShortProvider readProvider = context.read<ShortProvider>();
+    MediaProvider watchProvider = context.watch<MediaProvider>();
+    MediaProvider readProvider = context.read<MediaProvider>();
 
     return Scaffold(
+      backgroundColor: COLOR_PRIMARY,
       body: SmartRefresher(
         controller: readProvider.refreshController,
         onRefresh: () => readProvider.onRefresh(),
@@ -28,7 +31,12 @@ class MediaPage extends StatelessWidget {
           scrollDirection: Axis.vertical,
           itemCount: watchProvider.items.length,
           itemBuilder: (context, index) {
-            return initCell(context, index);
+            return initCell(
+              readProvider,
+              context,
+              readProvider.items[index],
+              index,
+            );
           },
         ),
       ),
@@ -36,40 +44,43 @@ class MediaPage extends StatelessWidget {
   }
 
   //
-  Widget initCell(BuildContext context, int index) {
+  Widget initCell(
+    MediaProvider readProvider,
+    BuildContext context,
+    HomeChannelColumnModel item,
+    int index,
+  ) {
     return Stack(
       children: [
         Positioned.fill(
           child: Container(
             color: Color(0xFF4E4E4E),
-            child: DigiplusNetworkImage(
-              'https://img.girlstalk.cc/images/media/2017/01/GAKYqMcp.jpg',
-              fit: BoxFit.contain,
-            ),
+            child: DigiplusNetworkImage(item.img_url, fit: BoxFit.contain),
           ),
         ),
 
-        // Positioned.fill(child: VideoPlayer(controller))
         Positioned(
           left: 12,
           right: 12,
           bottom: 12,
-          child: initBottomView(context),
+          child: initBottomView(readProvider, context, item),
         ),
       ],
     );
   }
 
   // 底部: 劇集訊息
-  Widget initBottomView(BuildContext context) {
+  Widget initBottomView(
+    MediaProvider readProvider,
+    BuildContext context,
+    HomeChannelColumnModel item,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Center(
           child: GestureDetector(
-            onTap: () {
-              context.read<ShortProvider>().didPressedWatchAll();
-            },
+            onTap: () => readProvider.didPressedWatchAll(item),
             child: Container(
               width: 184,
               height: 36,
@@ -84,7 +95,9 @@ class MediaPage extends StatelessWidget {
                   8.widthSpace(),
 
                   Text(
-                    local(context).watch_all_n_episodes(56),
+                    local(
+                      context,
+                    ).watch_all_n_episodes(item.jump_info.last_chapter),
                     style: inter500_12,
                   ),
                 ],
@@ -92,17 +105,9 @@ class MediaPage extends StatelessWidget {
             ),
           ),
         ),
-        Text(
-          'Crown of the Burning Winter Queen',
-          style: inter500_14,
-          maxLines: 1,
-        ),
+        Text(item.column_title, style: inter500_14, maxLines: 1),
         7.heightSpace(),
-        Text(
-          'You need to play 1 first and then 2 to win. There is no skill in this game, as long as you dare to bet Come and place …',
-          style: inter400_12,
-          maxLines: 2,
-        ),
+        Text(item.column_remake, style: inter400_12, maxLines: 2),
       ],
     );
   }

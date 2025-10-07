@@ -7,6 +7,7 @@ import 'package:dashflix/root/store/store_info_dialog.dart';
 import 'package:dashflix/root/store/subscription_success_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:pay/pay.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class StoreProvider extends ChangeNotifier {
@@ -121,7 +122,32 @@ class StoreProvider extends ChangeNotifier {
   }
 
   // 點擊: 導航列右側的信息按鈕
-  void didPressedInfo(BuildContext context) {
+  void didPressedInfo(BuildContext context) async {
+    //  InappPurchaseServ.getInstance().initListener(context);
+    var f = await InAppPurchase.instance.isAvailable();
+    print(f);
+    Set<String> productIds = {
+      'dashflix_sub_weekly_pass',
+      'dashflix_sub_monthly_pass',
+      'dashflix_consumable_annual_pass',
+    };
+
+    var ee = await InAppPurchase.instance.queryProductDetails(productIds);
+    print(ee);
+    print(ee.productDetails.length);
+
+    if (ee.error != null) {
+      print(ee.error.toString());
+      return;
+    }
+
+    for (var d in ee.productDetails) {
+      print(d.id);
+      print(d.price);
+    }
+
+    return;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -133,9 +159,50 @@ class StoreProvider extends ChangeNotifier {
   }
 
   // 點擊: 套餐按鈕
-  void didPressedPackage(SubscriptionPackageModel item) {
+  void didPressedPackage(SubscriptionPackageModel item) async {
     print('didPressedPackage ${item.title}');
+
+    // await api.loadOrderNo(item.gearId);
+    // return;
   }
+
+  // const _paymentItems = [
+  //   PaymentItem(
+  //     label: 'Total',
+  //     amount: '99.99',
+  //     status: PaymentItemStatus.final_price,
+  //   ),
+  // ];
+
+  // Widget cc() async{
+  //   return Container();
+
+  // //   final result = await _payClient.showPaymentSelector(
+  // //   PayProvider.apple_pay,
+  // //   _paymentItems,
+  // // );
+
+  //   // PaymentConfiguration.fromJsonString(defaultapp)
+  //   // return ApplePayButton(
+  //   //   paymentConfiguration: PaymentConfiguration.fromJsonString(
+  //   //     defaultApplePayConfigStri,
+  //   //   ),
+  //   //   paymentItems: _paymentItems,
+  //   //   style: ApplePayButtonStyle.black,
+  //   //   type: ApplePayButtonType.buy,
+  //   //   margin: const EdgeInsets.only(top: 15.0),
+  //   //   onPaymentResult: onApplePayResult,
+  //   //   loadingIndicator: const Center(child: CircularProgressIndicator()),
+  //   // );
+  // }
+
+  // void onApplePayResult(paymentResult) {
+  //   // Send the resulting Apple Pay token to your server / PSP
+  // }
+
+  // void onGooglePayResult(paymentResult) {
+  //   // Send the resulting Google Pay token to your server / PSP
+  // }
 
   // 訂閱成功 => 顯示訂閱成功彈窗
   void didSubscriptionSuccessful(BuildContext context) {

@@ -4,6 +4,7 @@ import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/config.dart';
 import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/home_channel_model.dart';
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/home/search/search_page.dart';
 import 'package:dashflix/root/home/search/search_provider.dart';
@@ -55,6 +56,7 @@ class HomeProvider extends ChangeNotifier {
 
   // 獲取: 觀影歷史
   void loadWatchedHistory() async {
+    // if (userReadProvider(context).isVisitor) {return;}
     watchedHistory = await api.loadWatchHistory();
     isDisplayWatchedView = watchedHistory.isNotEmpty;
     notifyListeners();

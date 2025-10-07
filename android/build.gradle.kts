@@ -1,9 +1,14 @@
+buildscript {
+    val agp_version by extra("8.12.3")
+    val agp_version1 by extra("8.12.0")
+}
 allprojects {
     repositories {
         google()
         mavenCentral()
     }
 }
+
 
 val newBuildDir: Directory =
     rootProject.layout.buildDirectory

@@ -8,6 +8,7 @@ import 'package:dashflix/config.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/profile/facebook_config.dart';
+import 'package:dashflix/root/profile/sign_in_provider.dart';
 import 'package:dashflix/root/root_page.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/colors.dart';
@@ -34,6 +35,9 @@ class SignInPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SignInProvider readProvider = context.read<SignInProvider>();
+    SignInProvider watchProvider = context.watch<SignInProvider>();
+
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
       body: Stack(
@@ -68,28 +72,28 @@ class SignInPage extends StatelessWidget {
                             'icon_facebook_24',
                             local(context).continue_with_facebook,
                             titleColor: const Color(0xFF1877F2),
-
-                            () => didPressedFacebookLogin(),
+                            () =>
+                                readProvider.didPressedFacebookSignIn(context),
                           ),
                           12.heightSpace(),
                           initCell(
                             'icon_google_24',
                             local(context).continue_with_google,
-                            () => didPressedGoogleLogin(),
+                            () => readProvider.didPressedGoogleSignIn(),
                           ),
                           12.heightSpace(),
                           if (Platform.isIOS)
                             initCell(
                               'icon_apple_24',
                               local(context).continue_with_apple,
-                              () => didPressedAppleLogin(),
+                              () => readProvider.didPressedAppleSignIn(context),
                             ),
-                          12.heightSpace(),
-                          initCell(
-                            'icon_apple_24',
-                            'Test',
-                            () => testLogin(context),
-                          ),
+                          // 12.heightSpace(),
+                          // initCell(
+                          //   'icon_apple_24',
+                          //   'Test',
+                          //   () => testLogin(context),
+                          // ),
                         ],
                       ),
                     ],
@@ -331,31 +335,31 @@ class SignInPage extends StatelessWidget {
     // } else if (Platform.isAndroid) {
 
     // ----------
-    try {
-      unawaited(
-        GoogleSignIn.instance
-            .initialize(
-              serverClientId:
-                  '174879674929-o9etom99qnd30ocm0o558idsj06marc8.apps.googleusercontent.com',
-              // clientId:
-              //     '634821825892-bk0q9ok5ohmvu6mfdrc38lg2gj5ie0cq.apps.googleusercontent.com',
-            )
-            .then((_) async {
-              // 使用最简单的Google Sign-In配置
-              final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+    // try {
+    //   unawaited(
+    //     GoogleSignIn.instance
+    //         .initialize(
+    //           serverClientId:
+    //               '174879674929-o9etom99qnd30ocm0o558idsj06marc8.apps.googleusercontent.com',
+    //           // clientId:
+    //           //     '634821825892-bk0q9ok5ohmvu6mfdrc38lg2gj5ie0cq.apps.googleusercontent.com',
+    //         )
+    //         .then((_) async {
+    //           // 使用最简单的Google Sign-In配置
+    //           final GoogleSignIn googleSignIn = GoogleSignIn.instance;
 
-              // 执行Google登录
-              final GoogleSignInAccount? googleAccount = await googleSignIn
-                  .authenticate();
+    //           // 执行Google登录
+    //           final GoogleSignInAccount? googleAccount = await googleSignIn
+    //               .authenticate();
 
-              print(googleAccount?.id);
-              print(googleAccount?.displayName);
-            }),
-      );
-    } catch (e) {
-      print(e.toString());
-      print('失敗');
-    }
+    //           print(googleAccount?.id);
+    //           print(googleAccount?.displayName);
+    //         }),
+    //   );
+    // } catch (e) {
+    //   print(e.toString());
+    //   print('失敗');
+    // }
     // ----------
 
     // String serverClientId = '';
@@ -422,85 +426,6 @@ class SignInPage extends StatelessWidget {
   //   // }
   // }
 
-  // 點擊: 蘋果登錄
-  void didPressedAppleLogin() async {
-    print('didPressedAppleLogin');
-
-    // 防呆
-    if (!Platform.isIOS) {
-      Fluttertoast.showToast(msg: '不支持的平台');
-      return;
-    }
-
-    final credential = await SignInWithApple.getAppleIDCredential(
-      scopes: [
-        AppleIDAuthorizationScopes.email,
-        AppleIDAuthorizationScopes.fullName,
-      ],
-    );
-    final userId = switch (credential.userIdentifier) {
-      final id? when id.split('.').length > 1 => id.split('.')[1],
-      final id? => id,
-      _ => '',
-    };
-    final userName =
-        (credential.givenName ?? '') + (credential.familyName ?? '');
-    print(userId);
-    print(userName);
-    return
-    // final credential = await SignInWithApple.getAppleIDCredential(
-    //   scopes: [
-    //     AppleIDAuthorizationScopes.email,
-    //     AppleIDAuthorizationScopes.fullName,
-    //   ],
-    //   webAuthenticationOptions: WebAuthenticationOptions(
-    //     // TODO: Set the `clientId` and `redirectUri` arguments to the values you entered in the Apple Developer portal during the setup
-    //     clientId: 'de.lunaone.flutter.signinwithappleexample.service',
-    //     redirectUri:
-    //         // For web your redirect URI needs to be the host of the "current page",
-    //         // while for Android you will be using the API server that redirects back into your app via a deep link
-    //         // NOTE(tp): For package local development use (as described in `Development.md`)
-    //         // Uri.parse('https://siwa-flutter-plugin.dev/')
-    //         // true
-    //         // ? Uri.parse('https://${window.location.host}/')
-    //         Uri.parse(
-    //           'https://flutter-sign-in-with-apple-example.glitch.me/callbacks/sign_in_with_apple',
-    //         ),
-    //   ),
-    //   // TODO: Remove these if you have no need for them
-    //   nonce: 'example-nonce',
-    //   state: 'example-state',
-    // );
-    // ignore: avoid_print
-    print(credential);
-    return;
-
-    // 獲取授權
-    final credential2 = await SignInWithApple.getAppleIDCredential(
-      scopes: [
-        AppleIDAuthorizationScopes.email,
-        AppleIDAuthorizationScopes.fullName,
-      ],
-    );
-
-    print(credential2);
-    // SignInWithAppleButton(
-    //   onPressed: () async {
-    //     final credential = await SignInWithApple.getAppleIDCredential(
-    //       scopes: [
-    //         AppleIDAuthorizationScopes.email,
-    //         AppleIDAuthorizationScopes.fullName,
-    //       ],
-    //     );
-
-    //     print(credential);
-
-    //     // Now send the credential (especially `credential.authorizationCode`) to your server to create a session
-    //     // after they have been validated with Apple (see `Integration` section for more information on how to do this)
-    //   },
-    // );
-  }
-
   Future<void> requestTrackingPermission() async {
     // final TrackingStatus status =
     //     await AppTrackingTransparency.requestTrackingAuthorization();
@@ -536,6 +461,11 @@ class SignInPage extends StatelessWidget {
     context.read<RootProvider>().changePage(0);
 
     // 正常流程
-    Get.offAll(RootPage());
+    Get.offAll(
+      ChangeNotifierProvider(
+        create: (context) => RootProvider(),
+        child: RootPage(),
+      ),
+    );
   }
 }

@@ -80,17 +80,19 @@ Future<dynamic> apiPost(
   String url = '$domain/$URL_APP_ID/$URL_CHANNEL_ID$path';
 
   //
-  Map<String, String> headers = {
-    'Content-Type': 'application/json',
-    'app-version': APP_VERSION,
-    'Language': getLocalLanguage(),
-    'qid': Uuid().v4().replaceAll('-', ''),
-  };
-
-  //
   body ??= {};
   body = await fillBasicInfo(body); // 填充基礎訊息
   body = localSign(body); // 本地簽名
+
+  //
+  Map<String, String> headers = {
+    'Content-Type': 'application/json',
+    'version': APP_VERSION,
+    'Language': getLocalLanguage(),
+    'X-Request-Id': Uuid().v4().replaceAll('-', ''),
+    'X-Request-Nonce': Uuid().v4().replaceAll('-', ''),
+    'X-Request-Timestamp': body['timestamp'].toString(),
+  };
 
   //
   var logText = '';

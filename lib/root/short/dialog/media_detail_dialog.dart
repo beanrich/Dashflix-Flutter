@@ -1,30 +1,48 @@
+import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
+import 'package:dashflix/models/more_you_like_media_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/widgets/alert_text.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MediaDetailDialog extends StatefulWidget {
+  final MediaDetailModel item;
   final double statusBarHeight;
 
-  const MediaDetailDialog({super.key, required this.statusBarHeight});
+  const MediaDetailDialog(
+    this.item, {
+    super.key,
+    required this.statusBarHeight,
+  });
 
   @override
   MediaDetailDialogState createState() => MediaDetailDialogState();
 }
 
 class MediaDetailDialogState extends State<MediaDetailDialog> {
+  List<MoreYouLikeMediaModel> items = [];
   var refreshController = RefreshController();
 
   @override
   void initState() {
     super.initState();
+
+    loadData();
+  }
+
+  void loadData() async {
+    items = await api.loadMoreLike(widget.item.theater_id);
+    setState(() {});
   }
 
   @override
@@ -49,7 +67,7 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // 頂部: 劇集訊息
-                initHeaderView(),
+                initHeaderView(widget.item),
                 24.heightSpace(),
 
                 //
@@ -62,7 +80,6 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
                     controller: refreshController,
                     onRefresh: onRefresh,
                     onLoading: onLoading,
-                    // enablePullUp: true,
                     child: GridView.builder(
                       padding: EdgeInsets.zero,
                       gridDelegate:
@@ -73,9 +90,9 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
                             childAspectRatio: 108.0 / 209.0,
                           ),
                       shrinkWrap: true,
-                      itemCount: 10,
+                      itemCount: items.length,
                       itemBuilder: (context, index) {
-                        return initCell(index);
+                        return initCell(items[index]);
                       },
                     ),
                   ),
@@ -99,7 +116,7 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
   }
 
   // 頂部: 劇集訊息
-  Widget initHeaderView() {
+  Widget initHeaderView(MediaDetailModel item) {
     return Column(
       children: [
         Row(
@@ -108,42 +125,40 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
             SizedBox(
               width: 108,
               height: 143,
-              child: MediaCover(imageUrl: 'testtest', tag: '', playCount: 0),
+              child: MediaCover(
+                imageUrl: item.cover_img,
+                tag: item.tag_title,
+                playCount: item.play_count,
+              ),
             ),
             16.widthSpace(),
 
             // 名稱與描述
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'The two Faces of the gingss',
-                  style: inter500_16,
-                  maxLines: 2,
-                ),
-                12.heightSpace(),
-                Text('Dramas on trend', style: inter400_12_50),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(item.theater_name, style: inter500_16, maxLines: 2),
+                  12.heightSpace(),
+                  AlertText('视频标签', style: inter400_12_50),
+                ],
+              ),
             ),
           ],
         ),
 
         //
         12.heightSpace(),
-        Text(
-          'You need to play 1 first and then 2 to win. There is no skill in this game, as long as you dare to bet Come and place and place your bets,Come to play 1 first and then 2 to win. There is no skill in this game, as long as you dare to bet Come and place and place your bets,Come and place your bets,Com…',
-          style: inter400_12,
-          maxLines: 5,
-        ),
+        Text(item.intro, style: inter400_12, maxLines: 5),
       ],
     );
   }
 
   //
-  Widget initCell(int index) {
+  Widget initCell(MoreYouLikeMediaModel item) {
     return GestureDetector(
       onTap: () {
-        print(index);
+        print(item.theater_name);
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -151,16 +166,16 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
         children: [
           AspectRatio(
             aspectRatio: 108.0 / 143.0,
-            child: MediaCover(imageUrl: 'testtest', tag: '', playCount: 0),
+            child: MediaCover(
+              imageUrl: item.cover_img,
+              tag: item.tag_title,
+              playCount: item.play_count,
+            ),
           ),
           8.heightSpace(),
-          Text(
-            'My Ex Begs me to love him again',
-            style: inter500_12,
-            maxLines: 2,
-          ),
+          Text(item.theater_name, style: inter500_12, maxLines: 2),
           4.heightSpace(),
-          Text('Dramas on trend', style: inter400_12_50, maxLines: 1),
+          Text(item.intro, style: inter400_12_50, maxLines: 1),
         ],
       ),
     );

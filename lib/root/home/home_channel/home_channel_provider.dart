@@ -31,13 +31,6 @@ class HomeChannelProvider extends ChangeNotifier {
     items = homeChannelMediaItems[index];
   }
 
-  // 設置 BuildContext
-  void setBuildContext(BuildContext context) {
-    // if (context.mounted && (this.context == null || this.context != context)) {
-    //   this.context = context;
-    // }
-  }
-
   //
   Future loadData() async {
     items = await api.loadHomeMediaList(channelId);
@@ -45,13 +38,8 @@ class HomeChannelProvider extends ChangeNotifier {
   }
 
   // 下拉刷新
-  void onRefresh() {
-    loadData();
-    endRefresh();
-  }
-
-  // 上拉加載
-  void onLoading() {
+  void onRefresh() async {
+    await loadData();
     endRefresh();
   }
 

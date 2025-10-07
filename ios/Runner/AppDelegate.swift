@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import FBSDKCoreKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -8,6 +9,24 @@ import UIKit
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     GeneratedPluginRegistrant.register(with: self)
+      ApplicationDelegate.shared.application(
+                  application,
+                  didFinishLaunchingWithOptions: launchOptions
+              )
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  // Handle URL opening for Facebook login
+  override func application(
+    _ app: UIApplication,
+    open url: URL,
+    options: [UIApplication.OpenURLOptionsKey: Any] = [:]
+  ) -> Bool {
+    // Handle Facebook URL scheme
+    if ApplicationDelegate.shared.application(app, open: url, options: options) {
+      return true
+    }
+
+    return super.application(app, open: url, options: options)
   }
 }

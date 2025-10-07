@@ -1,5 +1,6 @@
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/models/media_model.dart';
+import 'package:dashflix/models/more_you_like_media_model.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +15,7 @@ class SearchProvider extends ChangeNotifier {
   var refreshController = RefreshController();
 
   String keyword = '';
-  List<MediaModel> items = [];
+  List<MoreYouLikeMediaModel> items = [];
 
   //
   SearchProvider() {
@@ -65,12 +66,12 @@ class SearchProvider extends ChangeNotifier {
   }
 
   // 點擊: 搜索結果
-  void didPressedMedia(MediaModel item) {
+  void didPressedMedia(MoreYouLikeMediaModel item) {
     Get.to(
       ChangeNotifierProvider(
         create: (context) => MediaDetailProvider(
           theaterId: item.theater_id,
-          initialIndex: item.chapter_id,
+          // initialIndex: item.category_id,
         ),
         child: MediaDetailPage(),
       ),

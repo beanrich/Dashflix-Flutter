@@ -1,85 +1,34 @@
 {
   "project_info": {
-    "project_number": "663444186705",
-    "project_id": "dashflix-bbdde",
-    "storage_bucket": "dashflix-bbdde.firebasestorage.app"
+    "project_number": "17377638623",
+    "project_id": "dashflix-90e97",
+    "storage_bucket": "dashflix-90e97.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:663444186705:android:8938e765ca607eb4947a70",
+        "mobilesdk_app_id": "1:17377638623:android:a75b1f51a27586d627516a",
         "android_client_info": {
-          "package_name": "com.example.dashflix"
+          "package_name": "com.sp.dashflix"
         }
       },
       "oauth_client": [
         {
-          "client_id": "663444186705-rq0vav92kk14ijki4qn2r590lghjrr99.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.dashflix",
-            "certificate_hash": "3b442e6f047354d52565efe830e335bb9f5a409d"
-          }
-        },
-        {
-          "client_id": "663444186705-rbt2cpfbbj7pq13e15q6dspt0k71799t.apps.googleusercontent.com",
+          "client_id": "17377638623-kkqm8upvg7pi3cg43uijqunr9vkhsjfp.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAHNxWjoq20n5Hs8pLKPq3iabVcV9pfm9E"
+          "current_key": "AIzaSyCvzvUjmhHaU4zw-xRTOg44AucQ4TYFrhE"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "663444186705-rbt2cpfbbj7pq13e15q6dspt0k71799t.apps.googleusercontent.com",
+              "client_id": "17377638623-kkqm8upvg7pi3cg43uijqunr9vkhsjfp.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "663444186705-ceu3otmpuoaceb3gs03foo9bq49t9v38.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.dashflix"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:663444186705:android:109a7731b044f7c8947a70",
-        "android_client_info": {
-          "package_name": "com.phshort.dashflix"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "663444186705-rbt2cpfbbj7pq13e15q6dspt0k71799t.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyAHNxWjoq20n5Hs8pLKPq3iabVcV9pfm9E"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "663444186705-rbt2cpfbbj7pq13e15q6dspt0k71799t.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "663444186705-ceu3otmpuoaceb3gs03foo9bq49t9v38.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.dashflix"
-              }
             }
           ]
         }

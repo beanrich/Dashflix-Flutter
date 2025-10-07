@@ -1,4 +1,5 @@
 import 'package:dashflix/models/media_model.dart';
+import 'package:dashflix/models/more_you_like_media_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/home/search/search_provider.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
@@ -153,7 +154,7 @@ class SearchPage extends StatelessWidget {
 
   Widget initCell(
     SearchProvider readProvider,
-    MediaModel item, {
+    MoreYouLikeMediaModel item, {
     bool isHot = false,
     bool isNow = false,
   }) {
@@ -189,9 +190,9 @@ class SearchPage extends StatelessWidget {
                   ),
 
                   8.heightSpace(),
-                  AlertText('关键词', style: inter400_12_50),
+                  AlertText('视频标签', style: inter400_12_50),
                   8.heightSpace(),
-                  AlertText('视频介绍', style: inter400_12_50),
+                  Text(item.intro, style: inter400_12_50, maxLines: 5),
                 ],
               ),
             ),

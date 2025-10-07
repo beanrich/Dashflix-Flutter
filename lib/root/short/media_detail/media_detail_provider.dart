@@ -13,6 +13,7 @@ import 'package:dashflix/root/store/store_page.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -152,12 +153,14 @@ class MediaDetailProvider extends ChangeNotifier {
     if (visController.value >= 1.0) {
       showControl();
     } else {
-      api.addWatchRecord(
-        chapterID: currentChapter.chapter_id,
-        theaterID: currentChapter.theater_id,
-        duration: videoPlayerController!.value.position.inSeconds,
-        sourceType: '1',
-      );
+      if (didInitPlayer && videoPlayerController != null) {
+        api.addWatchRecord(
+          chapterID: currentChapter.chapter_id,
+          theaterID: currentChapter.theater_id,
+          duration: videoPlayerController!.value.position.inSeconds,
+          sourceType: '1',
+        );
+      }
       Get.back();
     }
   }
@@ -257,6 +260,13 @@ class MediaDetailProvider extends ChangeNotifier {
 
     // 初始化 VideoPlayerController
     String url = item.chapter_list[currentIndex].video_hls_url;
+
+    // 防呆: 播放地址為空
+    if (url.isEmpty) {
+      Fluttertoast.showToast(msg: '视频播放失败，应该提示什么信息');
+      return;
+    }
+
     print('即將播放: $url');
     Uri uri = Uri.parse(url);
     videoPlayerController = VideoPlayerController.networkUrl(uri)
@@ -474,7 +484,10 @@ class MediaDetailProvider extends ChangeNotifier {
   // 點擊: 收藏/取消收藏
   void didPressedCollect() async {
     // 防呆: 控制層未展示
-    if (visController.value >= 1.0) return;
+    if (visController.value >= 1.0) {
+      showControl();
+      return;
+    }
 
     //
     bool isCollected = item.is_collect == 1;
@@ -488,6 +501,7 @@ class MediaDetailProvider extends ChangeNotifier {
       auto_unlock: isAutoUnlockNextChapter,
     );
     SmartDialog.dismiss();
+    Fluttertoast.showToast(msg: !isCollected ? '收藏成功' : '取消收藏');
 
     //
     item.is_collect = isCollected ? 0 : 1;
@@ -497,7 +511,10 @@ class MediaDetailProvider extends ChangeNotifier {
   // 點擊: 影集訊息
   void didPressedDetail(BuildContext context) {
     // 防呆: 控制層在隱藏狀態下被點擊
-    if (visController.value <= 0) return;
+    if (visController.value >= 1.0) {
+      showControl();
+      return;
+    }
 
     videoPlayerController?.pause();
 
@@ -509,6 +526,7 @@ class MediaDetailProvider extends ChangeNotifier {
       backgroundColor: Colors.transparent,
       builder: (_) {
         return MediaDetailDialog(
+          item,
           statusBarHeight: MediaQuery.of(context).padding.top,
         );
       },

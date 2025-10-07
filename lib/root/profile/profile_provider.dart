@@ -9,7 +9,8 @@ import 'package:dashflix/root/profile/my_list/my_list_page.dart';
 import 'package:dashflix/root/profile/my_list/my_list_provider.dart';
 import 'package:dashflix/root/profile/setting/setting_page.dart';
 import 'package:dashflix/root/profile/setting/setting_provider.dart';
-import 'package:dashflix/root/profile/signin_page.dart';
+import 'package:dashflix/root/profile/sign_in_page.dart';
+import 'package:dashflix/root/profile/sign_in_provider.dart';
 import 'package:dashflix/root/profile/version_info_page.dart';
 import 'package:dashflix/root/profile/watch_history/watch_history_page.dart';
 import 'package:dashflix/root/profile/watch_history/watch_history_provider.dart';
@@ -29,7 +30,12 @@ class ProfileProvider extends ChangeNotifier {
 
   // 點擊: 登錄
   void didPressedSignIn() {
-    Get.to(SignInPage());
+    Get.to(
+      ChangeNotifierProvider(
+        create: (context) => SignInProvider(),
+        child: SignInPage(),
+      ),
+    );
   }
 
   // 點擊: 個人信息

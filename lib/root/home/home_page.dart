@@ -5,7 +5,6 @@ import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/home/home_channel/home_channel_view.dart';
 import 'package:dashflix/root/home/home_channel/home_channel_provider.dart';
 import 'package:dashflix/root/home/home_provider.dart';
-import 'package:dashflix/root/home/search/search_page.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -14,8 +13,6 @@ import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:http/http.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatelessWidget {
@@ -63,10 +60,8 @@ class HomePage extends StatelessWidget {
             ),
 
             // 底部提示框: 最近看過的劇集( 非訪客才展示 )
-            // if (!userWatchProvider(context).isVisitor &&
-            //     watchProvider.isDisplayWatchedView &&
-            //     watchProvider.watchedHistory.isNotEmpty)
-            if (watchProvider.isDisplayWatchedView &&
+            if (!userWatchProvider(context).isVisitor &&
+                watchProvider.isDisplayWatchedView &&
                 watchProvider.watchedHistory.isNotEmpty)
               Positioned(
                 bottom: 8,

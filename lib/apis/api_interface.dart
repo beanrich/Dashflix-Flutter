@@ -1,21 +1,22 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/basic_model.dart';
+import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
 import 'package:dashflix/models/collect_model.dart';
-import 'package:dashflix/models/episode_model.dart';
 import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
+import 'package:dashflix/models/more_you_like_media_model.dart';
 import 'package:dashflix/models/payment_history_model.dart';
 import 'package:dashflix/models/subscription_package_model.dart';
 import 'package:dashflix/models/watch_advertisement_reward_model.dart';
 import 'package:dashflix/models/sign_result_model.dart';
-import 'package:dashflix/models/theater_detail_model.dart';
 import 'package:dashflix/models/news_model.dart';
 import 'package:dashflix/apis/api_base.dart';
 import 'package:dashflix/models/user_provider.dart';
@@ -80,16 +81,17 @@ class Api {
   }
 
   // 操作: 臉書登錄
-  Future<LoginModel?> doFacebookLogin(Map<String, String> body) async {
-    Map<String, dynamic> body = {
-      'email': 'email',
-      'headimgurl': 'headimgurl',
-      'nickname': 'nickname',
-      'openid': 'openid',
-      'unionid': 'unionid',
-      'openId': 'openId',
-      'avatarUrl': 'avatarUrl',
-    };
+  Future<LoginModel?> doFacebookLogin(Map<String, dynamic> body) async {
+    // var ww = body['3'];
+    // Map<String, dynamic> body = {
+    //   'email': body['email'] ??'',
+    //   'headimgurl':body[' headimgurl'],
+    //   'nickname': body['nickname'],
+    //   'openid': body['openid'],
+    //   'unionid': body['unionid'],
+    //   'openId': body['openId'],
+    //   'avatarUrl': body['avatarUrl'],
+    // };
 
     return (await post(
       '/user/facebookLogin',
@@ -170,7 +172,7 @@ class Api {
   }
 
   // 搜索: 劇集
-  Future<List<MediaModel>> doSearch(
+  Future<List<MoreYouLikeMediaModel>> doSearch(
     String keyword, {
     int pageIndex = 0,
     int pageSize = 10,
@@ -178,33 +180,17 @@ class Api {
     return (await post(
       '/search',
       body: {'keyword': keyword, 'page': pageIndex, 'pageSize': pageSize},
-      model: List<MediaModel>,
-    )).mediaItems;
+      model: List<MoreYouLikeMediaModel>,
+    )).moreYouLikeItems;
   }
 
   // 獲取: 短視頻列表
-  Future loadShortMedias() async {
-    return await post(
+  Future<List<HomeChannelColumnModel>> loadShortMedias() async {
+    return (await post(
       '/column/GetColumnsByTypeCode',
-      body: {'columnTypeCode': 'short'},
-    );
-  }
-
-  // 操作: 首頁劇集列表
-  Future<List<EpisodeModel>?> loadHomeList() async {
-    return await post(
-      '/column/zoneColumnListNew',
-      body: {'zone_type': '1'},
-    ).then((item) {
-      // try {
-      //   // var item = BasicModel.fromJson(value, model: EpisodeModel);
-
-      //   return item.code == 200 ? item.data : null;
-      // } catch (e) {
-      //   Logger().e(e.toString());
-      //   return null;
-      // }
-    });
+      body: {'columnTypeCode': 'Shorts'},
+      model: List<HomeChannelColumnModel>,
+    )).shortItems;
   }
 
   // 獲取: 劇集詳情
@@ -231,9 +217,13 @@ class Api {
     // });
   }
 
-  //
-  Future loadMoreLike() async {
-    return await post('/search/moreLike');
+  // 猜你喜歡
+  Future<List<MoreYouLikeMediaModel>> loadMoreLike(int theater_id) async {
+    return (await post(
+      '/search/moreLike',
+      body: {'theater_id': theater_id},
+      model: List<MoreYouLikeMediaModel>,
+    )).moreYouLikeItems;
   }
 
   // 獲取: 觀看廣告可解鎖的章節數
@@ -403,6 +393,16 @@ class Api {
       body: {'giftCode': code},
       displayToast: true,
     );
+  }
+
+  // 獲取: 訂單號
+  Future loadOrderNo(int gearId) async {
+    String url = Platform.isIOS
+        ? '/order/apple/makeOrder'
+        : '/order/google/makeOrder';
+    int payType = Platform.isIOS ? 2 : 1; // 1: GooglePay, 2: ApplePay
+
+    await post(url, body: {'gearId': gearId, 'payType': payType});
   }
 
   /*

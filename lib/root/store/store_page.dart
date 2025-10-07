@@ -77,6 +77,7 @@ class StorePage extends StatelessWidget {
               onRefresh: () => readProvider.onRefresh(),
               header: DigiplusRefreshHeader(),
               child: ListView(
+                padding: EdgeInsets.zero,
                 children: [
                   // 我的訂閱
                   initMineSubscribeCell(context),
@@ -250,6 +251,13 @@ class StorePage extends StatelessWidget {
     List<Widget> widgets = [];
 
     for (var item in readProvider.items) {
+      if (item.title != '5000金币' &&
+          item.title != '1000金币' &&
+          item.title != '10000金币' &&
+          item.title != '50 coins' &&
+          item.title != '周订阅99') {
+        continue;
+      }
       if (widgets.isNotEmpty) {
         widgets.add(8.heightSpace());
       }
