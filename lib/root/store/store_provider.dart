@@ -1,31 +1,135 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/order_model.dart';
 import 'package:dashflix/models/subscription_package_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/store/store_info_dialog.dart';
 import 'package:dashflix/root/store/subscription_success_dialog.dart';
+import 'package:dashflix/utils/service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+// import 'package:flutter_inapp_purchase/flutter_inapp_purchase.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:pay/pay.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
+import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
+import 'package:uuid/uuid.dart';
+import 'package:uuid/v4.dart';
+
 class StoreProvider extends ChangeNotifier {
-  final RefreshController refreshController = RefreshController();
+  // 外部控制
   bool isShowBack = false; // 是否展示返回按鈕
+
+  //
+  final RefreshController refreshController = RefreshController();
   BuildContext? context;
 
   //
-  final InAppPurchase _inAppPurchase = InAppPurchase.instance;
+  late InAppPurchase inAppPurchase;
   late StreamSubscription<List<PurchaseDetails>> _subscription;
 
   // 可供訂閱的套餐列表
   List<SubscriptionPackageModel> items = [];
 
+  // 蘋果/谷歌平台上設定的套餐
+  List<ProductDetails> productItems = [];
+  // String productID = ''; // 待支付的商品 ID
+  // String orderNo = ''; // 待支付的商品 ID
+
+  // 支付相關
+  SubscriptionPackageModel? digiplusItem; // 紀錄: 即將支付的套餐
+  ProductDetails? platformItem; // 紀錄: 套餐所對應到 Apple/Google 平台的商品
+  OrderModel? orderItem; // 紀錄: 即將支付的訂單訊息
+
+  // 商品 ID
+  Set<String> productIds2 = {
+    // Apple
+    'com.dash.subannual1999',
+    'com.dash.submonthly299',
+    'com.dash.subweekly99',
+    // 'com.dash.subannual1999', // Annual Pass
+    // 'com.dash.submonthly299', // Monthly Pass
+    // 'com.dash.subweekly99', // Weekly Pass
+    // 'com.dash.uat.subweekly99',
+    // 'com.dash.uat.submonthly199',
+    // 'com.dash.uat.subannual1999',
+    // '100000112',
+    // '100000113',
+    // '100000114',
+    'com.dash.uat.100',
+    'com.test.uat.dash1000',
+    'com.test.uat.dash10000',
+    'com.test.uat.dash200',
+    'com.dash.uat.300',
+    'com.test.uat.dash3000',
+    'com.test.uat.dash50',
+    'com.test.uat.dash500',
+    'com.test.uat.dash5000',
+    'com.test.uat.dash1200',
+    'com.dash.uat.first200',
+
+    // 'com.dash.uat.100',
+    'com.dash.uat.200',
+
+    // Android
+    'com.dash.subannual1999.99',
+    'com.dash.submonthly299.99',
+    'com.dash.subweekly99.99',
+    'com.dash.sub',
+    'com.dash.100',
+    'com.dash.300',
+    'annual1999-99',
+  };
+
   //
   StoreProvider({bool showBack = false}) {
     isShowBack = showBack;
+
+    // 初始化: In-App Purchase
+    initInAppPurchase();
+
+    //
     loadData();
+
+    // 獲取: 支付產品列表
+    // loadProducts();
+  }
+
+  // 初始化: In-App-Purchase
+  void initInAppPurchase() async {
+    // Initialize connection
+    // await iap.initConnection();
+
+    // final List<Product> products = await iap.fetchProducts(
+    //   skus: ['product_id'],
+    //   type: ProductQueryType.InApp,
+    // );
+
+    //
+    inAppPurchase = InAppPurchase.instance;
+    _subscription = inAppPurchase.purchaseStream.listen(
+      (purchaseDetailsList) {
+        print('[訂閱的] 收到 initInAppPurchase 回調');
+        _listenToPurchaseUpdated(purchaseDetailsList);
+      },
+      onDone: () {
+        print('[訂閱的] onDonw');
+        _subscription.cancel();
+      },
+      onError: (error) {
+        print('[訂閱的] onError');
+        // Handle any errors from the purchase stream
+        print('Error in purchase stream: $error');
+      },
+    );
   }
 
   @override
@@ -42,72 +146,138 @@ class StoreProvider extends ChangeNotifier {
     }
   }
 
-  void ccc() async {
-    // _subscription.cancel();
-    final Stream<List<PurchaseDetails>> purchaseUpdated =
-        _inAppPurchase.purchaseStream;
-    _subscription = purchaseUpdated.listen(
-      (List<PurchaseDetails> purchaseDetailsList) {
-        _listenToPurchaseUpdated(purchaseDetailsList);
-      },
-      onDone: () {
-        _subscription.cancel();
-      },
-      onError: (Object error) {
-        // handle error here.
-      },
-    );
-  }
-
+  // 監聽: 支付成功回調???
   Future<void> _listenToPurchaseUpdated(
     List<PurchaseDetails> purchaseDetailsList,
   ) async {
+    print('_listenToPurchaseUpdated');
+    print('_listenToPurchaseUpdated');
+    // rew = purchaseDetailsList;
     for (final PurchaseDetails purchaseDetails in purchaseDetailsList) {
-      print(purchaseDetails.productID);
-      // if (purchaseDetails.status == PurchaseStatus.pending) {
-      //   showPendingUI();
-      // } else {
-      //   if (purchaseDetails.status == PurchaseStatus.error) {
-      //     handleError(purchaseDetails.error!);
-      //   } else if (purchaseDetails.status == PurchaseStatus.purchased ||
-      //       purchaseDetails.status == PurchaseStatus.restored) {
-      //     final bool valid = await _verifyPurchase(purchaseDetails);
-      //     if (valid) {
-      //       unawaited(deliverProduct(purchaseDetails));
-      //     } else {
-      //       _handleInvalidPurchase(purchaseDetails);
-      //       return;
-      //     }
-      //   }
-      //   if (Platform.isAndroid) {
-      //     if (!_kAutoConsume && purchaseDetails.productID == _kConsumableId) {
-      //       final InAppPurchaseAndroidPlatformAddition androidAddition =
-      //           _inAppPurchase.getPlatformAddition<
-      //               InAppPurchaseAndroidPlatformAddition>();
-      //       await androidAddition.consumePurchase(purchaseDetails);
-      //     }
-      //   }
-      //   if (purchaseDetails.pendingCompletePurchase) {
-      //     await _inAppPurchase.completePurchase(purchaseDetails);
-      //   }
-      // }
+      if (purchaseDetails.status == PurchaseStatus.canceled) {
+        // User canceled the purchase
+        print('Purchase canceled by user: ${purchaseDetails.productID}');
+        // Implement your logic here, e.g., show a SnackBar, log event.
+      } else if (purchaseDetails.status == PurchaseStatus.purchased) {
+        // Purchase successful
+        print('Purchase successful: ${purchaseDetails.productID}');
+        // Handle successful purchase, e.g., deliver content, verify.
+      } else if (purchaseDetails.status == PurchaseStatus.error) {
+        // An error occurred during the purchase
+        print('Purchase error: ${purchaseDetails.error?.message}');
+        // Handle purchase error.
+      } else if (purchaseDetails.status == PurchaseStatus.restored) {
+        print('purchaseDetails.status == PurchaseStatus.restored');
+
+        print(purchaseDetails.productID);
+        print(purchaseDetails.purchaseID);
+        print(purchaseDetails.transactionDate);
+        print(purchaseDetails.error);
+        print(purchaseDetails.verificationData);
+
+        // 交易時間
+        DateTime transactionDate = DateTime.parse(
+          purchaseDetails.transactionDate ?? '',
+        );
+
+        var diff = DateTime.now().difference(transactionDate);
+
+        // 當支付時間與當前時間超過十秒判斷為已購買過
+        if (diff.inSeconds > 10) {
+          Fluttertoast.showToast(msg: '已购买');
+          return;
+        }
+
+        // 購買/訂閱成功
+        // 更新用戶最新訂閱日期
+        SmartDialog.showLoading();
+        await userReadProvider(globalContext).updateUserInformation();
+        SmartDialog.dismiss();
+
+        var seconds = userReadProvider(context!).subscription_end_time;
+        var dueDate = DateTime.fromMillisecondsSinceEpoch(seconds);
+        var dueDateText = '${dueDate.day}/${dueDate.month}, ${dueDate.year}';
+
+        //
+        var item = digiplusItem ?? SubscriptionPackageModel();
+
+        // 顯示訂閱成功彈窗
+        didSubscriptionSuccessful(item.title, dueDateText);
+      } else {
+        print('其他 ${purchaseDetails.status.toString()}');
+        print('其他 ${purchaseDetails.status.toString()}');
+      }
     }
   }
 
-  void loadData() async {
+  Future loadData() async {
     if (context != null) {
       userReadProvider(context!).updateUserInformation();
     }
 
+    //
+    SmartDialog.showLoading();
     items = await api.loadSubscriptionPackageList();
     notifyListeners();
+
+    //
+    await loadProducts();
+    SmartDialog.dismiss();
+
+    // 測試
+    // if (items.isEmpty) {
+    //   var a = SubscriptionPackageModel();
+    //   a.title = '1';
+    //   a.gearId = 100000112;
+    //   a.appleId = 'SubscriptionPackageModel';
+    //   a.amount = 100;
+
+    //   items.add(a);
+    //   notifyListeners();
+    // }
 
     endRefresh();
   }
 
+  // 獲取: 支付產品列表
+  Future loadProducts() async {
+    //
+    if (Platform.isIOS) {
+      final InAppPurchaseStoreKitPlatformAddition iosPlatformAddition =
+          inAppPurchase
+              .getPlatformAddition<InAppPurchaseStoreKitPlatformAddition>();
+      await iosPlatformAddition.setDelegate(ExamplePaymentQueueDelegate());
+    }
+
+    //
+    List<String> ids = [];
+    for (var item in this.items) {
+      ids.add(Platform.isIOS ? item.appleId : item.googleId);
+    }
+
+    // print('查詢開始');
+    // print(ids);
+    var items = await InAppPurchase.instance.queryProductDetails(Set.from(ids));
+    // print('共 ${items.productDetails.length} 個結果，分別是');
+    // for (var eee in items.productDetails) {
+    //   print('${eee.title} => ${eee.id} ${eee.price}, ${eee.description}');
+    // }
+    // print('查詢結束');
+
+    //
+    if (items.error != null) {
+      print(items.error.toString());
+      productItems = [];
+      return;
+    }
+
+    productItems = items.productDetails;
+  }
+
   // 下拉刷新
   void onRefresh() async {
-    loadData();
+    await loadData();
+    endRefresh();
   }
 
   // 結束刷新
@@ -123,95 +293,109 @@ class StoreProvider extends ChangeNotifier {
 
   // 點擊: 導航列右側的信息按鈕
   void didPressedInfo(BuildContext context) async {
-    //  InappPurchaseServ.getInstance().initListener(context);
-    var f = await InAppPurchase.instance.isAvailable();
-    print(f);
-    Set<String> productIds = {
-      'dashflix_sub_weekly_pass',
-      'dashflix_sub_monthly_pass',
-      'dashflix_consumable_annual_pass',
-    };
-
-    var ee = await InAppPurchase.instance.queryProductDetails(productIds);
-    print(ee);
-    print(ee.productDetails.length);
-
-    if (ee.error != null) {
-      print(ee.error.toString());
-      return;
-    }
-
-    for (var d in ee.productDetails) {
-      print(d.id);
-      print(d.price);
-    }
-
-    return;
-
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) {
-        return StoreInfoDialog();
-      },
+      builder: (context) => StoreInfoDialog(),
     );
   }
 
   // 點擊: 套餐按鈕
   void didPressedPackage(SubscriptionPackageModel item) async {
-    print('didPressedPackage ${item.title}');
+    // 查找對應產品
+    String productId = Platform.isIOS ? item.appleId : item.googleId;
+    ProductDetails? product;
+    for (var loop in productItems) {
+      if (loop.id == productId) {
+        product = loop;
+        break;
+      }
+    }
 
-    // await api.loadOrderNo(item.gearId);
-    // return;
+    // 防呆: 該商品不存在於 Apple/Google 後台
+    if (product == null) {
+      Fluttertoast.showToast(msg: '查无此商品');
+      return;
+    }
+
+    // 查詢訂單號
+    SmartDialog.showLoading();
+    OrderModel order = await api.loadOrderNo(item.gearId);
+    SmartDialog.dismiss();
+
+    // 紀錄
+    // 1. 即將支付的套餐
+    // 2. 套餐所對應到 Apple/Google 平台的商品
+    // 3. 即將支付的訂單訊息
+    digiplusItem = item;
+    orderItem = order;
+    platformItem = product;
+
+    // 拉起支付彈窗
+    doPayment(product, order);
   }
 
-  // const _paymentItems = [
-  //   PaymentItem(
-  //     label: 'Total',
-  //     amount: '99.99',
-  //     status: PaymentItemStatus.final_price,
-  //   ),
-  // ];
+  // 拉起支付彈窗
+  // Sandbox 測試帳號
+  // https://temp-mail.org/
+  // iOS: vesado9247@aiwanlab.com / 0be8939C
+  // iOS: wiyafif433@bllibl.com / 0be8939C
+  // iOS: xohow61479@aiwanlab.com / 0be8939C
+  // Android:
+  void doPayment(ProductDetails item, OrderModel order) async {
+    // 當前設備不支持購買
+    if (await InAppPurchase.instance.isAvailable() != true) {
+      Fluttertoast.showToast(msg: '当前设备不支持购买');
+      return;
+    }
 
-  // Widget cc() async{
-  //   return Container();
+    // 設置商品
+    PurchaseParam purchaseParam = Platform.isIOS
+        ? PurchaseParam(
+            productDetails: item,
+            applicationUserName: order.ext.app_account_token,
+          )
+        : GooglePlayPurchaseParam(
+            productDetails: item,
+            applicationUserName: order.ext.app_account_token,
+          );
 
-  // //   final result = await _payClient.showPaymentSelector(
-  // //   PayProvider.apple_pay,
-  // //   _paymentItems,
-  // // );
-
-  //   // PaymentConfiguration.fromJsonString(defaultapp)
-  //   // return ApplePayButton(
-  //   //   paymentConfiguration: PaymentConfiguration.fromJsonString(
-  //   //     defaultApplePayConfigStri,
-  //   //   ),
-  //   //   paymentItems: _paymentItems,
-  //   //   style: ApplePayButtonStyle.black,
-  //   //   type: ApplePayButtonType.buy,
-  //   //   margin: const EdgeInsets.only(top: 15.0),
-  //   //   onPaymentResult: onApplePayResult,
-  //   //   loadingIndicator: const Center(child: CircularProgressIndicator()),
-  //   // );
-  // }
-
-  // void onApplePayResult(paymentResult) {
-  //   // Send the resulting Apple Pay token to your server / PSP
-  // }
-
-  // void onGooglePayResult(paymentResult) {
-  //   // Send the resulting Google Pay token to your server / PSP
-  // }
+    // 拉起原生支付彈窗
+    await inAppPurchase.buyConsumable(purchaseParam: purchaseParam);
+  }
 
   // 訂閱成功 => 顯示訂閱成功彈窗
-  void didSubscriptionSuccessful(BuildContext context) {
+  void didSubscriptionSuccessful(String packageName, String dueDate) {
     showDialog(
-      context: context,
+      context: globalContext,
       barrierDismissible: false,
       builder: (context) {
-        return SubscriptionSuccessDialog(packageName: '套餐名', dueDate: '截止日');
+        return SubscriptionSuccessDialog(
+          packageName: packageName,
+          dueDate: dueDate,
+        );
       },
     );
+  }
+}
+
+/// Example implementation of the
+/// [`SKPaymentQueueDelegate`](https://developer.apple.com/documentation/storekit/skpaymentqueuedelegate?language=objc).
+///
+/// The payment queue delegate can be implementated to provide information
+/// needed to complete transactions.
+class ExamplePaymentQueueDelegate implements SKPaymentQueueDelegateWrapper {
+  @override
+  bool shouldContinueTransaction(
+    SKPaymentTransactionWrapper transaction,
+    SKStorefrontWrapper storefront,
+  ) {
+    return true;
+  }
+
+  @override
+  bool shouldShowPriceConsent() {
+    return false;
   }
 }

@@ -1,7 +1,6 @@
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
-import 'package:dashflix/utils/widgets/alert_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -53,7 +52,7 @@ class SubscriptionSuccessDialog extends StatelessWidget {
                   children: [
                     Text(local(context).congratulations, style: inter900_24),
                     20.heightSpace(),
-                    AlertText(
+                    Text(
                       '${local(context).subscription_success_tip(packageName)} $dueDate',
                       style: inter500_14,
                       textAlign: TextAlign.center,

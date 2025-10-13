@@ -8,25 +8,33 @@ class TopUpHistoryProvider extends ChangeNotifier {
   List<PaymentHistoryModel> items = [];
 
   TopUpHistoryProvider() {
-    // for (var i = 0; i < 10; i++) {
-    //   items.add(i);
-    // }
     loadData();
   }
 
   // 加載: 數據
   void loadData({int pageIndex = 1}) async {
-    items = await api.loadPaymentHistory();
+    var newItems = await api.loadRechargeHistory(pageIndex);
+
+    if (pageIndex == 1) {
+      items = newItems;
+    } else {
+      items.addAll(newItems);
+    }
+
+    notifyListeners();
   }
 
   // 下拉刷新
   void onRefresh() {
-    loadData();
+    loadData(pageIndex: 1);
     endRefresh();
   }
 
   // 上拉加載
   void onLoading() {
+    int pageIndex = (items.length / 10).toInt() + 1;
+    loadData(pageIndex: pageIndex);
+
     endRefresh();
   }
 
@@ -37,7 +45,7 @@ class TopUpHistoryProvider extends ChangeNotifier {
   }
 
   // 點擊: 紀錄
-  void didPressedAt(int index) {
-    print('didPressedAt $index');
+  void didPressedAt(PaymentHistoryModel item) {
+    print('didPressedAt ${item.recordId}');
   }
 }

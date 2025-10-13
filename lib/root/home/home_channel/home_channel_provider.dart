@@ -7,6 +7,7 @@ import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
+import 'package:dashflix/utils/service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/route_manager.dart';
@@ -60,8 +61,8 @@ class HomeChannelProvider extends ChangeNotifier {
         child: MediaDetailPage(),
       ),
     )?.then((_) {
-      if (globalContext != null) {
-        globalContext!.read<HomeProvider>().loadWatchedHistory();
+      if (globalContext.mounted) {
+        globalContext.read<HomeProvider>().loadWatchedHistory();
       }
     });
   }

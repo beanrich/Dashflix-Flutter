@@ -180,10 +180,6 @@ class UserProvider extends ChangeNotifier {
   // 更新: 用戶訊息
   Future updateUserInformation() async {
     var item = await api.loadUserInformation();
-    // if (item == null) {
-    //   print('發生例外: loadUserInformation 返回空');
-    //   return;
-    // }
 
     //
     uid = item.uid;

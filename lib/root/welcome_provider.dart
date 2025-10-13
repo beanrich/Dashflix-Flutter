@@ -1,3 +1,7 @@
+// import 'dart:nativewrappers/_internal/vm/lib/async_patch.dart';
+
+import 'dart:async';
+
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/api_update_model.dart';
@@ -18,6 +22,12 @@ class WelcomeProvider with ChangeNotifier {
     // 防呆: 鎖
     if (isPreloadData) return;
     isPreloadData = true;
+
+    // Timer.periodic(Duration(seconds: 2), (timer) {
+    //   timer.cancel();
+    //   Get.offAll(RootPage());
+    // });
+    // return;
 
     //
     context.read<UserProvider>().doDeviceLogin().then((_) {

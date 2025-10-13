@@ -1,6 +1,6 @@
+import FBSDKCoreKit
 import Flutter
 import UIKit
-import FBSDKCoreKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -8,11 +8,15 @@ import FBSDKCoreKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+
+    // Facebook
+    ApplicationDelegate.shared.application(
+      application,
+      didFinishLaunchingWithOptions: launchOptions
+    )
+
     GeneratedPluginRegistrant.register(with: self)
-      ApplicationDelegate.shared.application(
-                  application,
-                  didFinishLaunchingWithOptions: launchOptions
-              )
+
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -28,5 +32,14 @@ import FBSDKCoreKit
     }
 
     return super.application(app, open: url, options: options)
+  }
+
+  override func application(
+    _ application: UIApplication,
+    continue userActivity: NSUserActivity,
+    restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
+  ) -> Bool {
+    return super.application(
+      application, continue: userActivity, restorationHandler: restorationHandler)
   }
 }

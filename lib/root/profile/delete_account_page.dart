@@ -53,11 +53,16 @@ class DeleteAccountPage extends StatelessWidget {
 
               // 刪除按鈕
               16.heightSpace(),
-              ColorBorderButton(
-                watchProvider.seconds > 0
-                    ? local(context).delete_account_count(readProvider.seconds)
-                    : local(context).delete_account,
-                onTap: () => readProvider.didPressedDelete(context),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: ColorBorderButton(
+                  watchProvider.seconds > 0
+                      ? local(
+                          context,
+                        ).delete_account_count(readProvider.seconds)
+                      : local(context).delete_account,
+                  onTap: () => readProvider.didPressedDelete(context),
+                ),
               ),
               MediaQuery.of(context).padding.bottom.heightSpace(),
             ],

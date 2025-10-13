@@ -116,23 +116,24 @@ class StorePage extends StatelessWidget {
                   initPackagesView(readProvider),
 
                   // 臨時
-                  16.heightSpace(),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 18),
-                    child: GestureDetector(
-                      onTap: () {
-                        context.read<StoreProvider>().didSubscriptionSuccessful(
-                          context,
-                        );
-                      },
-                      child: Container(
-                        height: 44,
-                        color: Colors.green,
-                        alignment: Alignment.center,
-                        child: Text('臨時: 訂閱成功彈窗'),
-                      ),
-                    ),
-                  ),
+                  // 16.heightSpace(),
+                  // Container(
+                  //   padding: EdgeInsets.symmetric(horizontal: 18),
+                  //   child: GestureDetector(
+                  //     onTap: () {
+                  //       context.read<StoreProvider>().didSubscriptionSuccessful(
+                  //         '套餐名',
+                  //         '截止日',
+                  //       );
+                  //     },
+                  //     child: Container(
+                  //       height: 44,
+                  //       color: Colors.green,
+                  //       alignment: Alignment.center,
+                  //       child: Text('臨時: 訂閱成功彈窗'),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ),
@@ -250,18 +251,21 @@ class StorePage extends StatelessWidget {
   Widget initPackagesView(StoreProvider readProvider) {
     List<Widget> widgets = [];
 
+    // for (int i = 0; i < readProvider.productItems.length; i++) {
+    //   var item = readProvider.items[i];
     for (var item in readProvider.items) {
-      if (item.title != '5000金币' &&
-          item.title != '1000金币' &&
-          item.title != '10000金币' &&
-          item.title != '50 coins' &&
-          item.title != '周订阅99') {
-        continue;
-      }
+      // if (item.title != '5000金币' &&
+      //     item.title != '1000金币' &&
+      //     item.title != '10000金币' &&
+      //     item.title != '50 coins' &&
+      //     item.title != '周订阅99') {
+      //   continue;
+      // }
       if (widgets.isNotEmpty) {
         widgets.add(8.heightSpace());
       }
-      widgets.add(initPaymentCell(readProvider, item, true));
+
+      widgets.add(initPaymentCell(0, readProvider, item, true));
     }
 
     return Column(children: widgets);
@@ -269,28 +273,31 @@ class StorePage extends StatelessWidget {
 
   //
   Widget initPaymentCell(
+    int index,
     StoreProvider readProvider,
     SubscriptionPackageModel item,
-
     bool isEnabled,
   ) {
+    // var ii = readProvider.productItems[index];
+    // print(ii.title);
     Color textColor = Colors.red;
     String imageColor = '';
 
     // 臨時測試
-    if (item.title == '5000金币') {
-      item.day = 1;
-    } else if (item.title == '1000金币') {
-      item.day = 3;
-    } else if (item.title == '10000金币') {
-      item.day = 7;
-    } else if (item.title == '50 coins') {
-      item.day = 30;
-    } else if (item.title == '周订阅99') {
-      item.day = 365;
-    } else {
-      return Container();
-    }
+    item.day = 1;
+    // if (item.title == '5000金币') {
+    //   item.day = 1;
+    // } else if (item.title == '1000金币') {
+    //   item.day = 3;
+    // } else if (item.title == '10000金币') {
+    //   item.day = 7;
+    // } else if (item.title == '50 coins') {
+    //   item.day = 30;
+    // } else if (item.title == '周订阅99') {
+    //   item.day = 365;
+    // } else {
+    //   return Container();
+    // }
 
     // 根據天數選擇背景圖和文字顏色
     switch (item.day) {

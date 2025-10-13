@@ -57,7 +57,8 @@ class FeedbackPage extends StatelessWidget {
                 width: 256,
                 height: 40,
                 child: ColorBorderButton(
-                  'dashflix@spicychiliti.com',
+                  // 'dashflix@spicychiliti.com',
+                  'dash@dashflix.ph',
                   titleTextStyle: inter400_14,
                   onTap: () {
                     context.read<FeedbackProvider>().didPressedMail(context);

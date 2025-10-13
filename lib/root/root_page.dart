@@ -28,7 +28,7 @@ class RootPage extends StatelessWidget {
     RewardPage(), // 獎勵
     StorePage(), // 商店
     ProfilePage(), // 個人訊息
-    TestPage(), // 測試
+    // TestPage(), // 測試
   ];
 
   @override
@@ -67,7 +67,7 @@ class RootPage extends StatelessWidget {
             icon: loadImage(icons[4], watchProvider.pageIndex == 4),
             label: local(context).profile,
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Test'),
+          // BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Test'),
         ],
         currentIndex: watchProvider.pageIndex,
         onTap: (index) => context.read<RootProvider>().didPressedAt(index),

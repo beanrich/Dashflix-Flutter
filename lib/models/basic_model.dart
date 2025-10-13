@@ -10,6 +10,7 @@ import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/more_you_like_media_model.dart';
 import 'package:dashflix/models/news_model.dart';
+import 'package:dashflix/models/order_model.dart';
 import 'package:dashflix/models/payment_history_model.dart';
 import 'package:dashflix/models/subscription_package_model.dart';
 import 'package:dashflix/models/watch_advertisement_reward_model.dart';
@@ -79,6 +80,9 @@ class BasicModel {
 
   // 可供訂閱的套餐列表
   List<SubscriptionPackageModel> subscriptionPackageItems = [];
+
+  // 訂單訊息
+  OrderModel orderItem = OrderModel();
 
   //
   BasicModel();
@@ -165,6 +169,14 @@ class BasicModel {
       }
     }
 
+    // 充值紀錄
+    if (model == List<PaymentHistoryModel>) {
+      var list = data['payRecords'] ?? [];
+      for (var datum in list) {
+        paymentHistory.add(PaymentHistoryModel.fromJson(datum));
+      }
+    }
+
     // 觀影紀錄
     if (model == List<WatchHistoryModel>) {
       for (var datum in data) {
@@ -200,6 +212,11 @@ class BasicModel {
       for (var datum in list) {
         subscriptionPackageItems.add(SubscriptionPackageModel.fromJson(datum));
       }
+    }
+
+    // 訂單訊息
+    if (model == OrderModel) {
+      orderItem = OrderModel.fromJson(data);
     }
   }
 }

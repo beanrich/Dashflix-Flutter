@@ -239,7 +239,7 @@ class MediaDetailPageState extends State<MediaDetailPage>
             initRightViewCell(
               watchProvider.item.is_collect == 1
                   ? 'icon_cancel_collect_40'
-                  : 'icon_save_48',
+                  : 'icon_collect_48',
               watchProvider.item.collect_amount.formatReadability(),
               onTap: () => readProvider.didPressedCollect(),
             ),

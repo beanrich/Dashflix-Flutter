@@ -1,3 +1,4 @@
+import 'package:dashflix/models/payment_history_model.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/profile/top_up_history/top_up_history_provider.dart';
 import 'package:dashflix/utils/colors.dart';
@@ -9,6 +10,7 @@ import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
+import 'package:pay/pay.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -47,6 +49,7 @@ class TopUpHistoryPage extends StatelessWidget {
     return SmartRefresher(
       onRefresh: () => readProvider.onRefresh(),
       onLoading: () => readProvider.onLoading(),
+      enablePullUp: watchProvider.items.length % 10 == 0,
       header: DigiplusRefreshHeader(),
       controller: readProvider.refreshController,
       child: watchProvider.items.isEmpty
@@ -60,16 +63,16 @@ class TopUpHistoryPage extends StatelessWidget {
               separatorBuilder: (context, index) => 8.heightSpace(),
               itemCount: watchProvider.items.length,
               itemBuilder: (context, index) {
-                return initCell(readProvider, index);
+                return initCell(readProvider, readProvider.items[index]);
               },
             ),
     );
   }
 
   //
-  Widget initCell(TopUpHistoryProvider readProvider, int index) {
+  Widget initCell(TopUpHistoryProvider readProvider, PaymentHistoryModel item) {
     return GestureDetector(
-      onTap: () => readProvider.didPressedAt(index),
+      onTap: () => readProvider.didPressedAt(item),
       child: Container(
         padding: EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -82,13 +85,13 @@ class TopUpHistoryPage extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('0 Coins + 0 Bonus', style: inter500_14),
+                Text(item.title, style: inter500_14),
                 12.heightSpace(),
-                Text('2025-09-11 22:21', style: inter400_12),
+                Text(item.createdAt, style: inter400_12),
               ],
             ),
             Text(
-              'PHP 99.00',
+              'PHP ${item.currencyAmount.formatThousandsPlaceholder()}',
               style: interStyle(w500, 14, color: Color(0xFF0BE1AF)),
             ),
           ],

@@ -174,10 +174,8 @@ Future<Map<String, dynamic>> fillBasicInfo(Map<String, dynamic> map) async {
     }
   }
 
-  //
-  // var log = Logger();
-  // log.i(deviceID);
-  // log.i(deviceModel);
+  // 測試
+  // API_DEVICE_ID = '34562576-4666-4481-AAB2-938CFAFE9F8B';
 
   //
   map['ad_id'] = '0';

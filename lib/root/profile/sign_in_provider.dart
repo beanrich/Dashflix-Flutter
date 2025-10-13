@@ -7,6 +7,7 @@ import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/root_page.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/extension/string.dart';
+import 'package:dashflix/utils/service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -39,8 +40,8 @@ class SignInProvider extends ChangeNotifier {
     var info = await FacebookAuth.instance.getUserData();
 
     // 測試
-    info['name'] = 'rommel';
-    info['email'] = 'xxx@gmail.com';
+    // info['name'] = 'rommel';
+    // info['email'] = 'xxx@gmail.com';
 
     //
     SmartDialog.showLoading();
@@ -71,32 +72,59 @@ class SignInProvider extends ChangeNotifier {
     // if (googleAccount != null) {
     //   print('Google登录成功');
     // }
+
+    if (Platform.isIOS) {
+      getGoogleAuthenticate();
+    } else {
+      try {
+        unawaited(
+          GoogleSignIn.instance
+              .initialize(
+                // clientId:
+                //     '174879674929-ou836ghcj42d581kdegd4qvds436b227.apps.googleusercontent.com',
+                serverClientId:
+                    '174879674929-ou836ghcj42d581kdegd4qvds436b227.apps.googleusercontent.com',
+              )
+              .then((_) async {
+                print('通過 step 1');
+                getGoogleAuthenticate();
+              }),
+        );
+      } catch (e) {
+        print(e.toString());
+        print('失敗');
+      }
+    }
+  }
+
+  // 執行Google 登錄
+  void getGoogleAuthenticate() async {
+    final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+
     try {
-      unawaited(
-        GoogleSignIn.instance
-            .initialize(
-              // serverClientId:
-              //     '174879674929-o9etom99qnd30ocm0o558idsj06marc8.apps.googleusercontent.com',
-              // clientId:
-              //     '634821825892-bk0q9ok5ohmvu6mfdrc38lg2gj5ie0cq.apps.googleusercontent.com',
-              serverClientId:
-                  '634821825892-bk0q9ok5ohmvu6mfdrc38lg2gj5ie0cq.apps.googleusercontent.com',
-            )
-            .then((_) async {
-              // 使用最简单的Google Sign-In配置
-              final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+      GoogleSignInAccount? info = await googleSignIn.authenticate();
 
-              // 执行Google登录
-              final GoogleSignInAccount? googleAccount = await googleSignIn
-                  .authenticate();
+      print('getGoogleAuthenticate 通過');
 
-              print(googleAccount?.id);
-              print(googleAccount?.displayName);
-            }),
-      );
+      //
+      if (globalContext.mounted) {
+        SmartDialog.showLoading();
+        await userReadProvider(globalContext).doGoogleLogin(
+          openId: info.id,
+          email: info.email,
+          avatar: info.photoUrl ?? '',
+          name: info.displayName ?? '',
+        );
+        SmartDialog.dismiss();
+
+        if (globalContext.mounted) {
+          jumpToRootPage(globalContext);
+        }
+      }
     } catch (e) {
-      print(e.toString());
-      print('失敗');
+      print('getGoogleAuthenticate 失敗, ${e.toString()}');
+      print('getGoogleAuthenticate 失敗, ${e.toString()}');
+      print('getGoogleAuthenticate 失敗, ${e.toString()}');
     }
   }
 
@@ -133,8 +161,8 @@ class SignInProvider extends ChangeNotifier {
         (credential.givenName ?? '') + (credential.familyName ?? '');
 
     // 測試
-    userId = ''.random(16);
-    userName = ''.random(16);
+    // userId = ''.random(16);
+    // userName = ''.random(16);
 
     // 請求接口
     SmartDialog.showLoading();

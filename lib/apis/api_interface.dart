@@ -13,6 +13,7 @@ import 'package:dashflix/models/collect_model.dart';
 import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/more_you_like_media_model.dart';
+import 'package:dashflix/models/order_model.dart';
 import 'package:dashflix/models/payment_history_model.dart';
 import 'package:dashflix/models/subscription_package_model.dart';
 import 'package:dashflix/models/watch_advertisement_reward_model.dart';
@@ -353,13 +354,29 @@ class Api {
   Future<List<SubscriptionPackageModel>> loadSubscriptionPackageList() async {
     return (await post(
       '/product/getProductList',
+      body: {'position': 'shop'},
       model: List<SubscriptionPackageModel>,
     )).subscriptionPackageItems;
   }
 
   // 獲取: 充值紀錄
-  Future<List<PaymentHistoryModel>> loadPaymentHistory() async {
-    return (await post('/order/getPaymentList')).paymentHistory;
+  // status: 状态 0 订单创建失败(三方) 1等待支付 2 支付成功 3支付失败 4已取消
+  Future<List<PaymentHistoryModel>> loadRechargeHistory(
+    int pageIndex, {
+    String? orderNo,
+  }) async {
+    Map<String, dynamic> body = {'pageNo': pageIndex, 'pageSize': 10};
+    if (orderNo != null && orderNo.isNotEmpty) {
+      body['orderNo'] = orderNo;
+    } else {
+      body['status'] = 2;
+    }
+
+    return (await post(
+      '/order/getPayList',
+      body: body,
+      model: List<PaymentHistoryModel>,
+    )).paymentHistory;
   }
 
   // 獲取: 劇集解鎖紀錄
@@ -396,13 +413,14 @@ class Api {
   }
 
   // 獲取: 訂單號
-  Future loadOrderNo(int gearId) async {
-    String url = Platform.isIOS
-        ? '/order/apple/makeOrder'
-        : '/order/google/makeOrder';
+  Future<OrderModel> loadOrderNo(int gearId) async {
     int payType = Platform.isIOS ? 2 : 1; // 1: GooglePay, 2: ApplePay
 
-    await post(url, body: {'gearId': gearId, 'payType': payType});
+    return (await post(
+      '/order/makeOrder',
+      body: {'gear_id': gearId, 'payType': payType, 'position': 'shop'},
+      model: OrderModel,
+    )).orderItem;
   }
 
   /*

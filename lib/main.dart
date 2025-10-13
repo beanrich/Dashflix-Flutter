@@ -9,6 +9,7 @@ import 'package:dashflix/root/short/media_provider.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:dashflix/root/welcome_page.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_loading.dart';
+import 'package:dashflix/utils/service.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -25,7 +26,7 @@ void main() async {
   // 當 main 函數中有 await 時，需要先調用此方法否則會有警告
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 集成firebase
+  // 集成 Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(const MainApp());
@@ -46,7 +47,7 @@ class MainApp extends StatelessWidget {
     // );
 
     //
-    globalContext ??= globalContext;
+    // globalContext ??= globalContext;
 
     //
     return MultiProvider(
@@ -61,6 +62,7 @@ class MainApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ProfileProvider()),
       ],
       child: GetMaterialApp(
+        navigatorKey: NavigationService.navigatorKey,
         debugShowCheckedModeBanner: IS_DEVELOP_MODE,
         navigatorObservers: [FlutterSmartDialog.observer],
         builder: FlutterSmartDialog.init(

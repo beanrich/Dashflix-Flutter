@@ -5,7 +5,7 @@ import 'package:dashflix/models/news_model.dart';
 import 'package:flutter/material.dart';
 
 //
-BuildContext? globalContext;
+// BuildContext? globalContext;
 
 // 反饋
 NewsModel newsFeedback = NewsModel();
