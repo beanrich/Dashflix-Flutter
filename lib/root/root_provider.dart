@@ -46,8 +46,10 @@ class RootProvider extends ChangeNotifier {
 
   // 點擊: 底部分頁
   void didPressedAt(int index) {
-    // 防呆: 點擊相同模塊
-    if (index == pageIndex) return;
+    // 防呆: 點擊相同模塊, 但排除"我的"模塊
+    if (index == pageIndex && index != 4) {
+      return;
+    }
 
     //
     changePage(index);

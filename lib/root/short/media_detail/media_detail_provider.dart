@@ -408,8 +408,8 @@ class MediaDetailProvider extends ChangeNotifier {
       print('未完待續');
     } else {
       Get.to(
-        ChangeNotifierProvider(
-          create: (context) => StoreProvider(showBack: true),
+        ChangeNotifierProvider.value(
+          value: StoreProvider(showBack: true),
           child: StorePage(),
         ),
       );

@@ -3,11 +3,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/config.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/root_page.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/extension/string.dart';
 import 'package:dashflix/utils/service.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -63,68 +65,32 @@ class SignInProvider extends ChangeNotifier {
 
   // 點擊: 谷歌登錄
   void didPressedGoogleSignIn() async {
-    // 使用最简单的Google Sign-In配置
-    // final GoogleSignIn googleSignIn = GoogleSignIn();
+    const List<String> scopes = <String>[
+      'email',
+      'https://www.googleapis.com/auth/contacts.readonly',
+    ];
 
-    // // 执行Google登录
-    // final GoogleSignInAccount? googleAccount = await googleSignIn.signIn();
+    var auth = GoogleSignIn(serverClientId: SERVER_CLIENT_ID, scopes: scopes);
+    var info = await auth.signIn();
 
-    // if (googleAccount != null) {
-    //   print('Google登录成功');
-    // }
-
-    if (Platform.isIOS) {
-      getGoogleAuthenticate();
-    } else {
-      try {
-        unawaited(
-          GoogleSignIn.instance
-              .initialize(
-                // clientId:
-                //     '174879674929-ou836ghcj42d581kdegd4qvds436b227.apps.googleusercontent.com',
-                serverClientId:
-                    '174879674929-ou836ghcj42d581kdegd4qvds436b227.apps.googleusercontent.com',
-              )
-              .then((_) async {
-                print('通過 step 1');
-                getGoogleAuthenticate();
-              }),
-        );
-      } catch (e) {
-        print(e.toString());
-        print('失敗');
-      }
+    if (info == null) {
+      Fluttertoast.showToast(msg: '登錄失敗');
+      return;
     }
-  }
 
-  // 執行Google 登錄
-  void getGoogleAuthenticate() async {
-    final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+    if (globalContext.mounted) {
+      SmartDialog.showLoading();
+      await userReadProvider(globalContext).doGoogleLogin(
+        openId: info.id,
+        email: info.email,
+        avatar: info.photoUrl ?? '',
+        name: info.displayName ?? '',
+      );
+      SmartDialog.dismiss();
 
-    try {
-      GoogleSignInAccount? info = await googleSignIn.authenticate();
-
-      print('getGoogleAuthenticate 通過');
-
-      //
       if (globalContext.mounted) {
-        SmartDialog.showLoading();
-        await userReadProvider(globalContext).doGoogleLogin(
-          openId: info.id,
-          email: info.email,
-          avatar: info.photoUrl ?? '',
-          name: info.displayName ?? '',
-        );
-        SmartDialog.dismiss();
-
-        if (globalContext.mounted) {
-          jumpToRootPage(globalContext);
-        }
+        jumpToRootPage(globalContext);
       }
-    } catch (e) {
-      print('getGoogleAuthenticate 失敗, ${e.toString()}');
-      print('getGoogleAuthenticate 失敗, ${e.toString()}');
-      print('getGoogleAuthenticate 失敗, ${e.toString()}');
     }
   }
 

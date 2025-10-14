@@ -31,8 +31,8 @@ class MyAccountProvider extends ChangeNotifier {
   // 點擊: 充值
   void didPressedTopUp() {
     Get.to(
-      ChangeNotifierProvider(
-        create: (_) => StoreProvider(showBack: true),
+      ChangeNotifierProvider.value(
+        value: StoreProvider(showBack: true),
         child: StorePage(),
       ),
     );

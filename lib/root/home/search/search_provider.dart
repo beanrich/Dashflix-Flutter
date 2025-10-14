@@ -59,10 +59,16 @@ class SearchProvider extends ChangeNotifier {
   // 已改變搜索文字
   void didChangedKeyword(String text) async {
     keyword = text;
+    refreshController.requestRefresh();
 
-    await loadData(1);
+    // await loadData(1);
 
-    notifyListeners();
+    // notifyListeners();
+  }
+
+  // 點擊: 搜索按鈕
+  void didPressedSearch() {
+    print('didPressedSearch');
   }
 
   // 點擊: 搜索結果

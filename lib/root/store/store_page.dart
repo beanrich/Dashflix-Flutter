@@ -80,7 +80,8 @@ class StorePage extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 children: [
                   // 我的訂閱
-                  initMineSubscribeCell(context),
+                  if (context.watch<UserProvider>().is_subscription == 1)
+                    initMineSubscribeCell(context),
 
                   Text(
                     local(context).store_tip1,

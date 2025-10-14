@@ -5,6 +5,7 @@ import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/home/home_channel/home_channel_view.dart';
 import 'package:dashflix/root/home/home_channel/home_channel_provider.dart';
 import 'package:dashflix/root/home/home_provider.dart';
+import 'package:dashflix/root/home/widgets/home_search_bar.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/fonts.dart';
@@ -32,6 +33,7 @@ class HomePage extends StatelessWidget {
               children: [
                 // 搜索條
                 initSearchView(readProvider, context),
+                // HomeSearchBar(),
                 12.heightSpace(),
 
                 // 頻道切換
@@ -89,30 +91,10 @@ class HomePage extends StatelessWidget {
           ),
           15.widthSpace(),
           Expanded(
-            child: GestureDetector(
-              onTap: () => readProvider.didPressedSearchBar(),
-              child: Container(
-                height: 42,
-                padding: EdgeInsets.symmetric(horizontal: 15),
-                decoration: BoxDecoration(
-                  color: Color(0xFF404040).withAlpha(128),
-                  borderRadius: BorderRadius.circular(21),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        local(context).search_tip,
-                        style: inter400_16_50,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    16.widthSpace(),
-                    Image.asset('assets/images/utils/icon_search_24.png'),
-                  ],
-                ),
-              ),
+            child: HomeSearchBar(
+              didPressed: () {
+                readProvider.didPressedSearchBar();
+              },
             ),
           ),
         ],

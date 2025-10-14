@@ -174,6 +174,7 @@ class StoreProvider extends ChangeNotifier {
         print(purchaseDetails.transactionDate);
         print(purchaseDetails.error);
         print(purchaseDetails.verificationData);
+        print(purchaseDetails.pendingCompletePurchase);
 
         // 交易時間
         DateTime transactionDate = DateTime.parse(
@@ -305,8 +306,11 @@ class StoreProvider extends ChangeNotifier {
   void didPressedPackage(SubscriptionPackageModel item) async {
     // 查找對應產品
     String productId = Platform.isIOS ? item.appleId : item.googleId;
+    print(productId);
+
     ProductDetails? product;
     for (var loop in productItems) {
+      print(loop.id);
       if (loop.id == productId) {
         product = loop;
         break;
@@ -340,15 +344,26 @@ class StoreProvider extends ChangeNotifier {
   // Sandbox 測試帳號
   // https://temp-mail.org/
   // iOS: vesado9247@aiwanlab.com / 0be8939C
-  // iOS: wiyafif433@bllibl.com / 0be8939C
+  // iOS: wiyafif433@bllibl.com   / 0be8939C
   // iOS: xohow61479@aiwanlab.com / 0be8939C
+  // iOS: gonode3962@arqsis.com   / 0be8939C
+  // iOS: gowejag998@arqsis.com   / 0be8939C
+  // iOS: poxax84729@arqsis.com   / 0be8939C
+  // Android: rommel9630
   // Android:
+  // 登錄 https://play.google.com/console/
+  // 選擇 App Dashflix 或 DashflixUAT
+  // 在左側選擇 Test and release -> Testing -> Internal testing -> Join on the web -> Copy link
+  //
   void doPayment(ProductDetails item, OrderModel order) async {
     // 當前設備不支持購買
     if (await InAppPurchase.instance.isAvailable() != true) {
       Fluttertoast.showToast(msg: '当前设备不支持购买');
       return;
     }
+
+    // 打印令牌
+    print('app_account_token: ${order.ext.app_account_token}');
 
     // 設置商品
     PurchaseParam purchaseParam = Platform.isIOS

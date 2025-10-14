@@ -37,6 +37,9 @@
       "api_key": [
         {
           "current_key": "AIzaSyAHTVu2PQk25xwpzwfEBR0qvY3LDd6Orlk"
+        },
+        {
+          "current_key": "AIzaSyCW1N-W9KdjbmVEKZUkwS-kahKjsylArtQ"
         }
       ],
       "services": {
@@ -61,20 +64,12 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:174879674929:android:09d6ad0b16f3c584eb3b10",
+        "mobilesdk_app_id": "1:174879674929:android:dd9a9da266ca3673eb3b10",
         "android_client_info": {
           "package_name": "com.phshort.dashflix.uat"
         }
       },
       "oauth_client": [
-        {
-          "client_id": "174879674929-dv7jdv46lsp6lebp0t0v7ahodc997r98.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.phshort.dashflix.uat",
-            "certificate_hash": "a463a29d30d49ea951fb87531e30e8ba8d306d1e"
-          }
-        },
         {
           "client_id": "174879674929-ou836ghcj42d581kdegd4qvds436b227.apps.googleusercontent.com",
           "client_type": 3
@@ -83,6 +78,9 @@
       "api_key": [
         {
           "current_key": "AIzaSyAHTVu2PQk25xwpzwfEBR0qvY3LDd6Orlk"
+        },
+        {
+          "current_key": "AIzaSyCW1N-W9KdjbmVEKZUkwS-kahKjsylArtQ"
         }
       ],
       "services": {

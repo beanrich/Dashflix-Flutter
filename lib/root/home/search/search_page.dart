@@ -2,6 +2,7 @@ import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/more_you_like_media_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/home/search/search_provider.dart';
+import 'package:dashflix/root/home/widgets/home_search_bar.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_refresh_header.dart';
@@ -79,6 +80,35 @@ class SearchPage extends StatelessWidget {
     return Container(
       height: 48,
       padding: EdgeInsets.symmetric(horizontal: 12),
+      alignment: Alignment.center,
+      child: Row(
+        children: [
+          Size32Button(
+            child: Icon(
+              Icons.arrow_back_ios_new,
+              color: Colors.white,
+              size: 24,
+            ),
+            onTap: () => Get.back(),
+          ),
+          12.widthSpace(),
+          Expanded(
+            child: SizedBox(
+              height: 42,
+              child: HomeSearchBar(
+                controller: readProvider.textController,
+                didChangedKeyword: (text) =>
+                    readProvider.didChangedKeyword(text),
+                didPressedSearch: () => readProvider.didPressedSearch(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    return Container(
+      height: 48,
+      padding: EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
           Size32Button(
@@ -120,7 +150,7 @@ class SearchPage extends StatelessWidget {
                   //
                   readProvider.textController.text.isEmpty
                       ? GestureDetector(
-                          onTap: didPressedSearch,
+                          // onTap: didPressedSearch,
                           child: Icon(
                             Icons.search,
                             color: Colors.white,
@@ -200,10 +230,5 @@ class SearchPage extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  // 點擊: 搜索按鈕
-  void didPressedSearch() {
-    print('didPressedSearch');
   }
 }

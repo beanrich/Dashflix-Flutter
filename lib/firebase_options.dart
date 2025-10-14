@@ -41,53 +41,51 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCXIk7CMqKSTi-h0eL4Ul2JxfyfNg_RRIY',
-    appId: '1:663444186705:web:835b1fe223d597b5947a70',
-    messagingSenderId: '663444186705',
-    projectId: 'dashflix-bbdde',
-    authDomain: 'dashflix-bbdde.firebaseapp.com',
-    storageBucket: 'dashflix-bbdde.firebasestorage.app',
-    measurementId: 'G-2KMZ5V7EH3',
+    apiKey: 'AIzaSyCMTLr2XQodD9WXAxrwtG4rp939jLw4k4E',
+    appId: '1:174879674929:web:fe9395e1b690284aeb3b10',
+    messagingSenderId: '174879674929',
+    projectId: 'my-project-2024-418511',
+    authDomain: 'my-project-2024-418511.firebaseapp.com',
+    storageBucket: 'my-project-2024-418511.firebasestorage.app',
+    measurementId: 'G-L6LTDXP72Q',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAHNxWjoq20n5Hs8pLKPq3iabVcV9pfm9E',
-    appId: '1:663444186705:android:8938e765ca607eb4947a70',
-    messagingSenderId: '663444186705',
-    projectId: 'dashflix-bbdde',
-    storageBucket: 'dashflix-bbdde.firebasestorage.app',
+    apiKey: 'AIzaSyAHTVu2PQk25xwpzwfEBR0qvY3LDd6Orlk',
+    appId: '1:174879674929:android:9a05e88173f8e82feb3b10',
+    messagingSenderId: '174879674929',
+    projectId: 'my-project-2024-418511',
+    storageBucket: 'my-project-2024-418511.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCnaOgNZECJ-cQbzFG7lMfwmhhkID46a0o',
-    appId: '1:663444186705:ios:8873752e5716de11947a70',
-    messagingSenderId: '663444186705',
-    projectId: 'dashflix-bbdde',
-    storageBucket: 'dashflix-bbdde.firebasestorage.app',
-    androidClientId: '663444186705-rq0vav92kk14ijki4qn2r590lghjrr99.apps.googleusercontent.com',
-    iosClientId: '663444186705-ceu3otmpuoaceb3gs03foo9bq49t9v38.apps.googleusercontent.com',
-    iosBundleId: 'com.example.dashflix',
+    apiKey: 'AIzaSyC6mLkQEbfGoA0XFJF4CxEILkQ8XqlOTC8',
+    appId: '1:174879674929:ios:67358b740fa39240eb3b10',
+    messagingSenderId: '174879674929',
+    projectId: 'my-project-2024-418511',
+    storageBucket: 'my-project-2024-418511.firebasestorage.app',
+    androidClientId: '174879674929-3ibj47jp2jvc5rrs83n1rki9v6hulnie.apps.googleusercontent.com',
+    iosBundleId: 'com.phshort.dashflix.uat',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCnaOgNZECJ-cQbzFG7lMfwmhhkID46a0o',
-    appId: '1:663444186705:ios:8873752e5716de11947a70',
-    messagingSenderId: '663444186705',
-    projectId: 'dashflix-bbdde',
-    storageBucket: 'dashflix-bbdde.firebasestorage.app',
-    androidClientId: '663444186705-rq0vav92kk14ijki4qn2r590lghjrr99.apps.googleusercontent.com',
-    iosClientId: '663444186705-ceu3otmpuoaceb3gs03foo9bq49t9v38.apps.googleusercontent.com',
+    apiKey: 'AIzaSyC6mLkQEbfGoA0XFJF4CxEILkQ8XqlOTC8',
+    appId: '1:174879674929:ios:1e60d1c6c52f77c9eb3b10',
+    messagingSenderId: '174879674929',
+    projectId: 'my-project-2024-418511',
+    storageBucket: 'my-project-2024-418511.firebasestorage.app',
+    androidClientId: '174879674929-3ibj47jp2jvc5rrs83n1rki9v6hulnie.apps.googleusercontent.com',
     iosBundleId: 'com.example.dashflix',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCXIk7CMqKSTi-h0eL4Ul2JxfyfNg_RRIY',
-    appId: '1:663444186705:web:5b7e55b59d114b5e947a70',
-    messagingSenderId: '663444186705',
-    projectId: 'dashflix-bbdde',
-    authDomain: 'dashflix-bbdde.firebaseapp.com',
-    storageBucket: 'dashflix-bbdde.firebasestorage.app',
-    measurementId: 'G-4CSKP4HSZ4',
+    apiKey: 'AIzaSyCMTLr2XQodD9WXAxrwtG4rp939jLw4k4E',
+    appId: '1:174879674929:web:795995948aa7fefaeb3b10',
+    messagingSenderId: '174879674929',
+    projectId: 'my-project-2024-418511',
+    authDomain: 'my-project-2024-418511.firebaseapp.com',
+    storageBucket: 'my-project-2024-418511.firebasestorage.app',
+    measurementId: 'G-841303JR1E',
   );
 
 }
