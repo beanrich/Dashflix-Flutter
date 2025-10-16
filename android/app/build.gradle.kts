@@ -8,6 +8,15 @@ plugins {
 }
 
 android {
+    signingConfigs {
+        debug {
+            storeFile file("${rootDir}/key/dashflix")
+            storePassword '111111'
+            keyAlias 'dashflix'
+            keyPassword '111111'
+        }
+    }
+
     namespace = "com.phshort.dashflix.uat"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
@@ -33,10 +42,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig signingConfigs.debug
         }
     }
 }
