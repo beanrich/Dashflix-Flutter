@@ -9,11 +9,11 @@ plugins {
 
 android {
     signingConfigs {
-        debug {
-            storeFile file("${rootDir}/key/dashflix")
-            storePassword '111111'
-            keyAlias 'dashflix'
-            keyPassword '111111'
+        getByName("debug") {
+            storeFile = file("${rootDir}/key/dashflix")
+            storePassword = "111111"
+            keyAlias = "dashflix"
+            keyPassword = "111111"
         }
     }
 
@@ -42,11 +42,11 @@ android {
     }
 
     buildTypes {
-        debug {
-            signingConfig signingConfigs.debug
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("debug")
         }
-        release {
-            signingConfig signingConfigs.debug
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 }
