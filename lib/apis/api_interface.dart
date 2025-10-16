@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/basic_model.dart';
+import 'package:dashflix/models/config_model.dart';
+import 'package:dashflix/models/h5_media_model.dart';
 import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
@@ -150,6 +152,11 @@ class Api {
     return await post('/user/markRevoke');
   }
 
+  // 獲取: 系統配置
+  Future<ConfigModel> loadConfig() async {
+    return (await post('/app/getConfigs', model: ConfigModel)).config;
+  }
+
   // 獲取: 廣告列表
   Future loadAdvertisementList() async {
     return await post('/ad/getShowAdConfigV2');
@@ -186,11 +193,11 @@ class Api {
   }
 
   // 獲取: 短視頻列表
-  Future<List<HomeChannelColumnModel>> loadShortMedias() async {
+  Future<List<H5MediaModel>> loadShortMedias() async {
     return (await post(
-      '/column/GetColumnsByTypeCode',
-      body: {'columnTypeCode': 'Shorts'},
-      model: List<HomeChannelColumnModel>,
+      '/column/columnTheaterList',
+      body: {'columnTypePid': '[86]'},
+      model: List<H5MediaModel>,
     )).shortItems;
   }
 
@@ -354,6 +361,7 @@ class Api {
   Future<List<SubscriptionPackageModel>> loadSubscriptionPackageList() async {
     return (await post(
       '/product/getProductList',
+      // '/order/getOrderMethodNew',
       body: {'position': 'shop'},
       model: List<SubscriptionPackageModel>,
     )).subscriptionPackageItems;

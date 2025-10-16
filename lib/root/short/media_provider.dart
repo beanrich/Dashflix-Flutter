@@ -1,4 +1,5 @@
 import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/h5_media_model.dart';
 import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/media_model.dart';
@@ -12,7 +13,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MediaProvider extends ChangeNotifier {
   RefreshController refreshController = RefreshController();
-  List<HomeChannelColumnModel> items = [];
+  List<H5MediaModel> items = [];
   String mediaUrl = '';
 
   MediaProvider() {
@@ -53,12 +54,12 @@ class MediaProvider extends ChangeNotifier {
   }
 
   // 點擊: 觀看全部劇集
-  void didPressedWatchAll(HomeChannelColumnModel item) {
+  void didPressedWatchAll(H5MediaModel item) {
     Get.to(
       ChangeNotifierProvider(
         create: (context) => MediaDetailProvider(
-          theaterId: item.theater.theater_id,
-          initialIndex: item.theater.chapter_id,
+          theaterId: item.detail.theater_id,
+          initialIndex: 0,
         ),
         child: MediaDetailPage(),
       ),

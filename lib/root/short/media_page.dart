@@ -1,3 +1,4 @@
+import 'package:dashflix/models/h5_media_model.dart';
 import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
@@ -47,7 +48,7 @@ class MediaPage extends StatelessWidget {
   Widget initCell(
     MediaProvider readProvider,
     BuildContext context,
-    HomeChannelColumnModel item,
+    H5MediaModel item,
     int index,
   ) {
     return Stack(
@@ -73,7 +74,7 @@ class MediaPage extends StatelessWidget {
   Widget initBottomView(
     MediaProvider readProvider,
     BuildContext context,
-    HomeChannelColumnModel item,
+    H5MediaModel item,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,7 +98,7 @@ class MediaPage extends StatelessWidget {
                   Text(
                     local(
                       context,
-                    ).watch_all_n_episodes(item.jump_info.last_chapter),
+                    ).watch_all_n_episodes(item.detail.last_chapter),
                     style: inter500_12,
                   ),
                 ],

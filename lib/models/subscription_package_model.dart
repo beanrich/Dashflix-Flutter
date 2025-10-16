@@ -51,6 +51,8 @@ class SubscriptionPackageModel {
     amountTitle = map['amountTitle'] ?? '';
     appleId = map['appleId'] ?? '';
     googleId = map['googleId'] ?? '';
+    // appleId = map['apple_id'] ?? '';
+    // googleId = map['google_id'] ?? '';
     appleDiscountCode = map['appleDiscountCode'] ?? '';
     googleDiscountCode = map['googleDiscountCode'] ?? '';
     currentGameCurrency = map['currentGameCurrency'] ?? 0;

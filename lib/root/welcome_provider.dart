@@ -14,7 +14,7 @@ import 'package:provider/provider.dart';
 
 class WelcomeProvider with ChangeNotifier {
   bool isPreloadData = false;
-  int stepTotal = 6;
+  int stepTotal = 7;
   int stepCount = 0;
 
   // 設備登錄、預加載數據
@@ -23,15 +23,13 @@ class WelcomeProvider with ChangeNotifier {
     if (isPreloadData) return;
     isPreloadData = true;
 
-    // Timer.periodic(Duration(seconds: 2), (timer) {
-    //   timer.cancel();
-    //   Get.offAll(RootPage());
-    // });
-    // return;
-
     //
     context.read<UserProvider>().doDeviceLogin().then((_) {
       addStepCount();
+      // 系統配置
+      api.loadConfig().then((item) {
+        addStepCount();
+      });
 
       // 獲取: 首頁公告
       api.loadAnnouncement().then((_) {

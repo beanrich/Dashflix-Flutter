@@ -212,9 +212,9 @@ class StoreProvider extends ChangeNotifier {
   }
 
   Future loadData() async {
-    if (context != null) {
-      userReadProvider(context!).updateUserInformation();
-    }
+    // if (context != null) {
+    //   userReadProvider(context!).updateUserInformation();
+    // }
 
     //
     SmartDialog.showLoading();
@@ -241,7 +241,22 @@ class StoreProvider extends ChangeNotifier {
   }
 
   // 獲取: 支付產品列表
+  // 0. BILLING_RESPONSE_RESULT_OK: Success
+  // 1. BILLING_RESPONSE_RESULT_USER_CANCELED: User pressed back or canceled a dialog
+  // 2. BILLING_RESPONSE_RESULT_SERVICE_UNAVAILABLE: Network connection is down
+  // 3. BILLING_RESPONSE_RESULT_BILLING_UNAVAILABLE: Billing API version is not supported for the type requested
+  // 4. BILLING_RESPONSE_RESULT_ITEM_UNAVAILABLE: Requested product is not available for purchase
+  // 5. BILLING_RESPONSE_RESULT_DEVELOPER_ERROR: Invalid arguments provided to the API. This error can also indicate that the application was not correctly signed or properly set up for In-app Billing in Google Play, or does not have the necessary permissions in its manifest
+  // 6. BILLING_RESPONSE_RESULT_ERROR: Fatal error during the API action
+  // 7. BILLING_RESPONSE_RESULT_ITEM_ALREADY_OWNED: Failure to purchase since item is already owned
+  // 8. BILLING_RESPONSE_RESULT_ITEM_NOT_OWNED: Failure to consume since item is not owned
   Future loadProducts() async {
+    //
+    if (await InAppPurchase.instance.isAvailable() != true) {
+      Fluttertoast.showToast(msg: '当前设备不支持购买');
+      return;
+    }
+
     //
     if (Platform.isIOS) {
       final InAppPurchaseStoreKitPlatformAddition iosPlatformAddition =
@@ -253,17 +268,24 @@ class StoreProvider extends ChangeNotifier {
     //
     List<String> ids = [];
     for (var item in this.items) {
-      ids.add(Platform.isIOS ? item.appleId : item.googleId);
+      print(item.googleId);
+      String sss = Platform.isIOS ? item.appleId : item.googleId;
+      if (sss.isNotEmpty) {
+        ids.add(sss);
+      }
     }
+    ids.add('com.dash.subweekly99.99');
+    // ids.add('com.dash.100');
+    ids.addAll(productIds2);
 
-    // print('查詢開始');
-    // print(ids);
+    print('查詢開始');
+    print(ids);
     var items = await InAppPurchase.instance.queryProductDetails(Set.from(ids));
-    // print('共 ${items.productDetails.length} 個結果，分別是');
-    // for (var eee in items.productDetails) {
-    //   print('${eee.title} => ${eee.id} ${eee.price}, ${eee.description}');
-    // }
-    // print('查詢結束');
+    print('共 ${items.productDetails.length} 個結果，分別是');
+    for (var eee in items.productDetails) {
+      print('${eee.title} => ${eee.id} ${eee.price}, ${eee.description}');
+    }
+    print('查詢結束');
 
     //
     if (items.error != null) {
@@ -307,6 +329,8 @@ class StoreProvider extends ChangeNotifier {
     // 查找對應產品
     String productId = Platform.isIOS ? item.appleId : item.googleId;
     print(productId);
+    productId = 'com.dash.subweekly99.99';
+    // productId = 'com.dash.100';
 
     ProductDetails? product;
     for (var loop in productItems) {
