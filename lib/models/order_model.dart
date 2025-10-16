@@ -1,5 +1,5 @@
 class OrderModel {
-  String orderNo = '';
+  String orderId = '';
   String transOrderId = '';
   String amount = '';
   String currency = '';
@@ -10,13 +10,15 @@ class OrderModel {
 
   OrderModel();
   OrderModel.fromJson(Map<String, dynamic> map) {
-    orderNo = map['orderNo'] ?? '';
+    orderId = map['orderId'] ?? '';
     transOrderId = map['transOrderId'] ?? '';
     amount = map['amount'] ?? '';
     currency = map['currency'] ?? '';
     payType = map['payType'] ?? '';
     status = map['status'] ?? '';
     payUrl = map['payUrl'] ?? '';
+
+    print(map['ext']);
     ext = OrderExtModel.fromJson(map['ext'] ?? {});
   }
 }

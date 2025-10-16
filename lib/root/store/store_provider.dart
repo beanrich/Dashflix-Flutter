@@ -165,6 +165,22 @@ class StoreProvider extends ChangeNotifier {
       } else if (purchaseDetails.status == PurchaseStatus.error) {
         // An error occurred during the purchase
         print('Purchase error: ${purchaseDetails.error?.message}');
+        print(purchaseDetails.error?.code);
+
+        /*
+  SubscriptionPackageModel? digiplusItem; // 紀錄: 即將支付的套餐
+  ProductDetails? platformItem; // 紀錄: 套餐所對應到 Apple/Google 平台的商品
+  OrderModel? orderItem; // 紀錄: 即將支付的訂單訊息
+  */
+        // if (Platform.isAndroid) {
+        //   await api.ssssss(
+        //     orderId: orderItem!.orderId.toString(),
+        //     channel_order_id: digiplusItem!.id.toString(),
+        //     productId: digiplusItem!.gearId.toString(),
+        //     purchase_token: orderItem!.ext.app_account_token,
+        //   );
+        // }
+
         // Handle purchase error.
       } else if (purchaseDetails.status == PurchaseStatus.restored) {
         print('purchaseDetails.status == PurchaseStatus.restored');
@@ -329,7 +345,7 @@ class StoreProvider extends ChangeNotifier {
     // 查找對應產品
     String productId = Platform.isIOS ? item.appleId : item.googleId;
     print(productId);
-    productId = 'com.dash.subweekly99.99';
+    // productId = 'com.dash.subweekly99.99';
     // productId = 'com.dash.100';
 
     ProductDetails? product;
@@ -359,6 +375,11 @@ class StoreProvider extends ChangeNotifier {
     digiplusItem = item;
     orderItem = order;
     platformItem = product;
+
+    //
+    // print(order.orderId);
+    // print(order.ext.app_account_token);
+    // return;
 
     // 拉起支付彈窗
     doPayment(product, order);
@@ -393,7 +414,7 @@ class StoreProvider extends ChangeNotifier {
     PurchaseParam purchaseParam = Platform.isIOS
         ? PurchaseParam(
             productDetails: item,
-            applicationUserName: order.ext.app_account_token,
+            // applicationUserName: order.ext.app_account_token,
           )
         : GooglePlayPurchaseParam(
             productDetails: item,
@@ -401,7 +422,12 @@ class StoreProvider extends ChangeNotifier {
           );
 
     // 拉起原生支付彈窗
-    await inAppPurchase.buyConsumable(purchaseParam: purchaseParam);
+    var sss = await inAppPurchase.buyConsumable(purchaseParam: purchaseParam);
+    if (sss) {
+      print('成功');
+    } else {
+      print('失敗');
+    }
   }
 
   // 訂閱成功 => 顯示訂閱成功彈窗
