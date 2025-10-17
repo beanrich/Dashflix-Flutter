@@ -1,7 +1,10 @@
 import 'dart:io';
 
 import 'package:dashflix/models/basic_model.dart';
+import 'package:dashflix/root/welcome_page.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/get_core.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:dashflix/utils/utils.dart';
@@ -128,6 +131,13 @@ Future<dynamic> apiPost(
         }
         return body;
       } else {
+        // 401 表示 Session 超時(一個月)，需要重新登錄
+        if (item.code == 401) {
+          Get.offAll(WelcomePage());
+          return;
+        }
+
+        //
         if (displayToast) {
           Fluttertoast.showToast(msg: item.msg);
         }
@@ -144,6 +154,12 @@ Future<dynamic> apiPost(
       return null;
     }
   } else {
+    final body = json.decode(response.body);
+    if (body["code"] == 401) {
+      Get.offAll(WelcomePage());
+      return;
+    }
+
     if (isPrintError) {
       Fluttertoast.showToast(msg: '通信失败');
     }
@@ -175,7 +191,7 @@ Future<Map<String, dynamic>> fillBasicInfo(Map<String, dynamic> map) async {
   }
 
   // 測試
-  // API_DEVICE_ID = '34562576-4666-4481-AAB2-938CFAFE9F8B';
+  // API_DEVICE_ID = '34562576-4666-4481-AAB2-938234CFAFE9F8B';
 
   //
   map['ad_id'] = '0';

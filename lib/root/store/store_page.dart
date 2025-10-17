@@ -83,58 +83,11 @@ class StorePage extends StatelessWidget {
                   if (context.watch<UserProvider>().is_subscription == 1)
                     initMineSubscribeCell(context),
 
-                  Text(
-                    local(context).store_tip1,
-                    style: inter400_18,
-                    textAlign: TextAlign.center,
-                  ),
-                  17.heightSpace(),
-
-                  GradientText(
-                    local(context).store_tip2,
-                    style: interStyle(w900, 24),
-                    gradient: LinearGradient(
-                      colors: [
-                        Color(0xFFA800FF),
-                        Color(0xFF4464C4),
-                        Color(0xFF0BE1AF),
-                      ],
-                      begin: AlignmentGeometry.topLeft,
-                      end: AlignmentGeometry.bottomRight,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-
-                  12.heightSpace(),
-                  Text(
-                    local(context).store_tip3,
-                    style: inter400_10_50,
-                    textAlign: TextAlign.center,
-                  ),
-                  33.heightSpace(),
+                  // 中間: 說明文字
+                  initInfoView(context),
 
                   // 套餐列表
-                  initPackagesView(readProvider),
-
-                  // 臨時
-                  // 16.heightSpace(),
-                  // Container(
-                  //   padding: EdgeInsets.symmetric(horizontal: 18),
-                  //   child: GestureDetector(
-                  //     onTap: () {
-                  //       context.read<StoreProvider>().didSubscriptionSuccessful(
-                  //         '套餐名',
-                  //         '截止日',
-                  //       );
-                  //     },
-                  //     child: Container(
-                  //       height: 44,
-                  //       color: Colors.green,
-                  //       alignment: Alignment.center,
-                  //       child: Text('臨時: 訂閱成功彈窗'),
-                  //     ),
-                  //   ),
-                  // ),
+                  initPackagesView(readProvider, context),
                 ],
               ),
             ),
@@ -149,7 +102,7 @@ class StorePage extends StatelessWidget {
     UserProvider userProvider = userReadProvider(context);
 
     // 防呆: 非訂閱中或普通用戶
-    if (userProvider.is_subscription == 1 || userProvider.user_type <= 0) {
+    if (userProvider.is_subscription != 1 || userProvider.user_type <= 0) {
       return Container();
     }
 
@@ -159,62 +112,72 @@ class StorePage extends StatelessWidget {
     switch (userProvider.user_type) {
       case 2:
         title = local(context).weekly_pass;
-        image = 'assets/images/store/background_blue.png';
+        image = 'assets/images/store/background_skin.png';
+        break;
       case 3:
         title = local(context).annual_pass;
         image = 'assets/images/store/background_purple.png';
+        break;
       case 4:
         title = local(context).monthly_pass;
-        image = 'assets/images/store/background_yellow.png';
+        image = 'assets/images/store/background_blue.png';
+        break;
       case 5:
         title = local(context).one_day_pass;
         image = 'assets/images/store/background_blue.png';
+        break;
       default:
         title = local(context).dashflix_pass;
         image = 'assets/images/store/background_blue.png';
+        break;
     }
 
     // 續約日期
     var date = DateTime.fromMillisecondsSinceEpoch(
-      userProvider.user_svip_expire_time,
+      1000 * userProvider.user_svip_expire_time,
     );
     var dateText = '${date.day}/${date.month}, ${date.year}';
 
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(local(context).my_plan, style: inter600_18),
-          12.heightSpace(),
-          Container(
-            height: 72,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
-            clipBehavior: Clip.hardEdge,
-            child: Stack(
-              children: [
-                Positioned.fill(child: Image.asset(image, fit: BoxFit.fill)),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 22),
-                  alignment: Alignment.center,
-                  child: Row(
+    return Padding(
+      padding: EdgeInsets.all(20),
+      child: Container(
+        padding: EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white.withAlpha(15),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(local(context).my_plan, style: inter600_18),
+            12.heightSpace(),
+            Container(
+              height: 72,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              clipBehavior: Clip.hardEdge,
+              child: Stack(
+                children: [
+                  Positioned.fill(child: Image.asset(image, fit: BoxFit.fill)),
+                  Row(
                     children: [
                       20.widthSpace(),
-                      Image.asset('assets/images/store/icon_bonus.png'),
+                      Image.asset('assets/images/store/icon_bonus_33.png'),
                       16.widthSpace(),
                       Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            local(context).monthly_pass,
+                            title,
                             style: interStyle(
                               w700,
                               18,
                               color: Color(0xFF19008F),
                             ),
                           ),
-                          8.heightSpace(),
+                          4.heightSpace(),
                           Text(
                             '${local(context).renewal_data_at}: $dateText',
                             style: interStyle(
@@ -227,98 +190,114 @@ class StorePage extends StatelessWidget {
                       ),
                     ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
+            12.heightSpace(),
+            SizedBox(
+              width: double.infinity,
+              child: Text(
+                Platform.isIOS
+                    ? local(context).store_tip5
+                    : local(context).store_tip4,
+                style: inter400_10,
+                textAlign: TextAlign.left,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // 中間: 說明文字
+  Widget initInfoView(BuildContext context) {
+    return SizedBox(
+      height: 128,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            local(context).store_tip1,
+            style: inter400_18,
+            textAlign: TextAlign.center,
           ),
+          17.heightSpace(),
+
+          GradientText(
+            local(context).store_tip2,
+            style: interStyle(w900, 24),
+            gradient: LinearGradient(
+              colors: [Color(0xFFA800FF), Color(0xFF4464C4), Color(0xFF0BE1AF)],
+              begin: AlignmentGeometry.topLeft,
+              end: AlignmentGeometry.bottomRight,
+            ),
+            textAlign: TextAlign.center,
+          ),
+
           12.heightSpace(),
-          SizedBox(
-            width: double.infinity,
-            child: Text(
-              Platform.isIOS
-                  ? local(context).store_tip5
-                  : local(context).store_tip4,
-              style: inter400_10,
-              textAlign: TextAlign.center,
-            ),
+          Text(
+            local(context).store_tip3,
+            style: inter400_10_50,
+            textAlign: TextAlign.center,
           ),
-          39.heightSpace(),
         ],
       ),
     );
   }
 
   // 初始化: 套餐列表
-  Widget initPackagesView(StoreProvider readProvider) {
+  Widget initPackagesView(StoreProvider readProvider, BuildContext context) {
     List<Widget> widgets = [];
 
-    // for (int i = 0; i < readProvider.productItems.length; i++) {
-    //   var item = readProvider.items[i];
     for (var item in readProvider.items) {
-      // if (item.title != '5000金币' &&
-      //     item.title != '1000金币' &&
-      //     item.title != '10000金币' &&
-      //     item.title != '50 coins' &&
-      //     item.title != '周订阅99') {
-      //   continue;
-      // }
       if (widgets.isNotEmpty) {
         widgets.add(8.heightSpace());
       }
 
-      widgets.add(initPaymentCell(0, readProvider, item, true));
+      widgets.add(initPaymentCell(readProvider, item));
     }
 
-    return Column(children: widgets);
+    return Padding(
+      padding: EdgeInsets.all(20),
+      child: Container(
+        padding: EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white.withAlpha(15),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(local(context).store_tip6, style: inter600_16),
+            16.heightSpace(),
+            Column(children: widgets),
+          ],
+        ),
+      ),
+    );
   }
 
   //
   Widget initPaymentCell(
-    int index,
     StoreProvider readProvider,
-    SubscriptionPackageModel item,
-    bool isEnabled,
-  ) {
-    // var ii = readProvider.productItems[index];
-    // print(ii.title);
-    Color textColor = Colors.red;
+    SubscriptionPackageModel item, {
+    bool isEnabled = true,
+  }) {
+    Color textColor = Colors.black;
     String imageColor = '';
 
-    // 臨時測試
-    item.day = 1;
-    // if (item.title == '5000金币') {
-    //   item.day = 1;
-    // } else if (item.title == '1000金币') {
-    //   item.day = 3;
-    // } else if (item.title == '10000金币') {
-    //   item.day = 7;
-    // } else if (item.title == '50 coins') {
-    //   item.day = 30;
-    // } else if (item.title == '周订阅99') {
-    //   item.day = 365;
-    // } else {
-    //   return Container();
-    // }
-
     // 根據天數選擇背景圖和文字顏色
-    switch (item.day) {
-      case 1:
-        textColor = Color(0xFF6D5000);
-        imageColor = 'gold';
-        break;
-      case 3:
-        textColor = Color(0xFF0C4565);
-        imageColor = 'sky';
-        break;
-      case 7:
+    switch (item.gearType) {
+      case 9: // 週訂閱
         textColor = Color(0xFF6F2C00);
         imageColor = 'skin';
         break;
-      case 30:
+      case 10: // 月訂閱
         textColor = Color(0xFF0E0E60);
         imageColor = 'blue';
         break;
-      case 365:
+      case 11: // 年訂閱
         textColor = Color(0xFF4A156B);
         imageColor = 'purple';
         break;
@@ -334,7 +313,6 @@ class StorePage extends StatelessWidget {
         opacity: isEnabled ? 1 : 0.5,
         child: Container(
           height: 72,
-          margin: EdgeInsets.symmetric(horizontal: 18),
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
           clipBehavior: Clip.hardEdge,
           child: Stack(
@@ -346,15 +324,15 @@ class StorePage extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 22),
+                padding: EdgeInsets.symmetric(horizontal: 16),
                 alignment: Alignment.center,
                 child: Row(
                   children: [
-                    Image.asset('assets/images/store/icon_bonus.png'),
-                    16.widthSpace(),
+                    Image.asset('assets/images/store/icon_bonus_24.png'),
+                    14.widthSpace(),
                     Text(
                       item.title,
-                      style: interStyle(w700, 18, color: textColor),
+                      style: interStyle(w700, 16, color: textColor),
                     ),
                     Spacer(),
                     Row(
@@ -371,7 +349,7 @@ class StorePage extends StatelessWidget {
                         ),
                         Text(
                           item.amount.formatThousandsPlaceholder(),
-                          style: interStyle(w700, 24, color: textColor),
+                          style: interStyle(w700, 20, color: textColor),
                         ),
                       ],
                     ),

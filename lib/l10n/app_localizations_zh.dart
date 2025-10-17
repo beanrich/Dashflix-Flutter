@@ -173,6 +173,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get store_tip5 => '要更改计划，请先在 Apple Store 中取消您当前的订阅。';
 
   @override
+  String get store_tip6 => '解锁无限集数';
+
+  @override
+  String get store_tip7 => '当前设备不支持购买';
+
+  @override
+  String get store_tip8 => '未找到此商品';
+
+  @override
   String get weekly_pass => '周票';
 
   @override
@@ -484,6 +493,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get store_tip5 => '要更改计划，请先在 Apple Store 中取消您当前的订阅。';
 
   @override
+  String get store_tip6 => '解锁无限集数';
+
+  @override
+  String get store_tip7 => '当前设备不支持购买';
+
+  @override
+  String get store_tip8 => '未找到此商品';
+
+  @override
   String get weekly_pass => '周票';
 
   @override
@@ -793,6 +811,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get store_tip5 => '要更改計劃，請先在 Apple Store 中取消您當前的訂閱。';
+
+  @override
+  String get store_tip6 => '解鎖無限集數';
+
+  @override
+  String get store_tip7 => '當前設備不支持購買';
+
+  @override
+  String get store_tip8 => '未找到此商品';
 
   @override
   String get weekly_pass => '週票';

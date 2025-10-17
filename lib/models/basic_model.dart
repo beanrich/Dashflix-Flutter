@@ -2,7 +2,6 @@ import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/config_model.dart';
 import 'package:dashflix/models/h5_media_model.dart';
-import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
@@ -19,7 +18,6 @@ import 'package:dashflix/models/watch_advertisement_reward_model.dart';
 import 'package:dashflix/models/sign_result_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
-import 'package:logger/logger.dart';
 
 // 接口基礎數據模型
 class BasicModel {
@@ -220,7 +218,6 @@ class BasicModel {
     // 可供訂閱的套餐列表
     if (model == List<SubscriptionPackageModel>) {
       var list = data['paymentGears'];
-      // var list = data['once'];
       for (var datum in list) {
         subscriptionPackageItems.add(SubscriptionPackageModel.fromJson(datum));
       }

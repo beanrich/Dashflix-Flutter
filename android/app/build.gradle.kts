@@ -61,6 +61,6 @@ dependencies {
     implementation("com.facebook.android:facebook-login:latest.release")
     implementation(platform("com.google.firebase:firebase-bom:34.3.0"))
     implementation("com.google.firebase:firebase-analytics")
-
+    implementation("com.google.android.gms:play-services-ads:24.7.0")
     debugImplementation("com.reqable.android:user-certificate-trust:1.0.0")
 }

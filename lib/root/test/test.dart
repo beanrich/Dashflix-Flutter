@@ -15,7 +15,6 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:logger/logger.dart';
-import 'package:pay/pay.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
@@ -43,7 +42,7 @@ class TestPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('臨時性功能列表')),
-      body: ListView(children: [initCell('aaa', aaa), initCell('bbb', bbb)]),
+      body: ListView(children: [initCell('bbb', bbb)]),
     );
   }
 
@@ -60,53 +59,6 @@ class TestPage extends StatelessWidget {
         padding: EdgeInsets.only(left: 8, right: 8),
         child: Text(title),
       ),
-    );
-  }
-
-  void aaa() async {
-    var defaultGooglePayConfig = PaymentConfiguration.fromJsonString("""{
-  "apiVersion": 2,
-  "apiVersionMinor": 0,
-  "allowedPaymentMethods": [
-    {
-      "type": "CARD",
-      "parameters": {
-        "allowedAuthMethods": ["PAN_ONLY", "CRYPTOGRAM_3DS"],
-        "allowedCardNetworks": ["AMEX", "DISCOVER", "INTERAC", "JCB", "MASTERCARD", "VISA"]
-      }
-    }
-  ]
-}""");
-
-    var defaultApplePayConfig = PaymentConfiguration.fromJsonString("""{
-  "apiVersion": 2,
-  "apiVersionMinor": 0,
-  "allowedPaymentMethods": [
-    {
-      "type": "CARD",
-      "parameters": {
-        "allowedAuthMethods": ["PAN_ONLY", "CRYPTOGRAM_3DS"],
-        "allowedCardNetworks": ["AMEX", "DISCOVER", "INTERAC", "JCB", "MASTERCARD", "VISA"]
-      }
-    }
-  ]
-}""");
-    return;
-    final Pay _payClient = Pay({
-      PayProvider.google_pay: defaultGooglePayConfig,
-      PayProvider.apple_pay: defaultApplePayConfig,
-    });
-
-    var _paymentItems = [
-      PaymentItem(
-        label: 'Total',
-        amount: '99.99',
-        status: PaymentItemStatus.final_price,
-      ),
-    ];
-    final result = await _payClient.showPaymentSelector(
-      PayProvider.apple_pay,
-      _paymentItems,
     );
   }
 

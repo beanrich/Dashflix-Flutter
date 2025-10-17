@@ -176,6 +176,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'To change plans, cancel your current subscription in the Apple Store first.';
 
   @override
+  String get store_tip6 => 'Unlock unlimited episodes';
+
+  @override
+  String get store_tip7 => 'The current device does not support purchase';
+
+  @override
+  String get store_tip8 => 'No such product found';
+
+  @override
   String get weekly_pass => 'Weekly Pass';
 
   @override

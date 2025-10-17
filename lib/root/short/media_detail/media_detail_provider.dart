@@ -59,6 +59,9 @@ class MediaDetailProvider extends ChangeNotifier {
 
   bool isDragProgressBar = false; // 正在拖動進度條
 
+  // 廣告相關
+  String adid = 'ca-app-pub-5858420570903193~7545389817';
+
   // theaterId: 影集 ID
   // initialIndex: 加載完成後要播放的章節索引
   MediaDetailProvider({int theaterId = 1041, int initialIndex = 0}) {

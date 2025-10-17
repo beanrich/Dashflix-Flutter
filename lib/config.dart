@@ -21,7 +21,7 @@ String URL_DOMAIN_UAT =
 String URL_DOMAIN_ONLINE = 'https://api.going-mars.com/apis'; // 線上環境
 
 // H5
-// String URL_APP_ID = '8003';
+// String URL_APP_ID = '8003';R
 // String URL_CHANNEL_ID = '600001';
 // String URL_APP_KEY = '8b786248bc052a16267beb04686ebb15';
 

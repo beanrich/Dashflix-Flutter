@@ -14,7 +14,7 @@ import 'package:provider/provider.dart';
 
 class WelcomeProvider with ChangeNotifier {
   bool isPreloadData = false;
-  int stepTotal = 7;
+  int stepTotal = 5;
   int stepCount = 0;
 
   // 設備登錄、預加載數據
@@ -27,14 +27,14 @@ class WelcomeProvider with ChangeNotifier {
     context.read<UserProvider>().doDeviceLogin().then((_) {
       addStepCount();
       // 系統配置
-      api.loadConfig().then((item) {
-        addStepCount();
-      });
+      // api.loadConfig().then((item) {
+      //   addStepCount();
+      // });
 
-      // 獲取: 首頁公告
-      api.loadAnnouncement().then((_) {
-        addStepCount();
-      });
+      // // 獲取: 首頁公告
+      // api.loadAnnouncement().then((_) {
+      //   addStepCount();
+      // });
 
       // 3007: 隱私政策
       api.loadNews(newsId: '3007').then((item) {

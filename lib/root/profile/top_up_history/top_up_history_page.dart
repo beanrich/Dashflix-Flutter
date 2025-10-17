@@ -9,8 +9,6 @@ import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart';
-import 'package:pay/pay.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 

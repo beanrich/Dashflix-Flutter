@@ -31,7 +31,7 @@
 			<string>fb</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb395806793258364</string>
+				<string>fb1879469896013132</string>
 			</array>
 		</dict>
 		<dict>
@@ -58,11 +58,11 @@
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FacebookAppID</key>
-	<string>395806793258364</string>
+	<string>1879469896013132</string>
 	<key>FacebookClientToken</key>
-	<string>6fc43ab65e36e37afe75c54e74c150b9</string>
+	<string>2ce8804718e948b1dd6d4733a410b0a3</string>
 	<key>FacebookDisplayName</key>
-	<string>Dashflix</string>
+	<string>DashflixTest</string>
 	<key>GIDClientID</key>
 	<string>174879674929-o9etom99qnd30ocm0o558idsj06marc8.apps.googleusercontent.com</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

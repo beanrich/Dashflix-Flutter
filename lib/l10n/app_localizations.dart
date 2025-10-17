@@ -412,6 +412,24 @@ abstract class AppLocalizations {
   /// **'To change plans, cancel your current subscription in the Apple Store first.'**
   String get store_tip5;
 
+  /// No description provided for @store_tip6.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock unlimited episodes'**
+  String get store_tip6;
+
+  /// No description provided for @store_tip7.
+  ///
+  /// In en, this message translates to:
+  /// **'The current device does not support purchase'**
+  String get store_tip7;
+
+  /// No description provided for @store_tip8.
+  ///
+  /// In en, this message translates to:
+  /// **'No such product found'**
+  String get store_tip8;
+
   /// No description provided for @weekly_pass.
   ///
   /// In en, this message translates to:
