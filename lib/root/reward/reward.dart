@@ -159,16 +159,8 @@ class RewardPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Check In Streak: 1 Days',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.5,
-            ),
-          ),
-          const SizedBox(height: 20),
+          Text('Check In Streak: 1 Days', style: inter600_12),
+          20.heightSpace(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: List.generate(6, (index) {
@@ -180,43 +172,19 @@ class RewardPage extends StatelessWidget {
             width: double.infinity,
             height: 80,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              image: const DecorationImage(
+              image: DecorationImage(
                 image: AssetImage('assets/images/rewards/day_7_bg.png'),
-                fit: BoxFit.cover,
               ),
             ),
-            child: const Center(
+            child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    'Day 7',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    '1 Day Pass',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    'Unlock all series!',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
+                  Text('Day 7', style: inter600_12),
+                  4.heightSpace(),
+                  Text('1 Day Pass', style: inter600_18),
+                  4.heightSpace(),
+                  Text('Unlock all series!', style: inter400_10),
                 ],
               ),
             ),
