@@ -24,7 +24,6 @@ class ProfileProvider extends ChangeNotifier {
   //
   // 已切換到當前分頁
   void didSwitchToCurrentTab(BuildContext context) {
-    print('load data');
     userReadProvider(context).updateUserInformation();
   }
 

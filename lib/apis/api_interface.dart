@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dashflix/models/activity_info_model.dart';
+import 'package:dashflix/models/advertisement_config_model.dart';
+import 'package:dashflix/models/advertisement_launch_model.dart';
 import 'package:dashflix/models/basic_model.dart';
 import 'package:dashflix/models/config_model.dart';
 import 'package:dashflix/models/h5_media_model.dart';
@@ -165,7 +167,8 @@ class Api {
   // 獲取: 首頁頻道列表
   Future<List<HomeChannelModel>> loadHomeChannelList() async {
     return (await post(
-      '/column/zoneColumnListV2',
+      // '/column/zoneColumnListV2',
+      '/column/zoneColumnListNew',
       model: List<HomeChannelModel>,
     )).channelItems;
   }
@@ -431,6 +434,21 @@ class Api {
     )).orderItem;
   }
 
+  // 獲取: 廣告配置
+  Future<AdvertisementConfigModel> loadAdvertisementConfig() async {
+    return (await post(
+      '/ad/getShowAdConfigV2',
+      model: AdvertisementConfigModel,
+    )).advertisementConfig;
+  }
+
+  // 獲取: 啟動廣告
+  Future<LaunchAdvertisementModel> loadLaunchAdvertisement() async {
+    return (await post(
+      '/app/overlayAD',
+      model: LaunchAdvertisementModel,
+    )).advertisementLaunch;
+  }
   /*
 //
 

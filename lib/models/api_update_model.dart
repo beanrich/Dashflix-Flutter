@@ -1,5 +1,6 @@
 // 版本更新
 import 'package:dashflix/config.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class APIUpdateModel {
   String minimumVersion = ''; // 最低支持版本
@@ -34,12 +35,13 @@ class APIUpdateModel {
   bool isNeedUpgrade() {
     // 防呆
     if (latestVersion.isEmpty) return false;
+    if (packageInfo.version.isEmpty) return false;
 
     // 格式化版本號字符串
     String targetVersion = latestVersion;
     targetVersion = targetVersion.replaceAll('v', '');
     targetVersion = targetVersion.replaceAll('V', '');
-    String currentVersion = APP_VERSION;
+    String currentVersion = packageInfo.version;
     currentVersion = currentVersion.replaceAll('v', '');
     currentVersion = currentVersion.replaceAll('V', '');
 

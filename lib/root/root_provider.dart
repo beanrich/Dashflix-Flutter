@@ -25,8 +25,8 @@ class RootProvider extends ChangeNotifier {
   }
 
   // 檢查更新
-  void checkUpgrade() {
-    bool status = updateModel.isNeedUpgrade();
+  void checkUpgrade() async {
+    bool status = await updateModel.isNeedUpgrade();
 
     // 顯示升級彈窗
     if (status && context != null) {

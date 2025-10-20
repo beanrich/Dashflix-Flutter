@@ -253,5 +253,23 @@
     "one_day_pass": "1 DAY PASS",
     "@one_day_pass": {},
     "dashflix_pass": "DASHFLIX PASS",
-    "@dashflix_pass": {}
+    "@dashflix_pass": {},
+    "close": "Close",
+    "@close": {},
+    "seconds": "{value} sec",
+    "@seconds": {
+        "placeholders": {
+            "value": {
+                "type": "int"
+            }
+        }
+    },
+    "incorrect_link": "Incorrect link: {value}",
+    "@incorrect_link": {
+        "placeholders": {
+            "value": {
+                "type": "String"
+            }
+        }
+    }
 }

@@ -322,6 +322,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dashflix_pass => '特殊通行证';
+
+  @override
+  String get close => '关闭';
+
+  @override
+  String seconds(int value) {
+    return '$value秒';
+  }
+
+  @override
+  String incorrect_link(String value) {
+    return '链接有误: $value';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -642,6 +655,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get dashflix_pass => '特殊通行证';
+
+  @override
+  String get close => '关闭';
+
+  @override
+  String seconds(int value) {
+    return '$value秒';
+  }
+
+  @override
+  String incorrect_link(String value) {
+    return '链接有误: $value';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -962,4 +988,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get dashflix_pass => '特殊通行證';
+
+  @override
+  String get close => '關閉';
+
+  @override
+  String seconds(int value) {
+    return '$value秒';
+  }
+
+  @override
+  String incorrect_link(String value) {
+    return '鏈接有誤: $value';
+  }
 }

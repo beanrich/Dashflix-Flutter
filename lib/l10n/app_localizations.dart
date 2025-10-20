@@ -693,6 +693,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DASHFLIX PASS'**
   String get dashflix_pass;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} sec'**
+  String seconds(int value);
+
+  /// No description provided for @incorrect_link.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect link: {value}'**
+  String incorrect_link(String value);
 }
 
 class _AppLocalizationsDelegate

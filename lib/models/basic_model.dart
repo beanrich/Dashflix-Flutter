@@ -1,4 +1,6 @@
 import 'package:dashflix/models/activity_info_model.dart';
+import 'package:dashflix/models/advertisement_config_model.dart';
+import 'package:dashflix/models/advertisement_launch_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/config_model.dart';
 import 'package:dashflix/models/h5_media_model.dart';
@@ -35,6 +37,12 @@ class BasicModel {
 
   // 用戶協議、隱私政策
   NewsModel newsModels = NewsModel();
+
+  // 廣告配置
+  AdvertisementConfigModel advertisementConfig = AdvertisementConfigModel();
+
+  // 啟動廣告
+  LaunchAdvertisementModel advertisementLaunch = LaunchAdvertisementModel();
 
   // 首頁頻道列表
   List<HomeChannelModel> channelItems = [];
@@ -115,6 +123,12 @@ class BasicModel {
     if (model == UserProvider) {
       userModel = UserProvider.fromJson(data);
     }
+
+    // 廣告配置
+    advertisementConfig = AdvertisementConfigModel.fromJson(data);
+
+    // 啟動廣告
+    advertisementLaunch = LaunchAdvertisementModel.fromJson(data);
 
     // 更新
     if (model == APIUpdateModel) {

@@ -97,5 +97,8 @@
     "update_now": "立即更新",
     "unlock_tip": "中間的故事很精彩，千萬不要錯過！",
     "one_day_pass": "1天訂閱",
-    "dashflix_pass": "特殊通行證"
+    "dashflix_pass": "特殊通行證",
+    "close": "關閉",
+    "seconds": "{value}秒",
+    "incorrect_link": "鏈接有誤: {value}"
 }

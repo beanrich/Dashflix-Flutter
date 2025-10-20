@@ -90,7 +90,7 @@ Future<dynamic> apiPost(
   //
   Map<String, String> headers = {
     'Content-Type': 'application/json',
-    'version': APP_VERSION,
+    'version': packageInfo.version,
     'Language': getLocalLanguage(),
     'X-Request-Id': Uuid().v4().replaceAll('-', ''),
     'X-Request-Nonce': Uuid().v4().replaceAll('-', ''),

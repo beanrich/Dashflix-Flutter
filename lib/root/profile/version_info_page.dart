@@ -52,7 +52,7 @@ class VersionInfoPageState extends State<VersionInfoPage> {
                   style: inter500_16,
                 ),
                 12.heightSpace(),
-                Text('V$APP_VERSION', style: inter500_14_50),
+                Text('V${packageInfo.version}', style: inter500_14_50),
                 46.heightSpace(),
                 if (isNeedUpdate)
                   PurpleGradientButton(

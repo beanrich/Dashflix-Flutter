@@ -327,4 +327,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashflix_pass => 'DASHFLIX PASS';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String seconds(int value) {
+    return '$value sec';
+  }
+
+  @override
+  String incorrect_link(String value) {
+    return 'Incorrect link: $value';
+  }
 }

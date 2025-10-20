@@ -74,7 +74,7 @@ class ProfilePage extends StatelessWidget {
                   initCell(
                     'menu_info_24',
                     local(context).version_info,
-                    description: 'V$APP_VERSION',
+                    description: 'V${packageInfo.version}',
                     onTap: () => readProvider.didPressedVersionInfo(),
                   ),
                 ],

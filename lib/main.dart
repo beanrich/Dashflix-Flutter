@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:appsflyer_sdk/appsflyer_sdk.dart';
+import 'package:dashflix/appsflyer.dart';
 import 'package:dashflix/config.dart';
 import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/user_provider.dart';
@@ -15,6 +17,7 @@ import 'package:dashflix/utils/service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/route_manager.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'l10n/app_localizations.dart';
 import 'package:dashflix/root/welcome_provider.dart';
@@ -40,6 +43,13 @@ void main() async {
   // 信任自簽憑證 => 用於測試抓包
   // HttpOverrides.global = DevHttpOverrides(proxy: '10.28.9.49:8888');
 
+  // 初始化埋點
+  appsFlyer.init();
+
+  //
+  packageInfo = await PackageInfo.fromPlatform();
+
+  //
   runApp(const MainApp());
 }
 
