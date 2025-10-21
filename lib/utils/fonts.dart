@@ -5,6 +5,7 @@ TextStyle inter900_24 = interStyle(w900, 24);
 TextStyle inter900_18 = interStyle(w900, 18);
 TextStyle inter900_20 = interStyle(w900, 20);
 TextStyle inter700_36 = interStyle(w700, 36);
+TextStyle inter700_32 = interStyle(w700, 32);
 TextStyle inter700_20 = interStyle(w700, 20);
 TextStyle inter700_18 = interStyle(w700, 18);
 TextStyle inter700_16 = interStyle(w700, 16);

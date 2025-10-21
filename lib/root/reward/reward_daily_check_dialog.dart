@@ -1,3 +1,6 @@
+import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/fonts.dart';
+import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
 import 'package:flutter/material.dart';
 
 /// 每日簽到對話框
@@ -19,205 +22,63 @@ class RewardDailyCheckDialog extends StatelessWidget {
       backgroundColor: Colors.transparent,
       child: Container(
         width: 288,
-        height: 398,
+        // height: double.infinity,
         decoration: BoxDecoration(
-          color: const Color(0xFF1C1D21),
-          borderRadius: BorderRadius.circular(12),
+          image: const DecorationImage(
+            //背景圖
+            image: AssetImage(
+              'assets/images/rewards/bg_dialog_daily_check.png',
+            ),
+            fit: BoxFit.fill,
+          ),
         ),
-        child: Stack(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            // 背景裝飾 - 左上角
-            Positioned(
-              left: -67,
-              top: -39,
-              child: Opacity(
-                opacity: 0.1,
-                child: Image.asset(
-                  'assets/images/rewards/icon_bonus_120.png',
-                  width: 180,
-                  height: 180,
-                  fit: BoxFit.contain,
+            30.heightSpace(),
+            Text("Daily Check-In", style: inter900_24),
+            38.heightSpace(),
+            // 中間 Bonus 圖標
+            Image.asset('assets/images/rewards/icon_star_120.png'),
+            8.heightSpace(),
+            // +1 Bonus 文字
+            Text("+1 Bonus", style: inter700_32),
+            17.heightSpace(),
+            // 觀看按鈕
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                backgroundColor: Colors.transparent,
+                shadowColor: Colors.transparent,
+              ),
+              onPressed: onWatchAds,
+              child: Container(
+                width: 256,
+                height: 40,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage('assets/images/rewards/btn_ads_bg.png'),
+                    fit: BoxFit.fill,
+                  ),
+                ),
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 35),
+                    child: Text('Watch Ads And Get Double', style: inter500_12),
+                  ),
                 ),
               ),
             ),
-
-            // 背景裝飾 - 右中
-            Positioned(
-              right: -59,
-              top: 96,
-              child: Opacity(
-                opacity: 0.1,
-                child: Image.asset(
-                  'assets/images/rewards/icon_bonus_120.png',
-                  width: 180,
-                  height: 180,
-                  fit: BoxFit.contain,
-                ),
-              ),
+            // 確認按鈕
+            PurpleGradientButton(
+              width: 256,
+              height: 40,
+              text: 'Confirm',
+              textStyle: inter500_14,
+              onTap: onConfirm,
             ),
 
-            // 背景裝飾 - 左下角
-            Positioned(
-              left: -67,
-              bottom: -20,
-              child: Opacity(
-                opacity: 0.1,
-                child: Image.asset(
-                  'assets/images/rewards/icon_bonus_120.png',
-                  width: 180,
-                  height: 180,
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
-
-            // 內容層
-            Column(
-              children: [
-                // 標題區域
-                Container(
-                  height: 56,
-                  alignment: Alignment.center,
-                  child: const Text(
-                    'Daily Check-In',
-                    style: TextStyle(
-                      fontFamily: 'Roboto',
-                      fontWeight: FontWeight.w900,
-                      fontSize: 24,
-                      height: 28 / 24,
-                      letterSpacing: 1.2,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-
-                // 中間 Bonus 顯示區域
-                Expanded(
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Bonus 圖標
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          // Bonus 圖標
-                          Container(
-                            width: 120,
-                            height: 120,
-                            decoration: BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  color: const Color(0xFFFCC721).withValues(alpha: 0.664),
-                                  offset: const Offset(0, -2),
-                                  blurRadius: 9,
-                                ),
-                                BoxShadow(
-                                  color: const Color(0xFFB943E9),
-                                  offset: const Offset(0, 1),
-                                  blurRadius: 7,
-                                ),
-                              ],
-                            ),
-                            child: Image.asset(
-                              'assets/images/rewards/icon_bonus_120.png',
-                              fit: BoxFit.contain,
-                            ),
-                          ),
-
-                          const SizedBox(height: 16),
-
-                          // Bonus 數量文字
-                          Text(
-                            '+$bonusAmount Bonus',
-                            style: const TextStyle(
-                              fontFamily: 'Roboto',
-                              fontWeight: FontWeight.w700,
-                              fontSize: 32,
-                              height: 38 / 32,
-                              letterSpacing: 1.73333,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-
-                // 按鈕區域
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    children: [
-                      // Watch Ads 按鈕
-                      GestureDetector(
-                        onTap: onWatchAds,
-                        child: Container(
-                          width: double.infinity,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            image: const DecorationImage(
-                              image: AssetImage('assets/images/rewards/btn_ads_bg.png'),
-                              fit: BoxFit.cover,
-                            ),
-                            borderRadius: BorderRadius.circular(80),
-                          ),
-                          child: const Center(
-                            child: Text(
-                              'Watch Ads And Get Double',
-                              style: TextStyle(
-                                fontFamily: 'Roboto',
-                                fontWeight: FontWeight.w500,
-                                fontSize: 12,
-                                height: 14 / 12,
-                                letterSpacing: 0.6,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      // Update Now (確認) 按鈕
-                      GestureDetector(
-                        onTap: onConfirm,
-                        child: Container(
-                          width: double.infinity,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              begin: Alignment.centerLeft,
-                              end: Alignment.centerRight,
-                              colors: [
-                                Color(0xFF5718CC),
-                                Color(0xFF9459FF),
-                              ],
-                            ),
-                            borderRadius: BorderRadius.circular(80),
-                          ),
-                          alignment: Alignment.center,
-                          child: const Text(
-                            'Update Now',
-                            style: TextStyle(
-                              fontFamily: 'Roboto',
-                              fontWeight: FontWeight.w500,
-                              fontSize: 14,
-                              height: 16 / 14,
-                              letterSpacing: 0.7,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: 24),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+            24.heightSpace(),
           ],
         ),
       ),
