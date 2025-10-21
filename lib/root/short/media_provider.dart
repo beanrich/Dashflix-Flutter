@@ -13,7 +13,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MediaProvider extends ChangeNotifier {
   RefreshController refreshController = RefreshController();
-  List<H5MediaModel> items = [];
+  List<HomeChannelColumnModel> items = [];
   String mediaUrl = '';
 
   MediaProvider() {
@@ -54,12 +54,12 @@ class MediaProvider extends ChangeNotifier {
   }
 
   // 點擊: 觀看全部劇集
-  void didPressedWatchAll(H5MediaModel item) {
+  void didPressedWatchAll(HomeChannelColumnModel item) {
     Get.to(
       ChangeNotifierProvider(
         create: (context) => MediaDetailProvider(
-          theaterId: item.detail.theater_id,
-          initialIndex: 0,
+          theaterId: item.theater.theater_id,
+          initialIndex: item.theater.chapter_id,
         ),
         child: MediaDetailPage(),
       ),

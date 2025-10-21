@@ -4,6 +4,7 @@ import 'package:dashflix/models/advertisement_launch_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/config_model.dart';
 import 'package:dashflix/models/h5_media_model.dart';
+import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
@@ -69,7 +70,7 @@ class BasicModel {
   MediaDetailModel mediaDetail = MediaDetailModel();
 
   // 短視頻列表
-  List<H5MediaModel> shortItems = [];
+  List<HomeChannelColumnModel> shortItems = [];
 
   // 充值紀錄
   List<PaymentHistoryModel> paymentHistory = [];
@@ -110,6 +111,8 @@ class BasicModel {
 
     var data = map['data'];
 
+    // return;
+
     // if (isMap && model == null) {
     //   dataMap = data;
     // }
@@ -125,10 +128,14 @@ class BasicModel {
     }
 
     // 廣告配置
-    advertisementConfig = AdvertisementConfigModel.fromJson(data);
+    if (model == AdvertisementConfigModel) {
+      advertisementConfig = AdvertisementConfigModel.fromJson(data);
+    }
 
     // 啟動廣告
-    advertisementLaunch = LaunchAdvertisementModel.fromJson(data);
+    if (model == LaunchAdvertisementModel) {
+      advertisementLaunch = LaunchAdvertisementModel.fromJson(data);
+    }
 
     // 更新
     if (model == APIUpdateModel) {
@@ -168,10 +175,9 @@ class BasicModel {
     }
 
     // 短視頻列表
-    if (model == List<H5MediaModel>) {
-      var list = data['86'];
-      for (var datum in list) {
-        shortItems.add(H5MediaModel.fromJson(datum));
+    if (model == List<HomeChannelColumnModel>) {
+      for (var datum in data) {
+        shortItems.add(HomeChannelColumnModel.fromJson(datum));
       }
     }
 

@@ -15,8 +15,10 @@ import 'package:dashflix/root/welcome_page.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_loading.dart';
 import 'package:dashflix/utils/service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/route_manager.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'l10n/app_localizations.dart';
@@ -46,8 +48,14 @@ void main() async {
   // 初始化埋點
   appsFlyer.init();
 
+  // 廣告
+  MobileAds.instance.initialize();
+
   //
   packageInfo = await PackageInfo.fromPlatform();
+
+  // 鎖定方向，僅支持垂直方向
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   //
   runApp(const MainApp());
@@ -58,10 +66,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //
-    // globalContext ??= globalContext;
-
-    //
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => UserProvider()),

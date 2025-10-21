@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/media_chapter_model.dart';
 import 'package:dashflix/models/media_detail_model.dart';
 import 'package:dashflix/models/user_provider.dart';
@@ -15,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
@@ -41,6 +44,7 @@ class MediaDetailProvider extends ChangeNotifier {
   Timer? timer;
 
   // 播放器相關
+  bool isPreparing = true; // 準備中
   bool didInitPlayer = false; // 是否已初始化播放器
   late VideoPlayerController? videoPlayerController;
   bool isDisposed = false;
@@ -60,12 +64,19 @@ class MediaDetailProvider extends ChangeNotifier {
   bool isDragProgressBar = false; // 正在拖動進度條
 
   // 廣告相關
-  String adid = 'ca-app-pub-5858420570903193~7545389817';
+  InterstitialAd? ad;
+  // String adid = 'ca-app-pub-5858420570903193~7545389817';
 
   // theaterId: 影集 ID
   // initialIndex: 加載完成後要播放的章節索引
   MediaDetailProvider({int theaterId = 1041, int initialIndex = 0}) {
     this.theaterId = theaterId;
+
+    // if (Platform.isIOS) {
+    //   adid = 'ca-app-pub-5858420570903193~4497071564';
+    // } else {
+    //   adid = 'ca-app-pub-5858420570903193~7545389817';
+    // }
 
     // 本地加載: 是否自動解鎖下一集
     loadLocal(theaterId);
@@ -79,6 +90,8 @@ class MediaDetailProvider extends ChangeNotifier {
     isDisposed = true;
     timer?.cancel();
     timer = null;
+    ad?.dispose();
+    ad = null;
     releaseVideoController(); // 釋放 VideoPlayerController
     super.dispose();
   }
@@ -225,7 +238,8 @@ class MediaDetailProvider extends ChangeNotifier {
           chapters,
           currentIndex: currentIndex,
           didPressedAt: (index) {
-            didChangedPage(index, context);
+            pageController.jumpToPage(index);
+            // didChangedPage(index, context);
           },
         );
       },
@@ -339,12 +353,29 @@ class MediaDetailProvider extends ChangeNotifier {
   void didChangedPage(int index, BuildContext context) {
     print('didChangedPage $index');
 
+    // 如果當前已經是付費解鎖的章節，且用戶繼續往後滾動的時候，返回到第一個待解鎖的章節
+    if (index > currentIndex &&
+        (currentChapter.is_unlock || currentChapter.is_ad_unlock)) {
+      print('回退');
+      pageController.jumpToPage(currentIndex);
+      return;
+    }
+
+    releaseVideoController();
+
+    print('往後滾');
+
+    // print(currentChapter.is_unlock);
+    // print(currentChapter.is_ad_unlock);
+
     // 展示控制層
     showControl();
 
     // 更新索引
     currentIndex = index;
     notifyListeners();
+
+    return;
 
     //
     releaseVideoController();
@@ -359,6 +390,7 @@ class MediaDetailProvider extends ChangeNotifier {
     print(currentChapter.is_unlock);
     print(currentChapter.is_ad_unlock);
     print('付費解鎖？');
+    return;
 
     // 付費或解鎖觀看
     showUnlockDialog(context);
@@ -423,17 +455,8 @@ class MediaDetailProvider extends ChangeNotifier {
   void didPressedWatchAd() async {
     print('didPressedWatchAd');
 
-    var isSuccessed = await api.doWatchAdUnlockChapter(
-      chapter_id: currentChapter.chapter_id,
-      theater_id: currentChapter.theater_id,
-    );
-
-    //
-    if (isSuccessed) {
-      item.chapter_list[currentIndex].is_unlock = false;
-      silentDoCollect(); // 靜默執行: 收藏劇集
-      initMediaPlayer();
-    } else {}
+    playAdvertisement();
+    return;
   }
 
   // 靜默執行: 收藏劇集
@@ -537,6 +560,78 @@ class MediaDetailProvider extends ChangeNotifier {
       // autoHideControl();
       videoPlayerController?.play();
     });
+  }
+
+  // 播放: 廣告
+  void playAdvertisement() {
+    //
+    // _createInterstitialAd();
+
+    // for (var item in firebaseAdvertisements.ad_list) {
+    //   print(item.rank);
+    // }
+    // return;
+
+    var ww = firebaseAdvertisements.ad_list.first;
+    print(ww.ad_id_android);
+    print(ww.ad_id_ios);
+
+    SmartDialog.showLoading();
+    _createInterstitialAd(ww.ad_id_android);
+  }
+
+  void _createInterstitialAd(String adUnitId) {
+    InterstitialAd.load(
+      adUnitId: adUnitId,
+      request: AdRequest(),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (InterstitialAd ad) async {
+          SmartDialog.dismiss();
+          this.ad?.dispose();
+          this.ad = null;
+          this.ad = ad;
+
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdShowedFullScreenContent: (InterstitialAd ad) {
+              // Nothing
+            },
+            onAdDismissedFullScreenContent: (InterstitialAd ad) async {
+              ad.dispose();
+
+              // 看完了
+              SmartDialog.showLoading();
+              var isSuccessed = await api.doWatchAdUnlockChapter(
+                theater_id: currentChapter.theater_id,
+                chapter_id: currentChapter.chapter_id,
+              );
+              SmartDialog.dismiss();
+
+              //
+              if (isSuccessed) {
+                item.chapter_list[currentIndex].is_unlock = false;
+                silentDoCollect(); // 靜默執行: 收藏劇集
+                Get.back();
+                initMediaPlayer();
+              } else {
+                //
+              }
+            },
+            onAdFailedToShowFullScreenContent:
+                (InterstitialAd ad, AdError error) {
+                  ad.dispose();
+                },
+          );
+
+          await ad.show();
+        },
+        onAdFailedToLoad: (LoadAdError error) {
+          Fluttertoast.showToast(msg: error.message);
+          print('InterstitialAd failed to load: $error.');
+          print('InterstitialAd failed to load: $error.');
+          print('InterstitialAd failed to load: $error.');
+        },
+      ),
+    );
   }
 }
 

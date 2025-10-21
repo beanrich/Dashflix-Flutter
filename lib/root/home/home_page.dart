@@ -1,5 +1,7 @@
+import 'dart:io';
 import 'dart:ui';
 
+import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/home/home_channel/home_channel_view.dart';
@@ -14,6 +16,7 @@ import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatelessWidget {

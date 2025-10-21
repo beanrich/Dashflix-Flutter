@@ -10,6 +10,7 @@ import 'package:dashflix/root/profile/profile_provider.dart';
 import 'package:dashflix/root/short/media_provider.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 class RootProvider extends ChangeNotifier {
@@ -26,7 +27,7 @@ class RootProvider extends ChangeNotifier {
 
   // 檢查更新
   void checkUpgrade() async {
-    bool status = await updateModel.isNeedUpgrade();
+    bool status = updateModel.isNeedUpgrade();
 
     // 顯示升級彈窗
     if (status && context != null) {

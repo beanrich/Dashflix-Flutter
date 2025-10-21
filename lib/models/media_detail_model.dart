@@ -17,8 +17,8 @@ class MediaDetailModel {
   int tag_color = 0;
   String tag_title = '';
   int subscription_discount = 0;
-  String discount_start_time = '';
-  String discount_end_time = '';
+  int discount_start_time = 0;
+  int discount_end_time = 0;
   String source_host = '';
   int subscription_discount_en = 0;
   int is_collect = 0;
@@ -63,9 +63,9 @@ class MediaDetailModel {
     tag_color = map['tag_color'] ?? 0;
     tag_title = map['tag_title'] ?? '';
     subscription_discount = map['subscription_discount'] ?? 0;
-    discount_start_time = map['discount_start_time'] ?? '';
-    discount_end_time = map['discount_end_time'] ?? '';
-    source_host = map['source_host'] ?? '';
+    discount_start_time = map['discount_start_time'] ?? 0;
+    discount_end_time = map['discount_end_time'] ?? 0;
+    source_host = map['source_host'] ?? 0;
     subscription_discount_en = map['subscription_discount_en'] ?? 0;
     is_collect = map['is_collect'] ?? 0;
     auto_unlock = map['auto_unlock'] ?? 0;

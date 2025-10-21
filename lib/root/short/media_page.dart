@@ -48,7 +48,7 @@ class MediaPage extends StatelessWidget {
   Widget initCell(
     MediaProvider readProvider,
     BuildContext context,
-    H5MediaModel item,
+    HomeChannelColumnModel item,
     int index,
   ) {
     return Stack(
@@ -74,7 +74,7 @@ class MediaPage extends StatelessWidget {
   Widget initBottomView(
     MediaProvider readProvider,
     BuildContext context,
-    H5MediaModel item,
+    HomeChannelColumnModel item,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +98,7 @@ class MediaPage extends StatelessWidget {
                   Text(
                     local(
                       context,
-                    ).watch_all_n_episodes(item.detail.last_chapter),
+                    ).watch_all_n_episodes(item.jump_info.last_chapter),
                     style: inter500_12,
                   ),
                 ],

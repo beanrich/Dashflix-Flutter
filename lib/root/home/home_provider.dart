@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/config.dart';
@@ -16,6 +17,7 @@ import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/state_manager.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 
 class HomeProvider extends ChangeNotifier {
@@ -158,6 +160,27 @@ class HomeProvider extends ChangeNotifier {
   // 點擊: 左上 Logo
   void didPressedLogo(BuildContext context) {
     // Nothing
+
+    // print(firebaseAdvertisements.ad_list);
+    for (var item in firebaseAdvertisements.ad_list) {
+      print(item.ad_id_ios);
+    }
+
+    var ee = firebaseAdvertisements.ad_list.first;
+
+    InterstitialAd? _interstitialAd;
+
+    // _interstitialAd = InterstitialAd();
+
+    // MobileAds.instance.updateRequestConfiguration(ee);
+
+    // InterstitialAd.load(
+    //   adUnitId: 'adUnitId',
+    //   request: AdRequest(),
+    //   adLoadCallback: (c, s, o) {
+    //     //
+    //   },
+    // );
   }
 
   // 點擊: 最近一次的觀影紀錄

@@ -1,3 +1,4 @@
+import 'package:dashflix/models/advertisement_config_model.dart';
 import 'package:dashflix/models/advertisement_launch_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
@@ -21,6 +22,9 @@ APIUpdateModel updateModel = APIUpdateModel();
 
 // 首頁頻道列表
 List<HomeChannelModel> homeChannelItems = [];
+
+//
+AdvertisementConfigModel firebaseAdvertisements = AdvertisementConfigModel();
 
 // 首頁頻道視頻列表
 List<List<HomeChannelMediaModel>> homeChannelMediaItems = [];

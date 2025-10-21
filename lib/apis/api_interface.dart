@@ -167,8 +167,8 @@ class Api {
   // 獲取: 首頁頻道列表
   Future<List<HomeChannelModel>> loadHomeChannelList() async {
     return (await post(
-      // '/column/zoneColumnListV2',
-      '/column/zoneColumnListNew',
+      '/column/zoneColumnListV2',
+      // '/column/zoneColumnListNew',
       model: List<HomeChannelModel>,
     )).channelItems;
   }
@@ -196,11 +196,16 @@ class Api {
   }
 
   // 獲取: 短視頻列表
-  Future<List<H5MediaModel>> loadShortMedias() async {
+  Future<List<HomeChannelColumnModel>> loadShortMedias() async {
+    // return (await post(
+    //   '/column/columnTheaterList',
+    //   body: {'columnTypePid': '[86]'},
+    //   model: List<H5MediaModel>,
+    // )).shortItems;
     return (await post(
-      '/column/columnTheaterList',
-      body: {'columnTypePid': '[86]'},
-      model: List<H5MediaModel>,
+      '/column/GetColumnsByTypeCode',
+      body: {'columnTypeCode': 'Shorts'},
+      model: List<HomeChannelColumnModel>,
     )).shortItems;
   }
 
@@ -448,6 +453,20 @@ class Api {
       '/app/overlayAD',
       model: LaunchAdvertisementModel,
     )).advertisementLaunch;
+  }
+
+  // 紀錄: 已看過廣告
+  Future didWatchAdvertisement(
+    String activity_id,
+    String activity_value_id,
+  ) async {
+    return await post(
+      '/activity/watchAd',
+      body: {
+        'activity_id': activity_id,
+        'activity_value_id': activity_value_id,
+      },
+    );
   }
   /*
 //

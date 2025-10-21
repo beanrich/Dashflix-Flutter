@@ -1,4 +1,4 @@
-package com.phshort.dashflix.uat
+package com.phshort.dashflix
 
 import io.flutter.embedding.android.FlutterActivity
 

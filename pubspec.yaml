@@ -41,7 +41,7 @@ dependencies:
   firebase_core: ^4.1.1
   firebase_analytics: ^12.0.2
   package_info_plus: ^9.0.0
-  # google_mobile_ads: ^6.0.0
+  google_mobile_ads: ^6.0.0
 
 dev_dependencies:
   flutter_test:
