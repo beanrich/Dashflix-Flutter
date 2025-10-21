@@ -100,5 +100,6 @@
     "dashflix_pass": "特殊通行證",
     "close": "關閉",
     "seconds": "{value}秒",
-    "incorrect_link": "鏈接有誤: {value}"
+    "incorrect_link": "鏈接有誤: {value}",
+    "ad_tip1": "播放失敗，請稍後再試。"
 }

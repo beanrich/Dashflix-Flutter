@@ -1,6 +1,6 @@
 import 'package:dashflix/models/activity_info_model.dart';
-import 'package:dashflix/models/advertisement_config_model.dart';
-import 'package:dashflix/models/advertisement_launch_model.dart';
+import 'package:dashflix/models/advertisement/advertisement_config_model.dart';
+import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/config_model.dart';
 import 'package:dashflix/models/h5_media_model.dart';

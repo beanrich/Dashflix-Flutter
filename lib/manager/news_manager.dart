@@ -1,5 +1,5 @@
-import 'package:dashflix/models/advertisement_config_model.dart';
-import 'package:dashflix/models/advertisement_launch_model.dart';
+import 'package:dashflix/models/advertisement/advertisement_config_model.dart';
+import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
 import 'package:dashflix/models/api_update_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';

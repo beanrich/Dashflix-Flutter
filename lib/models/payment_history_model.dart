@@ -11,7 +11,7 @@ class PaymentHistoryModel {
   int status = 0;
   int payType = 0;
   String transOrderId = '';
-  String createdAt = '';
+  String createTime = '';
 
   PaymentHistoryModel();
   PaymentHistoryModel.fromJson(Map<String, dynamic> map) {
@@ -23,6 +23,6 @@ class PaymentHistoryModel {
     status = map['status'] ?? 0;
     payType = map['payType'] ?? 0;
     transOrderId = map['transOrderId'] ?? '';
-    createdAt = map['createdAt'] ?? '';
+    createTime = map['createTime'] ?? '';
   }
 }

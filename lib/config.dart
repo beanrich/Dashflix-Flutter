@@ -8,12 +8,12 @@ bool IS_DEVELOP_MODE = true; // 是否為 UAT 環境
 // 開發中測試用
 // String URL_DOMAIN_UAT = 'https://uatapi.d43c4a2.com/apis';
 // String URL_DOMAIN_UAT = 'https://c66-dashflix-api.dgfat.com/apis'; // UAT 環境
-// String URL_DOMAIN_UAT =
-//     'https://c66-dashflix-api-ext.uatextback66.com/apis'; // UAT 環境
+String URL_DOMAIN_UAT =
+    'https://c66-dashflix-api-ext.uatextback66.com/apis'; // UAT 環境
 // String URL_DOMAIN_UAT = 'http://10.28.3.196:8080/apis'; // Lewis 環境
 
 // 穩定環境
-String URL_DOMAIN_UAT = 'https://api2.spicychiliti.com/apis'; // 舊項目開發環境
+// String URL_DOMAIN_UAT = 'https://api2.spicychiliti.com/apis'; // 舊項目開發環境
 // String URL_DOMAIN_UAT = 'https://api.going-mars.com/apis'; // 舊項目線上環境
 String URL_DOMAIN_ONLINE = 'https://api.going-mars.com/apis'; // 線上環境
 

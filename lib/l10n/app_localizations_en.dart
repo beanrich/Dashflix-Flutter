@@ -340,4 +340,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String incorrect_link(String value) {
     return 'Incorrect link: $value';
   }
+
+  @override
+  String get ad_tip1 => 'Play failed, please try again later.';
 }

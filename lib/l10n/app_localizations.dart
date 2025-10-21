@@ -711,6 +711,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Incorrect link: {value}'**
   String incorrect_link(String value);
+
+  /// No description provided for @ad_tip1.
+  ///
+  /// In en, this message translates to:
+  /// **'Play failed, please try again later.'**
+  String get ad_tip1;
 }
 
 class _AppLocalizationsDelegate

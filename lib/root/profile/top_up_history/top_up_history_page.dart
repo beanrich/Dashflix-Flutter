@@ -85,7 +85,7 @@ class TopUpHistoryPage extends StatelessWidget {
               children: [
                 Text(item.title, style: inter500_14),
                 12.heightSpace(),
-                Text(item.createdAt, style: inter400_12),
+                Text(item.createTime, style: inter400_12),
               ],
             ),
             Text(

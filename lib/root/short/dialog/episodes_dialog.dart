@@ -46,10 +46,6 @@ class EpisodesDialogState extends State<EpisodesDialog> {
     currentIndex = widget.currentIndex;
     pageIndex = (currentIndex / widget.pageSize).floor();
     pageSize = widget.pageSize;
-
-    print(widget.items.length);
-    print(widget.items.length);
-    print(widget.items.length);
   }
 
   @override
@@ -196,21 +192,20 @@ class EpisodesDialogState extends State<EpisodesDialog> {
 
           return initCell(
             mediaIndex,
+            widget.items[mediaIndex],
             context,
-            isViewed: mediaIndex < currentIndex,
-            isLock: mediaIndex >= lockIndex,
+            // isViewed: mediaIndex < currentIndex,
+            // isLock: mediaIndex >= lockIndex,
           );
         },
       ),
     );
   }
 
-  Widget initCell(
-    int index,
-    BuildContext context, {
-    bool isViewed = false,
-    bool isLock = false,
-  }) {
+  Widget initCell(int index, MediaChapterModel item, BuildContext context) {
+    bool isLock = !item.is_unlock && !item.is_ad_unlock;
+    bool isViewed = index < widget.currentIndex; // 已看過
+
     return GestureDetector(
       onTap: () {
         // 防呆: 點擊未解鎖的
@@ -219,18 +214,8 @@ class EpisodesDialogState extends State<EpisodesDialog> {
           return;
         }
 
-        //
-        setState(() {
-          currentIndex = index;
-        });
-
-        // 回調
-        if (widget.didPressedAt != null) {
-          widget.didPressedAt!(index);
-        }
-
-        // 關閉彈窗
-        Get.back();
+        // 點擊: 章節
+        didPressed(index);
       },
       child: Stack(
         children: [
@@ -265,5 +250,21 @@ class EpisodesDialogState extends State<EpisodesDialog> {
         ],
       ),
     );
+  }
+
+  // 點擊: 章節
+  void didPressed(int index) {
+    //
+    setState(() {
+      currentIndex = index;
+    });
+
+    // 回調
+    if (widget.didPressedAt != null) {
+      widget.didPressedAt!(index);
+    }
+
+    // 關閉彈窗
+    Get.back();
   }
 }

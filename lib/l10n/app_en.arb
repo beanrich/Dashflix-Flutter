@@ -271,5 +271,7 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "ad_tip1": "Play failed, please try again later.",
+    "@ad_tip1": {}
 }

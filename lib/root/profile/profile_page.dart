@@ -118,7 +118,12 @@ class ProfilePage extends StatelessWidget {
 
   // 頭像、暱稱、UID
   Widget initProfileView(BuildContext context) {
-    var name = userWatchProvider(context).nickname;
+    // 已登錄: 展示暱稱
+    // 未登錄: 展示 Guest
+    UserProvider userProvider = userWatchProvider(context);
+    var name = userProvider.isBindSocial == 1
+        ? userProvider.nickname
+        : local(context).guest;
 
     return Row(
       mainAxisSize: MainAxisSize.max,

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:dashflix/models/advertisement_launch_model.dart';
+import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
 import 'package:dashflix/root/root_page.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/extension/int.dart';

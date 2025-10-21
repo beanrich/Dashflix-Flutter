@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dashflix/models/activity_info_model.dart';
-import 'package:dashflix/models/advertisement_config_model.dart';
-import 'package:dashflix/models/advertisement_launch_model.dart';
+import 'package:dashflix/models/advertisement/advertisement_config_model.dart';
+import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
 import 'package:dashflix/models/basic_model.dart';
 import 'package:dashflix/models/config_model.dart';
 import 'package:dashflix/models/h5_media_model.dart';
@@ -375,8 +375,13 @@ class Api {
     )).subscriptionPackageItems;
   }
 
-  // 獲取: 充值紀錄
-  // status: 状态 0 订单创建失败(三方) 1等待支付 2 支付成功 3支付失败 4已取消
+  // 獲取: 充值紀錄( 如果有傳入訂單號，則僅查詢該訂單；反之，查詢成功的訂單 )
+  // status 訂單狀態
+  //    0: 訂單創建失敗(三方)
+  //    1: 等待支付
+  //    2: 支付成功
+  //    3: 支付失敗
+  //    4: 已取消
   Future<List<PaymentHistoryModel>> loadRechargeHistory(
     int pageIndex, {
     String? orderNo,
@@ -442,7 +447,8 @@ class Api {
   // 獲取: 廣告配置
   Future<AdvertisementConfigModel> loadAdvertisementConfig() async {
     return (await post(
-      '/ad/getShowAdConfigV2',
+      // '/ad/getShowAdConfigV2',
+      '/ad/getShowConfig',
       model: AdvertisementConfigModel,
     )).advertisementConfig;
   }
@@ -450,7 +456,8 @@ class Api {
   // 獲取: 啟動廣告
   Future<LaunchAdvertisementModel> loadLaunchAdvertisement() async {
     return (await post(
-      '/app/overlayAD',
+      // '/app/overlayAD',
+      '/ad/getOverlayConfig',
       model: LaunchAdvertisementModel,
     )).advertisementLaunch;
   }

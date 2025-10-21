@@ -1,8 +1,8 @@
-import 'package:dashflix/models/advertisement_model.dart';
+import 'package:dashflix/models/advertisement/google_ad_config_model.dart';
 
 class AdvertisementConfigModel {
   AdvertisementResetConfigModel reset_config = AdvertisementResetConfigModel();
-  List<AdvertisementModel> ad_list = [];
+  List<GoogleAdConfigModel> ad_list = [];
 
   AdvertisementConfigModel();
   AdvertisementConfigModel.fromJson(Map<String, dynamic> map) {
@@ -12,7 +12,7 @@ class AdvertisementConfigModel {
 
     var data = map['ad_list'] ?? [];
     for (var datum in data) {
-      ad_list.add(AdvertisementModel.fromJson(datum));
+      ad_list.add(GoogleAdConfigModel.fromJson(datum));
     }
   }
 }

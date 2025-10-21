@@ -15,7 +15,7 @@ import 'package:provider/provider.dart';
 
 class WelcomeProvider with ChangeNotifier {
   bool isPreloadData = false;
-  int stepTotal = 4;
+  int stepTotal = 3;
   int stepCount = 0;
 
   // 設備登錄、預加載數據
@@ -31,19 +31,24 @@ class WelcomeProvider with ChangeNotifier {
       // api.loadHomeChannelList();
       // return;
       // 廣告配置
-      // api.loadAdvertisementConfig();
-
-      // 獲取: 啟動廣告
-      // api.loadLaunchAdvertisement().then((item) {
-      //   launchAdvertisement = item;
-      //   addStepCount();
+      // api.loadAdvertisementConfig().then((item) {
+      //   //
+      //   print(item.ad_list.length);
+      //   print(item.reset_config.max_repeat);
+      //   print(item.ad_list.first.ad_id_android);
       // });
 
-      //
-      api.loadAdvertisementConfig().then((item) {
-        firebaseAdvertisements = item;
+      // 獲取: 啟動廣告
+      api.loadLaunchAdvertisement().then((item) {
+        launchAdvertisement = item;
         addStepCount();
       });
+
+      //
+      // api.loadAdvertisementConfig().then((item) {
+      //   firebaseAdvertisements = item;
+      //   addStepCount();
+      // });
 
       // 系統配置
       // api.loadConfig().then((item) {

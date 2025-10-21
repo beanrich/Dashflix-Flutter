@@ -335,6 +335,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String incorrect_link(String value) {
     return '链接有误: $value';
   }
+
+  @override
+  String get ad_tip1 => '播放失败，请稍后再试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -668,6 +671,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String incorrect_link(String value) {
     return '链接有误: $value';
   }
+
+  @override
+  String get ad_tip1 => '播放失败，请稍后再试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1001,4 +1007,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String incorrect_link(String value) {
     return '鏈接有誤: $value';
   }
+
+  @override
+  String get ad_tip1 => '播放失敗，請稍後再試。';
 }

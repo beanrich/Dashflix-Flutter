@@ -250,12 +250,17 @@ class StorePage extends StatelessWidget {
   Widget initPackagesView(StoreProvider readProvider, BuildContext context) {
     List<Widget> widgets = [];
 
+    // 防呆: 接口尚未返回
+    if (readProvider.items.isEmpty) {
+      return Container();
+    }
+
     for (var item in readProvider.items) {
       if (widgets.isNotEmpty) {
         widgets.add(8.heightSpace());
       }
 
-      widgets.add(initPaymentCell(readProvider, item));
+      widgets.add(initPaymentCell(readProvider, item, context));
     }
 
     return Padding(
@@ -281,11 +286,12 @@ class StorePage extends StatelessWidget {
   //
   Widget initPaymentCell(
     StoreProvider readProvider,
-    SubscriptionPackageModel item, {
-    bool isEnabled = true,
-  }) {
+    SubscriptionPackageModel item,
+    BuildContext context,
+  ) {
     Color textColor = Colors.black;
     String imageColor = '';
+    bool isEnabled = context.read<UserProvider>().is_subscription != 1;
 
     // 根據天數選擇背景圖和文字顏色
     switch (item.gearType) {
