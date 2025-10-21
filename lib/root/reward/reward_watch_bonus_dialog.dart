@@ -52,7 +52,7 @@ class RewardWatchBonusDialog extends StatelessWidget {
             8.heightSpace(),
             Text(
               "Watch $episodes episodes ($episodes/$episodes)",
-              style: inter700_32,
+              style: inter400_12,
             ),
             24.heightSpace(),
             Center(
