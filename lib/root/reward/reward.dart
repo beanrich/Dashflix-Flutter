@@ -1,6 +1,7 @@
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
+import 'reward_daily_check_dialog.dart';
 
 /// 獎勵頁面主頁面
 /// 包含用戶獎勵資訊、簽到系統、每日任務等功能
@@ -17,7 +18,7 @@ class RewardPage extends StatelessWidget {
             77.heightSpace(),
             _buildUserBonusDisplay(),
             24.heightSpace(),
-            _buildDailyCheckInCard(),
+            _buildDailyCheckInCard(context),
             32.heightSpace(),
             _buildNewUserTitle(),
             24.heightSpace(),
@@ -148,7 +149,7 @@ class RewardPage extends StatelessWidget {
 
   /// 構建簽到區域
   /// 包含連續簽到天數、每日簽到獎勵和第7天特殊獎勵
-  Widget _buildDailyCheckInCard() {
+  Widget _buildDailyCheckInCard(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 18),
       padding: const EdgeInsets.all(20),
@@ -168,24 +169,40 @@ class RewardPage extends StatelessWidget {
             }),
           ),
           const SizedBox(height: 16),
-          Container(
-            width: double.infinity,
-            height: 80,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/images/rewards/day_7_bg.png'),
+          GestureDetector(
+            onTap: () {
+              RewardDailyCheckDialog.show(
+                context,
+                bonusAmount: 1,
+                onWatchAds: () {
+                  // TODO: 實現觀看廣告邏輯
+                  Navigator.of(context).pop();
+                },
+                onConfirm: () {
+                  // TODO: 實現確認簽到邏輯
+                  Navigator.of(context).pop();
+                },
+              );
+            },
+            child: Container(
+              width: double.infinity,
+              height: 80,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage('assets/images/rewards/day_7_bg.png'),
+                ),
               ),
-            ),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text('Day 7', style: inter600_12),
-                  4.heightSpace(),
-                  Text('1 Day Pass', style: inter600_18),
-                  4.heightSpace(),
-                  Text('Unlock all series!', style: inter400_10),
-                ],
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('Day 7', style: inter600_12),
+                    4.heightSpace(),
+                    Text('1 Day Pass', style: inter600_18),
+                    4.heightSpace(),
+                    Text('Unlock all series!', style: inter400_10),
+                  ],
+                ),
               ),
             ),
           ),
