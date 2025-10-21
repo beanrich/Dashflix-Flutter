@@ -1,7 +1,10 @@
+import 'package:dashflix/root/reward/reward_extra_dialog.dart';
+import 'package:dashflix/root/reward/reward_one_day_pass_dialog.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
-import 'reward_daily_check_dialog.dart';
+import 'reward_daily_bonus_dialog.dart';
+import 'reward_watch_bonus_dialog.dart';
 
 /// 獎勵頁面主頁面
 /// 包含用戶獎勵資訊、簽到系統、每日任務等功能
@@ -48,7 +51,6 @@ class RewardPage extends StatelessWidget {
             height: 72,
             child: Stack(
               children: [
-                // Your Bonus text positioned according to CSS
                 Positioned(
                   left: 16,
                   top: 0,
@@ -171,18 +173,28 @@ class RewardPage extends StatelessWidget {
           const SizedBox(height: 16),
           GestureDetector(
             onTap: () {
-              RewardDailyCheckDialog.show(
-                context,
-                bonusAmount: 1,
-                onWatchAds: () {
-                  // TODO: 實現觀看廣告邏輯
-                  Navigator.of(context).pop();
-                },
-                onConfirm: () {
-                  // TODO: 實現確認簽到邏輯
-                  Navigator.of(context).pop();
-                },
-              );
+              RewardOneDayPassDialog.show(context);
+              // RewardExtraDialog.show(context);
+              // RewardWatchBonusDialog.show(
+              //   context,
+              //   bonusAmount: 1,
+              //   taskIndex: 1,
+              //   second: 10,
+              //   episodes: 5,
+              // );
+
+              // RewardDailyBonusDialog.show(
+              //   context,
+              //   bonusAmount: 1,
+              //   onWatchAds: () {
+              //     // TODO: 實現觀看廣告邏輯
+              //     Navigator.of(context).pop();
+              //   },
+              //   onConfirm: () {
+              //     // TODO: 實現確認簽到邏輯
+              //     Navigator.of(context).pop();
+              //   },
+              // );
             },
             child: Container(
               width: double.infinity,
