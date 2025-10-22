@@ -1,7 +1,7 @@
 import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/advertisement/advertisement_config_model.dart';
 import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
-import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/models/config_model.dart';
 import 'package:dashflix/models/h5_media_model.dart';
 import 'package:dashflix/models/home_channel_column_model.dart';
@@ -58,7 +58,7 @@ class BasicModel {
   List<BonusAcquisitionHistoryModel> bonusAcquisitionHistory = [];
 
   // 更新
-  APIUpdateModel upgradeModel = APIUpdateModel();
+  UpdateModel upgradeModel = UpdateModel();
 
   // 系統配置
   ConfigModel config = ConfigModel();
@@ -138,8 +138,8 @@ class BasicModel {
     }
 
     // 更新
-    if (model == APIUpdateModel) {
-      upgradeModel = APIUpdateModel.fromJson(data);
+    if (model == UpdateModel) {
+      upgradeModel = UpdateModel.fromJson(data);
     }
 
     // 系統配置

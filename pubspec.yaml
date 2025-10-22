@@ -14,7 +14,7 @@ dependencies:
   intl: any
   sign_in_with_apple: ^7.0.1
   fluttertoast: any
-  flutter_facebook_auth: 7.1.2
+  flutter_facebook_auth: 7.0.1
   http: ^1.5.0
   crypto: ^3.0.6
   logger: ^2.6.1

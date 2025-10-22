@@ -1,15 +1,10 @@
-import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/config.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/root_page.dart';
 import 'package:dashflix/root/root_provider.dart';
-import 'package:dashflix/utils/extension/string.dart';
 import 'package:dashflix/utils/service.dart';
-import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -18,7 +13,6 @@ import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
-import 'package:http/http.dart' as http;
 
 class SignInProvider extends ChangeNotifier {
   // 點擊: 臉書登錄

@@ -2,7 +2,7 @@
 import 'package:dashflix/config.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-class APIUpdateModel {
+class UpdateModel {
   String minimumVersion = ''; // 最低支持版本
   String latestVersion = ''; // 最新版本
   int forceUpdate = 0; // 是否強制更新 (0=否, 1=是)
@@ -13,8 +13,8 @@ class APIUpdateModel {
   UpdateLanguageModel tc = UpdateLanguageModel();
 
   //
-  APIUpdateModel();
-  APIUpdateModel.fromJson(Map<String, dynamic> map) {
+  UpdateModel();
+  UpdateModel.fromJson(Map<String, dynamic> map) {
     minimumVersion = map['min_version'] ?? '';
     latestVersion = map['latest_version'] ?? '';
     forceUpdate = map['force_update'] ?? 0;

@@ -1,6 +1,6 @@
 import 'package:dashflix/models/advertisement/advertisement_config_model.dart';
 import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
-import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/news_model.dart';
@@ -18,7 +18,7 @@ NewsModel newsPrivacyPolicy = NewsModel(); // 隱私協議
 NewsModel newsUserAgreement = NewsModel(); // 用戶
 
 //
-APIUpdateModel updateModel = APIUpdateModel();
+UpdateModel updateModel = UpdateModel();
 
 // 首頁頻道列表
 List<HomeChannelModel> homeChannelItems = [];

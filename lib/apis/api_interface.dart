@@ -11,7 +11,7 @@ import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
-import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
 import 'package:dashflix/models/collect_model.dart';
 import 'package:dashflix/models/media_detail_model.dart';
@@ -106,11 +106,8 @@ class Api {
   }
 
   // 獲取: 最新版本訊息
-  Future<APIUpdateModel> getLatestVersion() async {
-    return (await post(
-      '/app/checkUpdateV2',
-      model: APIUpdateModel,
-    )).upgradeModel;
+  Future<UpdateModel> getLatestVersion() async {
+    return (await post('/app/checkUpdateV2', model: UpdateModel)).upgradeModel;
   }
 
   // 獲取: 首頁公告
@@ -365,8 +362,8 @@ class Api {
     )).collectItems;
   }
 
-  // 獲取: 訂閱套餐列表
-  Future<List<SubscriptionPackageModel>> loadSubscriptionPackageList() async {
+  // 獲取: 套餐列表
+  Future<List<SubscriptionPackageModel>> loadPackages() async {
     return (await post(
       '/product/getProductList',
       // '/order/getOrderMethodNew',

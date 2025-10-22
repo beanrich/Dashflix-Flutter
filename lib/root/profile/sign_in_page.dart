@@ -78,12 +78,7 @@ class SignInPage extends StatelessWidget {
           ),
 
           // 最底部: 產權宣告
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: MediaQuery.of(context).padding.bottom,
-            child: DigiplusPropertyDeclaration(),
-          ),
+          SafeArea(child: DigiplusPropertyDeclaration()),
         ],
       ),
     );

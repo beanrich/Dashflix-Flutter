@@ -4,7 +4,7 @@ import 'dart:async';
 
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/manager/news_manager.dart';
-import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/launch_page.dart';
@@ -27,6 +27,13 @@ class WelcomeProvider with ChangeNotifier {
     //
     context.read<UserProvider>().doDeviceLogin().then((_) {
       addStepCount();
+
+      // 查詢: 最新版本訊息
+      // api.getLatestVersion().then((item) {
+      //   updateModel = item;
+      //   addStepCount();
+      // });
+      // return;
 
       // api.loadHomeChannelList();
       // return;

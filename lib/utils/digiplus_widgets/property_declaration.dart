@@ -1,4 +1,5 @@
 import 'package:dashflix/utils/colors.dart';
+import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 
@@ -26,7 +27,7 @@ class DigiplusPropertyDeclaration extends StatelessWidget {
             '@Dashflix ${local(context).all_rights_reserved}',
             style: TextStyle(color: COLOR_ACCENT, fontSize: 10),
           ),
-          // 36.heightSpace(),
+          16.heightSpace(),
         ],
       ),
     );

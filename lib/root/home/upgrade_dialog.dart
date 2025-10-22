@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:dashflix/models/api_update_model.dart';
+import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/widgets/gradient_text.dart';
@@ -12,7 +12,7 @@ import 'package:get/route_manager.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class UpgradeDialog extends StatelessWidget {
-  final APIUpdateModel item;
+  final UpdateModel item;
 
   const UpgradeDialog(this.item, {super.key});
 

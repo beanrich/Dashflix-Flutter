@@ -226,12 +226,12 @@ class StoreProvider extends ChangeNotifier {
 
     //
     SmartDialog.showLoading();
-    items = await api.loadSubscriptionPackageList();
+    items = await api.loadPackages();
+    SmartDialog.dismiss();
     notifyListeners();
 
     //
     await loadProducts();
-    SmartDialog.dismiss();
 
     endRefresh();
   }
