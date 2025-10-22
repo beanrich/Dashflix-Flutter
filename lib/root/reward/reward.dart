@@ -1,6 +1,10 @@
+import 'package:dashflix/root/reward/reward_extra_dialog.dart';
+import 'package:dashflix/root/reward/reward_one_day_pass_dialog.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
+import 'reward_daily_bonus_dialog.dart';
+import 'reward_watch_bonus_dialog.dart';
 
 /// 獎勵頁面主頁面
 /// 包含用戶獎勵資訊、簽到系統、每日任務等功能
@@ -17,7 +21,7 @@ class RewardPage extends StatelessWidget {
             77.heightSpace(),
             _buildUserBonusDisplay(),
             24.heightSpace(),
-            _buildDailyCheckInCard(),
+            _buildDailyCheckInCard(context),
             32.heightSpace(),
             _buildNewUserTitle(),
             24.heightSpace(),
@@ -47,7 +51,6 @@ class RewardPage extends StatelessWidget {
             height: 72,
             child: Stack(
               children: [
-                // Your Bonus text positioned according to CSS
                 Positioned(
                   left: 16,
                   top: 0,
@@ -148,7 +151,7 @@ class RewardPage extends StatelessWidget {
 
   /// 構建簽到區域
   /// 包含連續簽到天數、每日簽到獎勵和第7天特殊獎勵
-  Widget _buildDailyCheckInCard() {
+  Widget _buildDailyCheckInCard(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 18),
       padding: const EdgeInsets.all(20),
@@ -159,16 +162,8 @@ class RewardPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Check In Streak: 1 Days',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.5,
-            ),
-          ),
-          const SizedBox(height: 20),
+          Text('Check In Streak: 1 Days', style: inter600_12),
+          20.heightSpace(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: List.generate(6, (index) {
@@ -176,48 +171,50 @@ class RewardPage extends StatelessWidget {
             }),
           ),
           const SizedBox(height: 16),
-          Container(
-            width: double.infinity,
-            height: 80,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              image: const DecorationImage(
-                image: AssetImage('assets/images/rewards/day_7_bg.png'),
-                fit: BoxFit.cover,
+          GestureDetector(
+            onTap: () {
+              RewardOneDayPassDialog.show(context);
+              // RewardExtraDialog.show(context);
+              // RewardWatchBonusDialog.show(
+              //   context,
+              //   bonusAmount: 1,
+              //   taskIndex: 1,
+              //   second: 10,
+              //   episodes: 5,
+              // );
+
+              // RewardDailyBonusDialog.show(
+              //   context,
+              //   bonusAmount: 1,
+              //   onWatchAds: () {
+              //     // TODO: 實現觀看廣告邏輯
+              //     Navigator.of(context).pop();
+              //   },
+              //   onConfirm: () {
+              //     // TODO: 實現確認簽到邏輯
+              //     Navigator.of(context).pop();
+              //   },
+              // );
+            },
+            child: Container(
+              width: double.infinity,
+              height: 80,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage('assets/images/rewards/day_7_bg.png'),
+                ),
               ),
-            ),
-            child: const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Day 7',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    '1 Day Pass',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    'Unlock all series!',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('Day 7', style: inter600_12),
+                    4.heightSpace(),
+                    Text('1 Day Pass', style: inter600_18),
+                    4.heightSpace(),
+                    Text('Unlock all series!', style: inter400_10),
+                  ],
+                ),
               ),
             ),
           ),
