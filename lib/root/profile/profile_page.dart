@@ -195,8 +195,9 @@ class ProfilePage extends StatelessWidget {
             ),
           ),
           Container(height: 1, color: Color(0x15FFFFFF)),
-          SizedBox(
+          Container(
             height: 52,
+            padding: EdgeInsets.only(left: 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
