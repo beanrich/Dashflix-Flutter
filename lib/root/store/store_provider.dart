@@ -379,7 +379,7 @@ class StoreProvider extends ChangeNotifier {
           );
 
     // 拉起原生支付彈窗
-    // await inAppPurchase.buyConsumable(purchaseParam: purchaseParam);
+    await inAppPurchase.buyConsumable(purchaseParam: purchaseParam);
   }
 
   // 訂閱成功 => 顯示訂閱成功彈窗
