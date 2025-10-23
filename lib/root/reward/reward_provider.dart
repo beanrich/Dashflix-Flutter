@@ -18,10 +18,6 @@ class RewardProvider extends ChangeNotifier {
   String _signDaysTitle = '';
   String get signDaysTitle => _signDaysTitle;
 
-  // Day 7 data (stored separately from signItems)
-  SignCalendarData? _day7Data;
-  SignCalendarData? get day7Data => _day7Data;
-
   // Watch episode tasks
   List<ActivityValueBean> _watchEpItems = [];
   List<ActivityValueBean> get watchEpItems => _watchEpItems;
@@ -256,19 +252,17 @@ class RewardProvider extends ChangeNotifier {
     for (int i = 0; i < signInfoDetail.signCalendar.length; i++) {
       final calendar = signInfoDetail.signCalendar[i];
 
+      // 將所有天數（包括第 7 天）都加入 signItems
+      beans.add(SignItemBean(signCalendar: calendar));
+
+      // 如果是第 7 天，更新 VIP 相關狀態
       if (i == _vipDayIndex) {
-        // 保存第七天的資料
-        _day7Data = calendar;
         _isSigned = calendar.signStatus != 0;
         _isGainVip = calendar.adAwardClaimed == 1;
         _vipDay = calendar.adDailyPass;
         _isToday =
             signInfoDetail.signInfo.signStatus == 0 &&
             signInfoDetail.signInfo.signDays + 1 == calendar.activityValue;
-      }
-
-      if (i < _vipDayIndex) {
-        beans.add(SignItemBean(signCalendar: calendar));
       }
     }
 

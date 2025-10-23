@@ -157,15 +157,17 @@ class RewardPage extends StatelessWidget {
   /// 構建第七天 One Day Pass 按鈕
   /// 根據第七天的簽到狀態控制是否可點擊和顯示遮罩
   Widget _buildDay7OneDayPass(BuildContext context, RewardProvider provider) {
-    // 從 signItems 的第七筆資料判斷第七天的狀態
-    final day7Data = provider.day7Data;
-
-    // 如果沒有第七天資料，使用預設值
-    final isDay7Signed = day7Data != null ? day7Data.signStatus != 0 : false;
+    // 從 signItems 的第七筆資料（index 6）判斷第七天的狀態
+    final signItems = provider.signItems;
+    final day7Data = signItems.length > 6 ? signItems[6].signCalendar : null;
 
     // 判斷是否為第七天（今天）
     final signDays = int.tryParse(provider.signDaysTitle) ?? 0;
     final isDay7Today = signDays == 6; // 已經簽到 6 天，今天是第 7 天
+
+    // 第七天的簽到判斷：signDays 為 6 並且 day7Data 已簽到
+    final isDay7Signed = isDay7Today &&
+                        (day7Data != null && day7Data.signStatus != 0);
 
     final canClickDay7 = !isDay7Signed && isDay7Today;
 
