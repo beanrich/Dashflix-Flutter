@@ -22,10 +22,11 @@ class RewardProvider extends ChangeNotifier {
   List<ActivityValueBean> _watchEpItems = [];
   List<ActivityValueBean> get watchEpItems => _watchEpItems;
 
-  // Bonus data
+  // 金幣數量
   String _bonusText = '0';
   String get bonusText => _bonusText;
 
+  //金幣到期時間
   String _bonusEndTimeText = '';
   String get bonusEndTimeText => _bonusEndTimeText;
 

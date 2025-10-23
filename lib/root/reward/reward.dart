@@ -1,8 +1,10 @@
 import 'package:dashflix/root/reward/reward_extra_dialog.dart';
 import 'package:dashflix/root/reward/reward_one_day_pass_dialog.dart';
+import 'package:dashflix/root/reward/reward_provider.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'reward_daily_bonus_dialog.dart';
 import 'reward_watch_bonus_dialog.dart';
 
@@ -19,7 +21,7 @@ class RewardPage extends StatelessWidget {
         child: Column(
           children: [
             77.heightSpace(),
-            _buildUserBonusDisplay(),
+            _buildUserBonusDisplay(context),
             24.heightSpace(),
             _buildDailyCheckInCard(context),
             32.heightSpace(),
@@ -41,107 +43,54 @@ class RewardPage extends StatelessWidget {
 
   /// 構建獎勵積分顯示區域
   /// 顯示用戶當前擁有的獎勵積分數量和到期時間
-  Widget _buildUserBonusDisplay() {
+  Widget _buildUserBonusDisplay(BuildContext context) {
+    final provider = context.watch<RewardProvider>();
     return SizedBox(
       width: 375,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 375,
-            height: 72,
-            child: Stack(
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Positioned(
-                  left: 16,
-                  top: 0,
-                  child: SizedBox(
-                    width: 71,
-                    height: 14,
-                    child: const Text(
-                      'Your Bonus:',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        letterSpacing: 0.6,
-                      ),
-                    ),
-                  ),
+                Text('Your Bonus:', style: inter400_12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Image.asset('assets/images/rewards/star_reward_icon.png'),
+                    Text(provider.bonusText, style: inter700_36),
+                  ],
                 ),
-                // Main content group positioned according to CSS
-                Positioned(
-                  left: 16,
-                  top: 24,
-                  child: SizedBox(
-                    width: 338,
-                    height: 48,
-                    child: Row(
-                      children: [
-                        // Simple icon
-                        Image.asset(
-                          'assets/images/rewards/star_reward_icon.png',
-                          width: 48,
-                          height: 48,
-                          fit: BoxFit.contain,
+                RichText(
+                  text: TextSpan(
+                    style: inter300_10,
+                    children: [
+                      TextSpan(
+                        text:
+                            'We will prioritize using bonuses to unlock episodes. You have ',
+                      ),
+                      TextSpan(
+                        text: provider.bonusText,
+                        style: TextStyle(
+                          color: Color(0xFF0BE1AF),
+                          fontWeight: FontWeight.w600,
                         ),
-                        const Spacer(),
-                        // Number positioned according to CSS
-                        Container(
-                          width: 120,
-                          height: 48,
-                          alignment: Alignment.centerRight,
-                          child: const Text(
-                            '5,678',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 36,
-                              fontWeight: FontWeight.w700,
-                              height: 48 / 36, // line-height: 48px
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
+                      ),
+                      TextSpan(text: ' bonuses, which will expire in '),
+                      TextSpan(
+                        text: '2 days',
+                        style: TextStyle(
+                          color: Color(0xFF0BE1AF),
+                          fontWeight: FontWeight.w600,
                         ),
-                      ],
-                    ),
+                      ),
+                      TextSpan(text: '.'),
+                    ],
                   ),
                 ),
               ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: RichText(
-              text: const TextSpan(
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w300,
-                  height: 1.4,
-                ),
-                children: [
-                  TextSpan(
-                    text:
-                        'We will prioritize using bonuses to unlock episodes. You have ',
-                  ),
-                  TextSpan(
-                    text: '5,678',
-                    style: TextStyle(
-                      color: Color(0xFF0BE1AF),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  TextSpan(text: ' bonuses, which will expire in '),
-                  TextSpan(
-                    text: '2 days',
-                    style: TextStyle(
-                      color: Color(0xFF0BE1AF),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  TextSpan(text: '.'),
-                ],
-              ),
             ),
           ),
         ],
