@@ -18,6 +18,10 @@ class RewardProvider extends ChangeNotifier {
   String _signDaysTitle = '';
   String get signDaysTitle => _signDaysTitle;
 
+  // Day 7 data (stored separately from signItems)
+  SignCalendarData? _day7Data;
+  SignCalendarData? get day7Data => _day7Data;
+
   // Watch episode tasks
   List<ActivityValueBean> _watchEpItems = [];
   List<ActivityValueBean> get watchEpItems => _watchEpItems;
@@ -253,6 +257,8 @@ class RewardProvider extends ChangeNotifier {
       final calendar = signInfoDetail.signCalendar[i];
 
       if (i == _vipDayIndex) {
+        // 保存第七天的資料
+        _day7Data = calendar;
         _isSigned = calendar.signStatus != 0;
         _isGainVip = calendar.adAwardClaimed == 1;
         _vipDay = calendar.adDailyPass;

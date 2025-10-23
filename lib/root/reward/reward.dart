@@ -148,54 +148,80 @@ class RewardPage extends StatelessWidget {
             }),
           ),
           const SizedBox(height: 16),
-          GestureDetector(
-            onTap: () {
-              RewardOneDayPassDialog.show(context);
-              // RewardExtraDialog.show(context);
-              // RewardWatchBonusDialog.show(
-              //   context,
-              //   bonusAmount: 1,
-              //   taskIndex: 1,
-              //   second: 10,
-              //   episodes: 5,
-              // );
+          _buildDay7OneDayPass(context, provider),
+        ],
+      ),
+    );
+  }
 
-              // RewardDailyBonusDialog.show(
-              //   context,
-              //   bonusAmount: 1,
-              //   onWatchAds: () {
-              //     // TODO: 實現觀看廣告邏輯
-              //     Navigator.of(context).pop();
-              //   },
-              //   onConfirm: () {
-              //     // TODO: 實現確認簽到邏輯
-              //     Navigator.of(context).pop();
-              //   },
-              // );
-            },
-            child: Container(
-              width: double.infinity,
-              height: 80,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage('assets/images/rewards/day_7_bg.png'),
-                ),
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('Day 7', style: inter600_12),
-                    4.heightSpace(),
-                    Text('1 Day Pass', style: inter600_18),
-                    4.heightSpace(),
-                    Text('Unlock all series!', style: inter400_10),
-                  ],
-                ),
+  /// 構建第七天 One Day Pass 按鈕
+  /// 根據第七天的簽到狀態控制是否可點擊和顯示遮罩
+  Widget _buildDay7OneDayPass(BuildContext context, RewardProvider provider) {
+    // 從 signItems 的第七筆資料判斷第七天的狀態
+    final day7Data = provider.day7Data;
+
+    // 如果沒有第七天資料，使用預設值
+    final isDay7Signed = day7Data != null ? day7Data.signStatus != 0 : false;
+
+    // 判斷是否為第七天（今天）
+    final signDays = int.tryParse(provider.signDaysTitle) ?? 0;
+    final isDay7Today = signDays == 6; // 已經簽到 6 天，今天是第 7 天
+
+    final canClickDay7 = !isDay7Signed && isDay7Today;
+
+    // 固定顯示 1 Day Pass
+    const vipDayText = '1 Day Pass';
+
+    // 如果是第七天（今天），使用 enable 背景；否則使用普通背景
+    final backgroundImage = isDay7Today
+        ? 'assets/images/rewards/day_7_bg_enable.png'
+        : 'assets/images/rewards/day_7_bg.png';
+
+    return GestureDetector(
+      onTap: canClickDay7
+          ? () {
+              RewardOneDayPassDialog.show(context);
+            }
+          : null,
+      child: Container(
+        width: double.infinity,
+        height: 80,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(backgroundImage),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: Stack(
+          children: [
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Day 7', style: inter600_12),
+                  4.heightSpace(),
+                  Text(vipDayText, style: inter600_18),
+                  4.heightSpace(),
+                  Text('Unlock all series!', style: inter400_10),
+                ],
               ),
             ),
-          ),
-        ],
+            // 如果已簽到，顯示遮罩
+            if (isDay7Signed)
+              Positioned.fill(
+                child: Container(
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(
+                        'assets/images/rewards/day_7_bg_mask.png',
+                      ),
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
