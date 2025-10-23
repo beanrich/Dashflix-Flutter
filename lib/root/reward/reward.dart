@@ -101,6 +101,9 @@ class RewardPage extends StatelessWidget {
   /// 構建簽到區域
   /// 包含連續簽到天數、每日簽到獎勵和第7天特殊獎勵
   Widget _buildDailyCheckInCard(BuildContext context) {
+    final provider = context.watch<RewardProvider>();
+    final signItems = provider.signItems;
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 18),
       padding: const EdgeInsets.all(20),
@@ -111,12 +114,33 @@ class RewardPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Check In Streak: 1 Days', style: inter600_12),
+          Text(
+            provider.getFormattedSignDaysTitle(
+              int.tryParse(provider.signDaysTitle) ?? 1,
+            ),
+            style: inter600_12,
+          ),
           20.heightSpace(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: List.generate(6, (index) {
-              return _buildSingleCheckInDay(index + 1, index == 0);
+              final item = index < signItems.length ? signItems[index] : null;
+              final award = item?.signCalendar.award ?? 1;
+              final isSigned = (item?.signCalendar.signStatus ?? 0) != 0;
+
+              // 判斷是否為今天可簽到（顯示綠色外框）
+              final isClickable =
+                  !provider.signState.isSigned &&
+                  provider.signState.isToday &&
+                  (index + 1) ==
+                      (int.tryParse(provider.signDaysTitle) ?? 0) + 1;
+
+              return _buildSingleCheckInDay(
+                day: index + 1,
+                award: award,
+                isSigned: isSigned,
+                isClickable: isClickable,
+              );
             }),
           ),
           const SizedBox(height: 16),
@@ -173,9 +197,16 @@ class RewardPage extends StatelessWidget {
   }
 
   /// 構建單個簽到日期項目
-  /// [day] 簽到天數
-  /// [isActive] 是否為當前活躍天數
-  Widget _buildSingleCheckInDay(int day, bool isActive) {
+  /// [day] 簽到天數 (1-6)
+  /// [award] 獎勵金幣數量
+  /// [isSigned] 是否已簽到（控制是否顯示打勾遮罩）
+  /// [isClickable] 是否可點擊（控制是否顯示綠色外框）
+  Widget _buildSingleCheckInDay({
+    required int day,
+    required int award,
+    required bool isSigned,
+    required bool isClickable,
+  }) {
     return Column(
       children: [
         Container(
@@ -184,38 +215,61 @@ class RewardPage extends StatelessWidget {
           decoration: BoxDecoration(
             color: const Color(0xFF3A3A3E),
             border: Border.all(
-              color: isActive
+              color: isClickable
                   ? const Color(0xFF0BE1AF)
                   : const Color(0xFF6A6A6E),
               width: 2.0,
             ),
             borderRadius: BorderRadius.circular(4),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Stack(
+            alignment: Alignment.center,
             children: [
-              Container(
-                width: 20,
-                height: 20,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Image.asset(
-                  'assets/images/rewards/star_reward_icon.png',
-                  width: 20,
-                  height: 20,
-                  fit: BoxFit.contain,
-                ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 20,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Image.asset(
+                      'assets/images/rewards/star_reward_icon.png',
+                      width: 20,
+                      height: 20,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '+$award',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 2),
-              Text(
-                '+1',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
+              // 顯示已簽到的遮罩和打勾
+              if (isSigned)
+                Positioned.fill(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: const Center(
+                      child: Icon(
+                        Icons.check_circle,
+                        color: Color(0xFF0BE1AF),
+                        size: 24,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
             ],
           ),
         ),
