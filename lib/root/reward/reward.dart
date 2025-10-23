@@ -100,6 +100,7 @@ class RewardPage extends StatelessWidget {
 
   /// 構建簽到區域
   /// 包含連續簽到天數、每日簽到獎勵和第7天特殊獎勵
+  /// TODO Day 7 連動
   Widget _buildDailyCheckInCard(BuildContext context) {
     final provider = context.watch<RewardProvider>();
     final signItems = provider.signItems;
@@ -129,13 +130,16 @@ class RewardPage extends StatelessWidget {
               final isSigned = (item?.signCalendar.signStatus ?? 0) != 0;
 
               // 判斷是否為今天可簽到（顯示綠色外框）
-              final isClickable =
-                  !provider.signState.isSigned &&
-                  provider.signState.isToday &&
-                  (index + 1) ==
-                      (int.tryParse(provider.signDaysTitle) ?? 0) + 1;
+              // 如果沒有資料，預設第一個可以點擊；有資料時根據簽到狀態判斷
+              final isClickable = signItems.isEmpty
+                  ? index == 0
+                  : !provider.signState.isSigned &&
+                        provider.signState.isToday &&
+                        (index + 1) ==
+                            (int.tryParse(provider.signDaysTitle) ?? 0) + 1;
 
               return _buildSingleCheckInDay(
+                context: context,
                 day: index + 1,
                 award: award,
                 isSigned: isSigned,
@@ -197,92 +201,114 @@ class RewardPage extends StatelessWidget {
   }
 
   /// 構建單個簽到日期項目
+  /// [context] BuildContext 用於顯示對話框
   /// [day] 簽到天數 (1-6)
   /// [award] 獎勵金幣數量
   /// [isSigned] 是否已簽到（控制是否顯示打勾遮罩）
   /// [isClickable] 是否可點擊（控制是否顯示綠色外框）
   Widget _buildSingleCheckInDay({
+    required BuildContext context,
     required int day,
     required int award,
     required bool isSigned,
     required bool isClickable,
   }) {
-    return Column(
-      children: [
-        Container(
-          width: 47,
-          height: 50,
-          decoration: BoxDecoration(
-            color: const Color(0xFF3A3A3E),
-            border: Border.all(
-              color: isClickable
-                  ? const Color(0xFF0BE1AF)
-                  : const Color(0xFF6A6A6E),
-              width: 2.0,
+    return GestureDetector(
+      onTap: isClickable
+          ? () {
+              showDialog(
+                context: context,
+                builder: (context) => RewardDailyBonusDialog(
+                  bonusAmount: award,
+                  onWatchAds: () {
+                    // TODO: 實現觀看廣告邏輯
+                    Navigator.of(context).pop();
+                  },
+                  onConfirm: () {
+                    // TODO: 實現確認簽到邏輯
+                    Navigator.of(context).pop();
+                  },
+                ),
+              );
+            }
+          : null,
+      child: Column(
+        children: [
+          Container(
+            width: 47,
+            height: 50,
+            decoration: BoxDecoration(
+              color: const Color(0xFF3A3A3E),
+              border: Border.all(
+                color: isClickable
+                    ? const Color(0xFF0BE1AF)
+                    : const Color(0xFF6A6A6E),
+                width: 2.0,
+              ),
+              borderRadius: BorderRadius.circular(4),
             ),
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 20,
-                    height: 20,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Image.asset(
-                      'assets/images/rewards/star_reward_icon.png',
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
                       width: 20,
                       height: 20,
-                      fit: BoxFit.contain,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Image.asset(
+                        'assets/images/rewards/star_reward_icon.png',
+                        width: 20,
+                        height: 20,
+                        fit: BoxFit.contain,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '+$award',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
+                    const SizedBox(height: 2),
+                    Text(
+                      '+$award',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              // 顯示已簽到的遮罩和打勾
-              if (isSigned)
-                Positioned.fill(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: const Center(
-                      child: Icon(
-                        Icons.check_circle,
-                        color: Color(0xFF0BE1AF),
-                        size: 24,
+                  ],
+                ),
+                // 顯示已簽到的遮罩和打勾
+                if (isSigned)
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.5),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: const Center(
+                        child: Icon(
+                          Icons.check_circle,
+                          color: Color(0xFF0BE1AF),
+                          size: 24,
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Day $day',
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 9,
-            fontWeight: FontWeight.w400,
+          const SizedBox(height: 8),
+          Text(
+            'Day $day',
+            style: const TextStyle(
+              color: Colors.white70,
+              fontSize: 9,
+              fontWeight: FontWeight.w400,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
