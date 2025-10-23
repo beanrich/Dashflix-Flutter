@@ -1,10 +1,15 @@
 import 'package:dashflix/root/reward/reward_extra_dialog.dart';
 import 'package:dashflix/root/reward/reward_one_day_pass_dialog.dart';
+import 'package:dashflix/root/reward/reward_provider.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'reward_daily_bonus_dialog.dart';
 import 'reward_watch_bonus_dialog.dart';
+
+/// TODO Daily watching 交互
+/// TODO New User Benefits 交互
 
 /// 獎勵頁面主頁面
 /// 包含用戶獎勵資訊、簽到系統、每日任務等功能
@@ -19,7 +24,7 @@ class RewardPage extends StatelessWidget {
         child: Column(
           children: [
             77.heightSpace(),
-            _buildUserBonusDisplay(),
+            _buildUserBonusDisplay(context),
             24.heightSpace(),
             _buildDailyCheckInCard(context),
             32.heightSpace(),
@@ -41,107 +46,54 @@ class RewardPage extends StatelessWidget {
 
   /// 構建獎勵積分顯示區域
   /// 顯示用戶當前擁有的獎勵積分數量和到期時間
-  Widget _buildUserBonusDisplay() {
+  Widget _buildUserBonusDisplay(BuildContext context) {
+    final provider = context.watch<RewardProvider>();
     return SizedBox(
       width: 375,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 375,
-            height: 72,
-            child: Stack(
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Positioned(
-                  left: 16,
-                  top: 0,
-                  child: SizedBox(
-                    width: 71,
-                    height: 14,
-                    child: const Text(
-                      'Your Bonus:',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        letterSpacing: 0.6,
-                      ),
-                    ),
-                  ),
+                Text('Your Bonus:', style: inter400_12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Image.asset('assets/images/rewards/star_reward_icon.png'),
+                    Text(provider.bonusText, style: inter700_36),
+                  ],
                 ),
-                // Main content group positioned according to CSS
-                Positioned(
-                  left: 16,
-                  top: 24,
-                  child: SizedBox(
-                    width: 338,
-                    height: 48,
-                    child: Row(
-                      children: [
-                        // Simple icon
-                        Image.asset(
-                          'assets/images/rewards/star_reward_icon.png',
-                          width: 48,
-                          height: 48,
-                          fit: BoxFit.contain,
+                RichText(
+                  text: TextSpan(
+                    style: inter300_10,
+                    children: [
+                      TextSpan(
+                        text:
+                            'We will prioritize using bonuses to unlock episodes. You have ',
+                      ),
+                      TextSpan(
+                        text: provider.bonusText,
+                        style: TextStyle(
+                          color: Color(0xFF0BE1AF),
+                          fontWeight: FontWeight.w600,
                         ),
-                        const Spacer(),
-                        // Number positioned according to CSS
-                        Container(
-                          width: 120,
-                          height: 48,
-                          alignment: Alignment.centerRight,
-                          child: const Text(
-                            '5,678',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 36,
-                              fontWeight: FontWeight.w700,
-                              height: 48 / 36, // line-height: 48px
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
+                      ),
+                      TextSpan(text: ' bonuses, which will expire in '),
+                      TextSpan(
+                        text: '2 days',
+                        style: TextStyle(
+                          color: Color(0xFF0BE1AF),
+                          fontWeight: FontWeight.w600,
                         ),
-                      ],
-                    ),
+                      ),
+                      TextSpan(text: '.'),
+                    ],
                   ),
                 ),
               ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: RichText(
-              text: const TextSpan(
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w300,
-                  height: 1.4,
-                ),
-                children: [
-                  TextSpan(
-                    text:
-                        'We will prioritize using bonuses to unlock episodes. You have ',
-                  ),
-                  TextSpan(
-                    text: '5,678',
-                    style: TextStyle(
-                      color: Color(0xFF0BE1AF),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  TextSpan(text: ' bonuses, which will expire in '),
-                  TextSpan(
-                    text: '2 days',
-                    style: TextStyle(
-                      color: Color(0xFF0BE1AF),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  TextSpan(text: '.'),
-                ],
-              ),
             ),
           ),
         ],
@@ -151,7 +103,11 @@ class RewardPage extends StatelessWidget {
 
   /// 構建簽到區域
   /// 包含連續簽到天數、每日簽到獎勵和第7天特殊獎勵
+  /// TODO Day 7 連動
   Widget _buildDailyCheckInCard(BuildContext context) {
+    final provider = context.watch<RewardProvider>();
+    final signItems = provider.signItems;
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 18),
       padding: const EdgeInsets.all(20),
@@ -162,124 +118,225 @@ class RewardPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Check In Streak: 1 Days', style: inter600_12),
+          Text(
+            provider.getFormattedSignDaysTitle(
+              int.tryParse(provider.signDaysTitle) ?? 1,
+            ),
+            style: inter600_12,
+          ),
           20.heightSpace(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: List.generate(6, (index) {
-              return _buildSingleCheckInDay(index + 1, index == 0);
+              final item = index < signItems.length ? signItems[index] : null;
+              final award = item?.signCalendar.award ?? 1;
+              final isSigned = (item?.signCalendar.signStatus ?? 0) != 0;
+
+              // 判斷是否為今天可簽到（顯示綠色外框）
+              // 如果沒有資料，預設第一個可以點擊；有資料時根據簽到狀態判斷
+              final isClickable = signItems.isEmpty
+                  ? index == 0
+                  : !provider.signState.isSigned &&
+                        provider.signState.isToday &&
+                        (index + 1) ==
+                            (int.tryParse(provider.signDaysTitle) ?? 0) + 1;
+
+              return _buildSingleCheckInDay(
+                context: context,
+                day: index + 1,
+                award: award,
+                isSigned: isSigned,
+                isClickable: isClickable,
+              );
             }),
           ),
           const SizedBox(height: 16),
-          GestureDetector(
-            onTap: () {
-              RewardOneDayPassDialog.show(context);
-              // RewardExtraDialog.show(context);
-              // RewardWatchBonusDialog.show(
-              //   context,
-              //   bonusAmount: 1,
-              //   taskIndex: 1,
-              //   second: 10,
-              //   episodes: 5,
-              // );
-
-              // RewardDailyBonusDialog.show(
-              //   context,
-              //   bonusAmount: 1,
-              //   onWatchAds: () {
-              //     // TODO: 實現觀看廣告邏輯
-              //     Navigator.of(context).pop();
-              //   },
-              //   onConfirm: () {
-              //     // TODO: 實現確認簽到邏輯
-              //     Navigator.of(context).pop();
-              //   },
-              // );
-            },
-            child: Container(
-              width: double.infinity,
-              height: 80,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage('assets/images/rewards/day_7_bg.png'),
-                ),
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('Day 7', style: inter600_12),
-                    4.heightSpace(),
-                    Text('1 Day Pass', style: inter600_18),
-                    4.heightSpace(),
-                    Text('Unlock all series!', style: inter400_10),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          _buildDay7OneDayPass(context, provider),
         ],
       ),
     );
   }
 
-  /// 構建單個簽到日期項目
-  /// [day] 簽到天數
-  /// [isActive] 是否為當前活躍天數
-  Widget _buildSingleCheckInDay(int day, bool isActive) {
-    return Column(
-      children: [
-        Container(
-          width: 47,
-          height: 50,
-          decoration: BoxDecoration(
-            color: const Color(0xFF3A3A3E),
-            border: Border.all(
-              color: isActive
-                  ? const Color(0xFF0BE1AF)
-                  : const Color(0xFF6A6A6E),
-              width: 2.0,
+  /// 構建第七天 One Day Pass 按鈕
+  /// 根據第七天的簽到狀態控制是否可點擊和顯示遮罩
+  Widget _buildDay7OneDayPass(BuildContext context, RewardProvider provider) {
+    // 從 signItems 的第七筆資料（index 6）判斷第七天的狀態
+    final signItems = provider.signItems;
+    final day7Data = signItems.length > 6 ? signItems[6].signCalendar : null;
+
+    // 判斷是否為第七天（今天）
+    final signDays = int.tryParse(provider.signDaysTitle) ?? 0;
+    final isDay7Today = signDays == 6; // 已經簽到 6 天，今天是第 7 天
+
+    // 第七天的簽到判斷：signDays 為 6 並且 day7Data 已簽到
+    final isDay7Signed =
+        isDay7Today && (day7Data != null && day7Data.signStatus != 0);
+
+    final canClickDay7 = !isDay7Signed && isDay7Today;
+
+    // 如果是第七天（今天），使用 enable 背景；否則使用普通背景
+    final backgroundImage = isDay7Today
+        ? 'assets/images/rewards/day_7_bg_enable.png'
+        : 'assets/images/rewards/day_7_bg.png';
+
+    return GestureDetector(
+      onTap: canClickDay7
+          ? () {
+              RewardOneDayPassDialog.show(context);
+            }
+          : null,
+      child: Container(
+        width: double.infinity,
+        height: 80,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(backgroundImage),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: Stack(
+          children: [
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Day 7', style: inter600_12),
+                  4.heightSpace(),
+                  Text("1 Day Pass", style: inter600_18),
+                  4.heightSpace(),
+                  Text('Unlock all series!', style: inter400_10),
+                ],
+              ),
             ),
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 20,
-                height: 20,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Image.asset(
-                  'assets/images/rewards/star_reward_icon.png',
-                  width: 20,
-                  height: 20,
-                  fit: BoxFit.contain,
+            // 如果已簽到，顯示遮罩
+            if (isDay7Signed)
+              Positioned.fill(
+                child: Container(
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(
+                        'assets/images/rewards/day_7_bg_mask.png',
+                      ),
+                      fit: BoxFit.fill,
+                    ),
+                  ),
                 ),
               ),
-              const SizedBox(height: 2),
-              Text(
-                '+1',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 構建單個簽到日期項目
+  /// [context] BuildContext 用於顯示對話框
+  /// [day] 簽到天數 (1-6)
+  /// [award] 獎勵金幣數量
+  /// [isSigned] 是否已簽到（控制是否顯示打勾遮罩）
+  /// [isClickable] 是否可點擊（控制是否顯示綠色外框）
+  Widget _buildSingleCheckInDay({
+    required BuildContext context,
+    required int day,
+    required int award,
+    required bool isSigned,
+    required bool isClickable,
+  }) {
+    return GestureDetector(
+      onTap: isClickable
+          ? () {
+              showDialog(
+                context: context,
+                builder: (context) => RewardDailyBonusDialog(
+                  bonusAmount: award,
+                  onWatchAds: () {
+                    // TODO: 實現觀看廣告邏輯
+                    Navigator.of(context).pop();
+                  },
+                  onConfirm: () {
+                    // TODO: 實現確認簽到邏輯
+                    Navigator.of(context).pop();
+                  },
                 ),
+              );
+            }
+          : null,
+      child: Column(
+        children: [
+          Container(
+            width: 47,
+            height: 50,
+            decoration: BoxDecoration(
+              color: const Color(0xFF3A3A3E),
+              border: Border.all(
+                color: isClickable
+                    ? const Color(0xFF0BE1AF)
+                    : const Color(0xFF6A6A6E),
+                width: 2.0,
               ),
-            ],
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Image.asset(
+                        'assets/images/rewards/star_reward_icon.png',
+                        width: 20,
+                        height: 20,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '+$award',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                // 顯示已簽到的遮罩和打勾
+                if (isSigned)
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.5),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: const Center(
+                        child: Icon(
+                          Icons.check_circle,
+                          color: Color(0xFF0BE1AF),
+                          size: 24,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Day $day',
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 9,
-            fontWeight: FontWeight.w400,
+          const SizedBox(height: 8),
+          Text(
+            'Day $day',
+            style: const TextStyle(
+              color: Colors.white70,
+              fontSize: 9,
+              fontWeight: FontWeight.w400,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
