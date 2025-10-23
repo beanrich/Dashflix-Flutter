@@ -8,6 +8,9 @@ import 'package:provider/provider.dart';
 import 'reward_daily_bonus_dialog.dart';
 import 'reward_watch_bonus_dialog.dart';
 
+/// TODO Daily watching 交互
+/// TODO New User Benefits 交互
+
 /// 獎勵頁面主頁面
 /// 包含用戶獎勵資訊、簽到系統、每日任務等功能
 class RewardPage extends StatelessWidget {
