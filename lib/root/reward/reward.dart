@@ -166,13 +166,10 @@ class RewardPage extends StatelessWidget {
     final isDay7Today = signDays == 6; // 已經簽到 6 天，今天是第 7 天
 
     // 第七天的簽到判斷：signDays 為 6 並且 day7Data 已簽到
-    final isDay7Signed = isDay7Today &&
-                        (day7Data != null && day7Data.signStatus != 0);
+    final isDay7Signed =
+        isDay7Today && (day7Data != null && day7Data.signStatus != 0);
 
     final canClickDay7 = !isDay7Signed && isDay7Today;
-
-    // 固定顯示 1 Day Pass
-    const vipDayText = '1 Day Pass';
 
     // 如果是第七天（今天），使用 enable 背景；否則使用普通背景
     final backgroundImage = isDay7Today
@@ -202,7 +199,7 @@ class RewardPage extends StatelessWidget {
                 children: [
                   Text('Day 7', style: inter600_12),
                   4.heightSpace(),
-                  Text(vipDayText, style: inter600_18),
+                  Text("1 Day Pass", style: inter600_18),
                   4.heightSpace(),
                   Text('Unlock all series!', style: inter400_10),
                 ],
