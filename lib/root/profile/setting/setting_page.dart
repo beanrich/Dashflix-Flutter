@@ -30,7 +30,7 @@ class SettingPageState extends State<SettingPage> with WidgetsBindingObserver {
   @override
   Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
     // 當 App 回到前景: 檢查推播設置是否已發生改變
-    if (state == AppLifecycleState.resumed) {
+    if (state == AppLifecycleState.resumed && context.mounted) {
       context.read<SettingProvider>().appDidAppear();
     }
   }

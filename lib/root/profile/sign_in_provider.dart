@@ -17,7 +17,9 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 class SignInProvider extends ChangeNotifier {
   // 點擊: 臉書登錄
   void didPressedFacebookSignIn(BuildContext context) async {
-    final LoginResult result = await FacebookAuth.instance.login();
+    LoginResult result = await FacebookAuth.instance.login(
+      permissions: ['email', 'public_profile'],
+    );
 
     // 登錄失敗
     if (result.status != LoginStatus.success) {

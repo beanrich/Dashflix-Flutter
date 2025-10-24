@@ -85,6 +85,7 @@ class MainApp extends StatelessWidget {
           loadingBuilder: (String msg) => initLoadingDialog(msg),
         ),
         theme: ThemeData(
+          fontFamily: 'Inter',
           highlightColor: Colors.transparent,
           splashColor: Colors.transparent,
         ),
