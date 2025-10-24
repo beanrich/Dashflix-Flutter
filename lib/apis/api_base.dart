@@ -120,6 +120,11 @@ Future<dynamic> apiPost(
   logText += response.body;
 
   //
+  if (response.statusCode == 503) {
+    Fluttertoast.showToast(msg: '503: $path');
+    return;
+  }
+
   if (response.statusCode == 200) {
     try {
       final body = json.decode(response.body);

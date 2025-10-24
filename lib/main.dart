@@ -70,12 +70,12 @@ class MainApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (context) => UserProvider()),
         ChangeNotifierProvider(create: (context) => WelcomeProvider()),
-        ChangeNotifierProvider(create: (context) => RootProvider()),
-        ChangeNotifierProvider(create: (context) => HomeProvider()),
-        ChangeNotifierProvider(create: (context) => MediaProvider()),
-        ChangeNotifierProvider(create: (context) => RewardProvider()),
-        ChangeNotifierProvider(create: (context) => StoreProvider()),
-        ChangeNotifierProvider(create: (context) => ProfileProvider()),
+        // ChangeNotifierProvider(create: (context) => RootProvider()),
+        // ChangeNotifierProvider(create: (context) => HomeProvider()),
+        // ChangeNotifierProvider(create: (context) => MediaProvider()),
+        // ChangeNotifierProvider(create: (context) => RewardProvider()),
+        // ChangeNotifierProvider(create: (context) => StoreProvider()),
+        // ChangeNotifierProvider(create: (context) => ProfileProvider()),
       ],
       child: GetMaterialApp(
         navigatorKey: NavigationService.navigatorKey,

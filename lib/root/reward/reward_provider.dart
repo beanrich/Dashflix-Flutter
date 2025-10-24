@@ -1,8 +1,29 @@
+import 'dart:io';
+
+import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/manager/ad_manager.dart';
+import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/models/activity_info_model.dart';
+import 'package:dashflix/models/advertisement/google_ad_config_model.dart';
+import 'package:dashflix/models/reward/task_block_model.dart';
+import 'package:dashflix/models/reward/task_detail_model.dart';
+import 'package:dashflix/models/reward/task_info_model.dart';
+import 'package:dashflix/models/reward/task_sign_in_model.dart';
+import 'package:dashflix/models/reward/task_sign_in_daily_model.dart';
+import 'package:dashflix/root/root_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 /// 獎勵頁面狀態管理 Provider
 class RewardProvider extends ChangeNotifier {
+  // 活動訊息
+  ActivityInfoModel item = ActivityInfoModel();
+  List<TaskInfoModel> items = [];
+
   // Constants
   static const int _maxWatchEpItems = 5;
   static const int _vipDayIndex = 6;
@@ -85,19 +106,22 @@ class RewardProvider extends ChangeNotifier {
   Function(String)? onNavigateToLogin;
   Function(String)? onLaunchSocialUrl;
 
+  RewardProvider() {
+    initialize();
+  }
+
   /// 初始化數據
   void initialize() {
     loadInitialData();
   }
 
   /// 加載初始數據
-  void loadInitialData() {
+  void loadInitialData() async {
     _isLoading = true;
-    notifyListeners();
 
-    // TODO: 實現實際的 API 調用
-    // requestActivityData();
-    // requestUserBaseData();
+    //
+    item = await api.loadActivityInfo();
+    items = item.info;
 
     _isLoading = false;
     notifyListeners();
@@ -372,6 +396,52 @@ class RewardProvider extends ChangeNotifier {
   void dispose() {
     // Clean up resources
     super.dispose();
+  }
+
+  // 點擊: 觀看廣告簽到
+  void didPressedWatchAd(TaskInfoModel info, TaskSignInDailyModel daily) {
+    googleAdManager.launch(
+      didWatchedAd: () {
+        SmartDialog.showLoading();
+        api.didWatchAdvertisement(
+          activity_id: info.activity_id,
+          activity_value_id: daily.activity_value_id,
+        );
+        SmartDialog.dismiss();
+
+        // 僅本地更新簽到狀態
+        daily.sign_status = 1;
+        notifyListeners();
+      },
+      didFailedPlayAd: () {
+        //
+      },
+    );
+  }
+
+  // 點擊: 直接簽到
+  void didPressedSignIn(TaskInfoModel info, TaskSignInDailyModel daily) {
+    print('didPressedSignIn');
+    api
+        .doSign(
+          activity_id: info.activity_id,
+          activity_value_id: daily.activity_value_id,
+        )
+        .then((item) {
+          // 僅本地更新簽到狀態
+          daily.sign_status = 1;
+          notifyListeners();
+        });
+  }
+
+  // 點擊:
+  void didPressedToDo(TaskInfoModel info, TaskDetailModel detail) {
+    print('didPressedToDo');
+  }
+
+  // 點擊: 廣告任務 => 跳轉至首頁
+  void didPressedToDoWatchAd(BuildContext context) {
+    context.read<RootProvider>().changePage(0);
   }
 }
 

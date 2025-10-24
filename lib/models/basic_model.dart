@@ -1,6 +1,7 @@
 import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/advertisement/advertisement_config_model.dart';
 import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
+import 'package:dashflix/models/search_hint_text_model.dart';
 import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/models/config_model.dart';
 import 'package:dashflix/models/h5_media_model.dart';
@@ -96,6 +97,9 @@ class BasicModel {
   // 訂單訊息
   OrderModel orderItem = OrderModel();
 
+  // 搜索提示詞
+  List<SearchHintTextModel> searchHintItems = [];
+
   //
   BasicModel();
   BasicModel.fromJson(
@@ -183,8 +187,7 @@ class BasicModel {
 
     // 猜你喜歡的視頻
     if (model == List<MoreYouLikeMediaModel>) {
-      var list = data['list'];
-      for (var datum in list) {
+      for (var datum in data) {
         moreYouLikeItems.add(MoreYouLikeMediaModel.fromJson(datum));
       }
     }
@@ -246,6 +249,13 @@ class BasicModel {
     // 訂單訊息
     if (model == OrderModel) {
       orderItem = OrderModel.fromJson(data);
+    }
+
+    // 搜索提示詞
+    if (model == List<SearchHintTextModel>) {
+      for (var datum in data) {
+        searchHintItems.add(SearchHintTextModel.fromJson(datum));
+      }
     }
   }
 }

@@ -7,6 +7,7 @@ import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
+import 'package:dashflix/root/home/home_channel/home_channel_provider.dart';
 import 'package:dashflix/root/home/search/search_page.dart';
 import 'package:dashflix/root/home/search/search_provider.dart';
 import 'package:dashflix/root/home/upgrade_dialog.dart';
@@ -22,6 +23,7 @@ import 'package:provider/provider.dart';
 
 class HomeProvider extends ChangeNotifier {
   List<HomeChannelModel> channelItems = [];
+
   // 頻道相關
   // var channelItems = ['For You', 'New', 'Original', 'Revenger', 'Kin'];
   int channelIndex = 0;
@@ -35,18 +37,31 @@ class HomeProvider extends ChangeNotifier {
   List<WatchHistoryModel> watchedHistory = []; // 觀影歷史
   bool isDisplayWatchedView = true;
 
+  List<HomeChannelProvider> channelProviders = [];
+
   //
   HomeProvider() {
     //
     pageController = PageController(initialPage: 0);
 
     //
-    channelItems = homeChannelItems;
-    notifyListeners();
+    // channelItems = homeChannelItems;
+
+    //
+    for (int i = 0; i < homeChannelItems.length; i++) {
+      var item = homeChannelItems[i];
+
+      if (item.column_type_id > 0) {
+        channelItems.add(item);
+        channelProviders.add(HomeChannelProvider(item.column_type_id));
+      }
+    }
+
+    // notifyListeners();
 
     // 臨時
-    initSmileLocation();
-    loadWatchedHistory();
+    // initSmileLocation();
+    // loadWatchedHistory();
   }
 
   // 臨時
@@ -159,28 +174,20 @@ class HomeProvider extends ChangeNotifier {
 
   // 點擊: 左上 Logo
   void didPressedLogo(BuildContext context) {
-    // Nothing
+    print('didPressedLogo');
+    // print(homeChannelItems.length);
+    // print(homeChannelItems.first.column_type_id);
+    // print(homeChannelItems.first.column_type_name);
 
-    // print(firebaseAdvertisements.ad_list);
-    for (var item in firebaseAdvertisements.ad_list) {
-      print(item.ad_id_ios);
-    }
+    // channelProviders.clear();
+    // for (int i = 0; i < homeChannelItems.length; i++) {
+    //   channelProviders.add(
+    //     HomeChannelProvider(i, homeChannelItems[i].column_type_id),
+    //   );
+    // }
 
-    var ee = firebaseAdvertisements.ad_list.first;
-
-    InterstitialAd? _interstitialAd;
-
-    // _interstitialAd = InterstitialAd();
-
-    // MobileAds.instance.updateRequestConfiguration(ee);
-
-    // InterstitialAd.load(
-    //   adUnitId: 'adUnitId',
-    //   request: AdRequest(),
-    //   adLoadCallback: (c, s, o) {
-    //     //
-    //   },
-    // );
+    // channelItems = homeChannelItems;
+    // notifyListeners();
   }
 
   // 點擊: 最近一次的觀影紀錄

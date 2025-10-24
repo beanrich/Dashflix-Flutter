@@ -48,11 +48,8 @@ class HomePage extends StatelessWidget {
                     controller: readProvider.pageController,
                     itemCount: watchProvider.channelItems.length,
                     itemBuilder: (context, index) {
-                      return ChangeNotifierProvider(
-                        create: (context) => HomeChannelProvider(
-                          index,
-                          readProvider.channelItems[index].column_type_id,
-                        ),
+                      return ChangeNotifierProvider.value(
+                        value: readProvider.channelProviders[index],
                         child: HomeChannelView(),
                       );
                     },
@@ -65,15 +62,15 @@ class HomePage extends StatelessWidget {
             ),
 
             // 底部提示框: 最近看過的劇集( 非訪客才展示 )
-            if (!userWatchProvider(context).isVisitor &&
-                watchProvider.isDisplayWatchedView &&
-                watchProvider.watchedHistory.isNotEmpty)
-              Positioned(
-                bottom: 8,
-                left: 0,
-                right: 0,
-                child: initWatchedView(readProvider, context),
-              ),
+            // if (!userWatchProvider(context).isVisitor &&
+            //     watchProvider.isDisplayWatchedView &&
+            //     watchProvider.watchedHistory.isNotEmpty)
+            //   Positioned(
+            //     bottom: 8,
+            //     left: 0,
+            //     right: 0,
+            //     child: initWatchedView(readProvider, context),
+            //   ),
           ],
         ),
       ),

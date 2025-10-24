@@ -16,7 +16,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class HomeChannelProvider extends ChangeNotifier {
   late BuildContext? context;
-  int index = 0;
+  // int index = 0;
   int channelId = 0;
   RefreshController refreshController = RefreshController();
 
@@ -24,17 +24,17 @@ class HomeChannelProvider extends ChangeNotifier {
   List<HomeChannelMediaModel> items = [];
 
   //
-  HomeChannelProvider(int index, int channelId) {
-    this.index = index;
+  HomeChannelProvider(int channelId) {
+    // this.index = index;
     this.channelId = channelId;
 
     //
-    items = homeChannelMediaItems[index];
+    // items = homeChannelMediaItems[index];
   }
 
   //
   Future loadData() async {
-    items = await api.loadHomeMediaList(channelId);
+    items = await api.loadHomeMediaList(channelId: channelId);
     notifyListeners();
   }
 

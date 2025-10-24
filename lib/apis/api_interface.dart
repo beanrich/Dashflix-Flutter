@@ -11,6 +11,7 @@ import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
+import 'package:dashflix/models/search_hint_text_model.dart';
 import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
 import 'package:dashflix/models/collect_model.dart';
@@ -164,19 +165,35 @@ class Api {
   // 獲取: 首頁頻道列表
   Future<List<HomeChannelModel>> loadHomeChannelList() async {
     return (await post(
-      '/column/zoneColumnListV2',
-      // '/column/zoneColumnListNew',
+      // '/column/zoneColumnListV2',
+      '/column/columnTypeList',
       model: List<HomeChannelModel>,
     )).channelItems;
   }
 
   // 獲取: 首頁頻道視頻列表
-  Future<List<HomeChannelMediaModel>> loadHomeMediaList(int channelId) async {
+  Future<List<HomeChannelMediaModel>> loadHomeMediaList({
+    required int channelId,
+  }) async {
     return (await post(
-      '/column/zoneColumnDataV2',
+      // '/column/zoneColumnDataV2',
+      '/column/columnTheaterList',
       body: {'columnTypeId': channelId},
       model: List<HomeChannelMediaModel>,
     )).channelMediaItems;
+  }
+
+  // 獲取: 搜索提示詞
+  Future<List<SearchHintTextModel>> loadSearchHintText() async {
+    return (await post(
+      '/theater/categories',
+      model: List<SearchHintTextModel>,
+    )).searchHintItems;
+  }
+
+  // 搜索: 推薦
+  Future loadSearchRecommend() async {
+    return await post('/theater/recommended/search');
   }
 
   // 搜索: 劇集
@@ -186,7 +203,7 @@ class Api {
     int pageSize = 10,
   }) async {
     return (await post(
-      '/search',
+      '/theater/search',
       body: {'keyword': keyword, 'page': pageIndex, 'pageSize': pageSize},
       model: List<MoreYouLikeMediaModel>,
     )).moreYouLikeItems;
@@ -424,8 +441,8 @@ class Api {
   // 操作: 兌換邀請碼
   Future doRedemption(String code) async {
     return await post(
-      '/user/exchangeGiftCode',
-      body: {'giftCode': code},
+      '/gift/exchange',
+      body: {'gift_code': code},
       displayToast: true,
     );
   }
@@ -459,19 +476,34 @@ class Api {
     )).advertisementLaunch;
   }
 
-  // 紀錄: 已看過廣告
-  Future didWatchAdvertisement(
-    String activity_id,
-    String activity_value_id,
-  ) async {
+  // 操作: 已看過獎勵頁廣告
+  Future didWatchAdvertisement({
+    required int activity_id,
+    required int activity_value_id,
+  }) async {
     return await post(
-      '/activity/watchAd',
+      '/activity/watchAd/award/claim',
       body: {
         'activity_id': activity_id,
         'activity_value_id': activity_value_id,
       },
     );
   }
+
+  // 操作: 三方登錄領取獎勵
+  Future didLoginReward({
+    required int activity_id,
+    required int activity_value_id,
+  }) async {
+    return await post(
+      '/activity/sns/award/claim',
+      body: {
+        'activity_id': activity_id,
+        'activity_value_id': activity_value_id,
+      },
+    );
+  }
+
   /*
 //
 
@@ -545,10 +577,13 @@ class Api {
   /// 參數:
   ///   - activityId: 活動 ID
   /// 返回: 簽到結果（簽到天數、獎勵數量、明日獎勵、一日通行證到期時間）
-  Future<SignResultModel> doSign({required String activityId}) async {
+  Future<SignResultModel> doSign({
+    required int activity_id,
+    required int activity_value_id,
+  }) async {
     return (await post(
-      '/activity/sign',
-      body: {'activity_id': activityId},
+      '/activity/checkin/award/claim',
+      body: {'activity_id': activity_id, 'activity_value_id': activity_id},
       model: SignResultModel,
     )).signResult;
   }

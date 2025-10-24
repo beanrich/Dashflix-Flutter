@@ -7,15 +7,21 @@ import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/user_provider.dart';
+import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/launch_page.dart';
+import 'package:dashflix/root/profile/profile_provider.dart';
+import 'package:dashflix/root/reward/reward_provider.dart';
 import 'package:dashflix/root/root_page.dart';
+import 'package:dashflix/root/root_provider.dart';
+import 'package:dashflix/root/short/media_provider.dart';
+import 'package:dashflix/root/store/store_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:provider/provider.dart';
 
 class WelcomeProvider with ChangeNotifier {
   bool isPreloadData = false;
-  int stepTotal = 3;
+  int stepTotal = 6;
   int stepCount = 0;
 
   // 設備登錄、預加載數據
@@ -24,9 +30,30 @@ class WelcomeProvider with ChangeNotifier {
     if (isPreloadData) return;
     isPreloadData = true;
 
+    // asyncTask().then((_) {
+
+    // });
+    // return;
+
     //
     context.read<UserProvider>().doDeviceLogin().then((_) {
       addStepCount();
+
+      // api.loadSearchRecommend().then((_) {
+      //   //
+      // });
+      // return;
+
+      // api.loadHomeChannelList().then((items) {
+      //   print(items.length);
+      //   for (var a in items) {
+      //     print(a.column_type_id);
+      //   }
+      // });
+      // api.loadHomeMediaList(channelId: 45).then((items) {
+      //   print(items.length);
+      // });
+      // return
 
       // 查詢: 最新版本訊息
       // api.getLatestVersion().then((item) {
@@ -34,7 +61,6 @@ class WelcomeProvider with ChangeNotifier {
       //   addStepCount();
       // });
       // return;
-
       // api.loadHomeChannelList();
       // return;
       // 廣告配置
@@ -46,16 +72,17 @@ class WelcomeProvider with ChangeNotifier {
       // });
 
       // 獲取: 啟動廣告
+
       api.loadLaunchAdvertisement().then((item) {
         launchAdvertisement = item;
         addStepCount();
       });
 
-      //
-      // api.loadAdvertisementConfig().then((item) {
-      //   firebaseAdvertisements = item;
-      //   addStepCount();
-      // });
+      // 獲取: Google 廣告
+      api.loadAdvertisementConfig().then((item) {
+        firebaseAdvertisements = item;
+        addStepCount();
+      });
 
       // 系統配置
       // api.loadConfig().then((item) {
@@ -63,9 +90,9 @@ class WelcomeProvider with ChangeNotifier {
       // });
 
       // // 獲取: 首頁公告
-      // api.loadAnnouncement().then((_) {
-      //   addStepCount();
-      // });
+      api.loadAnnouncement().then((_) {
+        addStepCount();
+      });
 
       // 3007: 隱私政策
       // api.loadNews(newsId: '3007').then((item) {
@@ -81,6 +108,13 @@ class WelcomeProvider with ChangeNotifier {
 
       load3007_3008();
 
+      // 獲取: 搜索提示詞
+
+      api.loadSearchHintText().then((items) {
+        searchHintItems = items;
+        addStepCount();
+      });
+
       // 查詢: 最新版本訊息
       api.getLatestVersion().then((item) {
         updateModel = item;
@@ -90,26 +124,14 @@ class WelcomeProvider with ChangeNotifier {
       // 獲取: 首頁頻道列表
       api.loadHomeChannelList().then((items) async {
         homeChannelItems = items;
-        addStepCount();
-
-        for (var _ in items) {
-          homeChannelMediaItems.add([]);
-        }
-
-        // 加載首頁視頻列表
-        // for (int i = 0; i < items.length; i++) {
-        //   api.loadHomeMediaList(items[i].column_type_id).then((items) {
-        //     homeChannelMediaItems[i] = items;
-
-        //     // 僅阻塞加載第一個頻道的數據
-        //     if (i == 0) {
-        //       addStepCount();
-        //     }
-        //   });
-        // }
+        // addStepCount();
       });
     });
   }
+
+  // Future asyncTask() async {
+  //   stepTotal += 1;
+  // }
 
   void addStepCount() {
     stepCount += 1;
@@ -127,7 +149,19 @@ class WelcomeProvider with ChangeNotifier {
     if (launchAdvertisement.id > 0) {
       Get.to(LaunchPage(launchAdvertisement));
     } else {
-      Get.offAll(RootPage());
+      Get.offAll(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider(create: (_) => RootProvider()),
+            ChangeNotifierProvider(create: (_) => HomeProvider()),
+            ChangeNotifierProvider(create: (_) => MediaProvider()),
+            ChangeNotifierProvider(create: (_) => RewardProvider()),
+            ChangeNotifierProvider(create: (_) => StoreProvider()),
+            ChangeNotifierProvider(create: (_) => ProfileProvider()),
+          ],
+          child: RootPage(),
+        ),
+      );
     }
   }
 

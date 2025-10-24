@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:dashflix/root/home/home_page.dart';
 import 'package:dashflix/root/profile/profile_page.dart';
 import 'package:dashflix/root/store/store_page.dart';
-import 'package:dashflix/root/reward/reward.dart';
+import 'package:dashflix/root/reward/reward_page.dart';
 import 'package:dashflix/root/test/test.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:provider/provider.dart';
@@ -46,6 +46,8 @@ class RootPage extends StatelessWidget {
         selectedItemColor: Color(0xFF852EFF),
         unselectedItemColor: Colors.white,
         backgroundColor: COLOR_PRIMARY,
+        selectedFontSize: 12,
+        unselectedFontSize: 12,
         items: [
           BottomNavigationBarItem(
             icon: loadImage(icons[0], watchProvider.pageIndex == 0),

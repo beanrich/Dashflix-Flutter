@@ -26,7 +26,7 @@ class MyAccountPage extends StatelessWidget {
             local(context).my_account,
             rightWidget: GestureDetector(
               onTap: () {
-                readProvider.didPressedActivationCode();
+                readProvider.didPressedActivationCode(context);
               },
               child: Text(
                 local(context).activation_code,

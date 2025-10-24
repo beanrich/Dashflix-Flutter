@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
@@ -34,18 +35,17 @@ class HomeSearchBarState extends State<HomeSearchBar> {
   void initState() {
     super.initState();
 
-    // ssss = TextEditingController();
+    // 獲取所有的提示詞
+    for (var item in searchHintItems) {
+      items.add(item.categoryName);
+    }
 
-    items = [
-      'aaaaaaaaaaaaaaaaaa',
-      'bbbbbbbbbbbbbbbbbb',
-      'cccccccccccccccccc',
-      'dddddddddddddddddd',
-      'eeeeeeeeeeeeeeeeee',
-      'ffffffffffffffffff',
-    ];
-
-    sss();
+    // 開始輪播
+    if (items.isNotEmpty) {
+      startCarousel();
+    } else {
+      hintText = '';
+    }
   }
 
   @override
@@ -55,7 +55,8 @@ class HomeSearchBarState extends State<HomeSearchBar> {
     super.dispose();
   }
 
-  void sss() {
+  // 開始輪播
+  void startCarousel() {
     timer = Timer.periodic(Duration(seconds: 3), (timer) {
       index += 1;
       if (index >= items.length) {
@@ -72,7 +73,7 @@ class HomeSearchBarState extends State<HomeSearchBar> {
       onTap: () {
         print(444);
         timer?.cancel();
-        hintText = items[index];
+        hintText = items.isNotEmpty ? items[index] : '';
 
         //
         if (widget.didPressed != null) {
@@ -113,7 +114,7 @@ class HomeSearchBarState extends State<HomeSearchBar> {
                       },
                     )
                   : Text(
-                      items[index],
+                      items.isNotEmpty ? items[index] : 'Search drama',
                       style: inter400_16_50,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

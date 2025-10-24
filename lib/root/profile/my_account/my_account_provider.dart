@@ -1,4 +1,5 @@
 import 'package:dashflix/apis/api_interface.dart';
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/auto_unlock_history/auto_unlock_history_page.dart';
 import 'package:dashflix/root/profile/auto_unlock_history/auto_unlock_history_provider.dart';
 import 'package:dashflix/root/profile/bonus_acquisition_history/bonus_acquisition_history_page.dart';
@@ -11,18 +12,26 @@ import 'package:dashflix/root/profile/top_up_history/top_up_history_provider.dar
 import 'package:dashflix/root/store/store_page.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/src/change_notifier_provider.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/utils.dart';
 
 class MyAccountProvider extends ChangeNotifier {
   // 點擊: 激活碼
-  void didPressedActivationCode() {
+  void didPressedActivationCode(BuildContext context) {
     Get.bottomSheet(
       ActivationCodeDialog(
         didPressedSubmit: (text) async {
           await api.doRedemption(text);
           notifyListeners();
+
+          Get.back();
+          Fluttertoast.showToast(msg: '兑换成功');
+
+          if (context.mounted) {
+            userReadProvider(context).updateUserInformation();
+          }
         },
       ),
     );
