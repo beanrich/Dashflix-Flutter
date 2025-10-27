@@ -1,28 +1,61 @@
-import 'dart:io';
+import 'dart:ffi';
 
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/manager/ad_manager.dart';
-import 'package:dashflix/manager/news_manager.dart';
 import 'package:dashflix/models/activity_info_model.dart';
-import 'package:dashflix/models/advertisement/google_ad_config_model.dart';
-import 'package:dashflix/models/reward/task_block_model.dart';
 import 'package:dashflix/models/reward/task_detail_model.dart';
 import 'package:dashflix/models/reward/task_info_model.dart';
 import 'package:dashflix/models/reward/task_sign_in_model.dart';
 import 'package:dashflix/models/reward/task_sign_in_daily_model.dart';
+import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 /// 獎勵頁面狀態管理 Provider
 class RewardProvider extends ChangeNotifier {
-  // 活動訊息
-  ActivityInfoModel item = ActivityInfoModel();
-  List<TaskInfoModel> items = [];
+  // 用戶的金幣數量
+  String _bonusText = '0';
+  String get bonusText => _bonusText;
+  //金幣到期時間
+  String _bonusEndTimeText = '';
+  String get bonusEndTimeText => _bonusEndTimeText;
+
+  // 登錄獎勵狀態
+  SocialTaskState _loginTaskState = SocialTaskState(
+    award: 0,
+    status: 0,
+    isCompleted: false,
+    activityId: 0,
+    activityValueId: 0,
+    content: '',
+  );
+  SocialTaskState get loginTaskState => _loginTaskState;
+
+  //FB按讚獎勵狀態
+  SocialTaskState _facebookTaskState = SocialTaskState(
+    award: 0,
+    status: 0,
+    isCompleted: false,
+    activityId: 0,
+    activityValueId: 0,
+    content: '',
+  );
+  SocialTaskState get facebookTaskState => _facebookTaskState;
+
+  //Tiktok按讚獎勵狀態
+  SocialTaskState _tiktokTaskState = SocialTaskState(
+    award: 0,
+    status: 0,
+    isCompleted: false,
+    activityId: 0,
+    activityValueId: 0,
+    content: '',
+  );
+  SocialTaskState get tiktokTaskState => _tiktokTaskState;
 
   // Constants
   static const int _maxWatchEpItems = 5;
@@ -43,14 +76,6 @@ class RewardProvider extends ChangeNotifier {
   List<ActivityValueBean> _watchEpItems = [];
   List<ActivityValueBean> get watchEpItems => _watchEpItems;
 
-  // 金幣數量
-  String _bonusText = '0';
-  String get bonusText => _bonusText;
-
-  //金幣到期時間
-  String _bonusEndTimeText = '';
-  String get bonusEndTimeText => _bonusEndTimeText;
-
   // Sign state
   SignState _signState = SignState(
     isSigned: false,
@@ -58,32 +83,6 @@ class RewardProvider extends ChangeNotifier {
     canSign: false,
   );
   SignState get signState => _signState;
-
-  // VIP state
-  VipState _vipState = VipState(isGainVip: false, vipDay: 0, canClaim: false);
-  VipState get vipState => _vipState;
-
-  // Task states
-  TaskState _loginTaskState = TaskState(
-    award: 0,
-    status: 0,
-    isCompleted: false,
-  );
-  TaskState get loginTaskState => _loginTaskState;
-
-  TaskState _facebookTaskState = TaskState(
-    award: 0,
-    status: 0,
-    isCompleted: false,
-  );
-  TaskState get facebookTaskState => _facebookTaskState;
-
-  TaskState _tiktokTaskState = TaskState(
-    award: 0,
-    status: 0,
-    isCompleted: false,
-  );
-  TaskState get tiktokTaskState => _tiktokTaskState;
 
   // Extra bonus states
   List<ExtraBonusState> _extraBonusStates = [];
@@ -107,24 +106,144 @@ class RewardProvider extends ChangeNotifier {
   Function(String)? onLaunchSocialUrl;
 
   RewardProvider() {
-    initialize();
-  }
-
-  /// 初始化數據
-  void initialize() {
     loadInitialData();
   }
 
   /// 加載初始數據
-  void loadInitialData() async {
+  Future<void> loadInitialData() async {
     _isLoading = true;
 
-    //
-    item = await api.loadActivityInfo();
-    items = item.info;
+    // 更新用戶金幣
+    await refreshBonus();
+
+    // 更新任務列表
+    await refreshTask();
 
     _isLoading = false;
     notifyListeners();
+  }
+
+  /// 更新任務咧表
+  Future<void> refreshTask() async {
+    ActivityInfoModel item = ActivityInfoModel();
+    List<TaskInfoModel> items = [];
+    item = await api.loadActivityInfo();
+    items = item.info;
+    if (items.isEmpty) return;
+    for (var taskInfo in items) {
+      switch (taskInfo.activity_name) {
+        case '签到任务':
+          _refreshSignFromTaskInfo(taskInfo);
+          break;
+        //新手任務 -> Login 登錄獎勵
+        case '新手任务':
+          _refreshNewUserLoginFromTaskInfo(taskInfo);
+          break;
+        case '日常任务':
+          _refreshWatchEpTaskFromTaskInfo(taskInfo);
+          break;
+        // 社群按讚獎勵，固定第一個為FB，第二個為Tiktok
+        case '社群追蹤任務':
+          _refreshSocialTasksFromTaskInfo(taskInfo);
+          break;
+        default:
+          debugPrint('Unknown task type: ${taskInfo.activity_name}');
+      }
+    }
+  }
+
+  /// 刷新簽到任務數據
+  /// 參考 RewardViewModel.refreshSign()
+  void _refreshSignFromTaskInfo(TaskInfoModel taskInfo) {
+    final signInfoDetail = taskInfo.sign_in_task;
+    _signDaysTitle = signInfoDetail.sign_info.sign_days.toString();
+
+    // 構建簽到項目列表
+    _signItems = _buildSignItemBeans(signInfoDetail);
+
+    // 更新簽到狀態
+    _updateSignState();
+
+    debugPrint('✅ Sign task refreshed: $_signDaysTitle days');
+  }
+
+  /// 刷新新手任務數據
+  /// 參考 RewardViewModel.refreshNewUserLogin()
+  void _refreshNewUserLoginFromTaskInfo(TaskInfoModel taskInfo) {
+    if (taskInfo.activity_info.isEmpty) return;
+
+    // 處理新手任務的第一個任務（登入任務）
+    final loginTask = taskInfo.activity_info[0];
+
+    _loginTaskState = SocialTaskState(
+      award: loginTask.award,
+      status: loginTask.status,
+      isCompleted: loginTask.status == 2, // status: 0=未完成, 1=可領取, 2=已完成
+      activityId: taskInfo.activity_id,
+      activityValueId: loginTask.activity_value_id,
+      content: loginTask.content,
+    );
+
+    debugPrint(
+      '✅ New user login task refreshed: award=${loginTask.award}, status=${loginTask.status}, activityId=${taskInfo.activity_id}',
+    );
+  }
+
+  /// 刷新觀看任務數據
+  /// 參考 RewardViewModel.refreshWatchEpTask()
+  void _refreshWatchEpTaskFromTaskInfo(TaskInfoModel taskInfo) {
+    if (taskInfo.activity_info.isEmpty) return;
+
+    final beans = <ActivityValueBean>[];
+
+    // 限制最多 5 個觀看任務
+    for (
+      int i = 0;
+      i < _maxWatchEpItems && i < taskInfo.activity_info.length;
+      i++
+    ) {
+      // TODO: 這裡需要將 TaskDetailModel 轉換為 ActivityValueBean
+      // 暫時跳過，等待數據結構確認
+      debugPrint(
+        'Watch task [$i]: ${taskInfo.activity_info[i].activity_value_title}',
+      );
+    }
+
+    debugPrint(
+      '✅ Watch episode task refreshed: ${taskInfo.activity_info.length} items',
+    );
+  }
+
+  /// 刷新社交任務數據
+  /// 參考 RewardViewModel.refreshSocialTasks()
+  void _refreshSocialTasksFromTaskInfo(TaskInfoModel taskInfo) {
+    if (taskInfo.activity_info.length < 2) return;
+
+    // Facebook 任務（第一個）
+    final facebookTask = taskInfo.activity_info[0];
+    _facebookTaskState = SocialTaskState(
+      award: facebookTask.award,
+      status: facebookTask.status,
+      isCompleted: facebookTask.status == 2,
+      activityId: taskInfo.activity_id,
+      activityValueId: facebookTask.activity_value_id,
+      content: facebookTask.content,
+    );
+
+    // TikTok 任務（第二個）
+    final tiktokTask = taskInfo.activity_info[1];
+    _tiktokTaskState = SocialTaskState(
+      award: tiktokTask.award,
+      status: tiktokTask.status,
+      isCompleted: tiktokTask.status == 2,
+      activityId: taskInfo.activity_id,
+      activityValueId: tiktokTask.activity_value_id,
+      content: tiktokTask.content,
+    );
+
+    debugPrint(
+      '✅ Social tasks refreshed: Facebook=${facebookTask.status}, TikTok=${tiktokTask.status}, activityId=${taskInfo.activity_id}',
+    );
   }
 
   /// 刷新數據
@@ -142,36 +261,151 @@ class RewardProvider extends ChangeNotifier {
   }
 
   /// 處理登錄任務點擊
-  bool handleLoginTaskClick() {
-    // TODO: 獲取實際的任務狀態
+  /// 返回: true 表示需要導航，false 表示任務已完成
+  Future<void> handleLoginTaskClick(BuildContext context) async {
+    if (_loginTaskState.status == 2) {
+      // 任務已完成，不做任何操作
+      Fluttertoast.showToast(msg: 'Task already completed');
+      return;
+    }
+
     if (_loginTaskState.status == 0) {
-      onNavigateToLogin?.call('LoginViewFragment');
-      return true;
+      // 未完成，導航到登錄頁面
+      // TODO: 導航到登錄頁面
+      Fluttertoast.showToast(msg: 'Please login with FB/Google account');
+      return;
     }
-    return false;
-  }
 
-  /// 處理社交任務點擊
-  bool handleSocialTaskClick(String url, int infoIndex) {
-    // TODO: 獲取實際的任務狀態
-    final status = infoIndex == 0
-        ? _facebookTaskState.status
-        : _tiktokTaskState.status;
-
-    if (status == 2) {
-      return false;
-    } else {
-      _handleSocialClickInternal(url, infoIndex);
-      onLaunchSocialUrl?.call(url);
-      return true;
+    if (_loginTaskState.status == 1) {
+      // 可領取，調用 API
+      await _claimLoginTaskReward(context);
     }
   }
 
-  /// 處理社交任務結果
-  void handleSocialResult() {
+  /// 處理 Facebook 任務點擊
+  Future<void> handleFacebookTaskClick(BuildContext context) async {
+    await _handleSocialTaskClick(context, _facebookTaskState);
+  }
+
+  /// 處理 TikTok 任務點擊
+  Future<void> handleTiktokTaskClick(BuildContext context) async {
+    await _handleSocialTaskClick(context, _tiktokTaskState);
+  }
+
+  /// 內部方法：處理社交任務點擊
+  Future<void> _handleSocialTaskClick(
+    BuildContext context,
+    SocialTaskState taskState,
+  ) async {
+    if (taskState.status == 2) {
+      // 任務已完成
+      Fluttertoast.showToast(msg: 'Task already completed');
+      return;
+    }
+
+    if (taskState.status == 1) {
+      // 可領取獎勵
+      await _claimSocialTaskReward(context, taskState);
+      return;
+    }
+
+    if (taskState.status == 0) {
+      // 未完成，打開外部鏈接
+      if (taskState.content.isNotEmpty) {
+        // 保存待處理的任務 ID，以便返回時領取獎勵
+        _pendingActivityId = taskState.activityId;
+        _pendingActivityValueId = taskState.activityValueId;
+
+        // TODO: 打開外部瀏覽器
+        // url_launcher 或 onLaunchSocialUrl callback
+        Fluttertoast.showToast(msg: 'Opening ${taskState.content}');
+        debugPrint('Opening URL: ${taskState.content}');
+      }
+    }
+  }
+
+  /// 領取登錄任務獎勵
+  Future<void> _claimLoginTaskReward(BuildContext context) async {
+    SmartDialog.showLoading();
+    try {
+      final result = await api.didLoginReward(
+        activity_id: _loginTaskState.activityId,
+        activity_value_id: _loginTaskState.activityValueId,
+      );
+
+      if (result.code == 200) {
+        Fluttertoast.showToast(msg: 'Received ${_loginTaskState.award} Bonus!');
+        // 刷新數據
+        await loadInitialData();
+        // 更新用戶資訊
+        if (context.mounted) {
+          final userProvider = context.read<UserProvider>();
+          await userProvider.updateUserInformation();
+        }
+      }
+    } catch (e) {
+      debugPrint('Error claiming login reward: $e');
+      Fluttertoast.showToast(msg: 'Failed to claim reward');
+    } finally {
+      SmartDialog.dismiss();
+    }
+  }
+
+  /// 領取社交任務獎勵
+  Future<void> _claimSocialTaskReward(
+    BuildContext context,
+    SocialTaskState taskState,
+  ) async {
+    SmartDialog.showLoading();
+    try {
+      final result = await api.doClaimSocialTaskAward(
+        activityId: taskState.activityId.toString(),
+        activityValueId: taskState.activityValueId.toString(),
+      );
+
+      if (result.code == 200) {
+        Fluttertoast.showToast(msg: 'Received ${taskState.award} Bonus!');
+        // 刷新數據
+        await loadInitialData();
+        // 更新用戶資訊
+        if (context.mounted) {
+          final userProvider = context.read<UserProvider>();
+          await userProvider.updateUserInformation();
+        }
+      }
+    } catch (e) {
+      debugPrint('Error claiming social reward: $e');
+      Fluttertoast.showToast(msg: 'Failed to claim reward');
+    } finally {
+      SmartDialog.dismiss();
+    }
+  }
+
+  /// 當用戶從外部頁面返回時調用
+  /// 用於檢查並領取待處理的社交任務獎勵
+  Future<void> onReturnFromExternalPage(BuildContext context) async {
     if (_pendingActivityId != 0 && _pendingActivityValueId != 0) {
-      // TODO: 實現 SNS 獎勵 API 調用
-      // DayTaskSingleton.getInstance().ReqSnsAward(null, _pendingActivityId, _pendingActivityValueId)
+      // 等待一段時間讓後端更新狀態
+      await Future.delayed(Duration(seconds: 1));
+
+      // 重新加載活動資訊
+      await loadInitialData();
+
+      // 檢查任務狀態是否變為可領取
+      // 如果是，自動領取獎勵
+      SocialTaskState? taskState;
+      if (_facebookTaskState.activityId == _pendingActivityId &&
+          _facebookTaskState.activityValueId == _pendingActivityValueId) {
+        taskState = _facebookTaskState;
+      } else if (_tiktokTaskState.activityId == _pendingActivityId &&
+          _tiktokTaskState.activityValueId == _pendingActivityValueId) {
+        taskState = _tiktokTaskState;
+      }
+
+      if (taskState != null && taskState.status == 1) {
+        await _claimSocialTaskReward(context, taskState);
+      }
+
       _pendingActivityId = 0;
       _pendingActivityValueId = 0;
     }
@@ -214,23 +448,6 @@ class RewardProvider extends ChangeNotifier {
 
   // Private methods
 
-  void _handleSocialClickInternal(String url, int infoIndex) {
-    // TODO: 獲取實際的任務數據
-    final award = infoIndex == 0
-        ? _facebookTaskState.award
-        : _tiktokTaskState.award;
-    final status = infoIndex == 0
-        ? _facebookTaskState.status
-        : _tiktokTaskState.status;
-
-    if (status != 2) {
-      _award = award;
-      // Store pending activity IDs for later use
-      // _pendingActivityId = value.activity_id;
-      // _pendingActivityValueId = value.activity_value_id;
-    }
-  }
-
   void _updateSignState() {
     _signState = SignState(
       isSigned: _isSigned,
@@ -240,53 +457,36 @@ class RewardProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _updateVipState() {
-    _vipState = VipState(
-      isGainVip: _isGainVip,
-      vipDay: _vipDay,
-      canClaim: !_isGainVip,
-    );
-    notifyListeners();
-  }
+  /// 刷新用戶金幣數量
+  Future<void> refreshBonus() async {
+    UserProvider userbase = await api.loadUserInformation();
 
-  /// 刷新用戶基本信息
-  void refreshUserBase(UserBaseData userBase) {
     final formatter = NumberFormat('#,###');
-    _bonusText = formatter.format(userBase.bonus);
-
-    final bonus = userBase.expiringBonusCount;
-    final expireDays = userBase.bonusExpireDays;
+    _bonusText = formatter.format(userbase.bonus);
     _bonusEndTimeText =
-        'You have $bonus bonuses, which will expire in $expireDays days.';
-
-    notifyListeners();
+        'You have ${userbase.expiringBonusCount} bonuses, which will expire in ${userbase.bonusExpireDays} days.';
   }
 
-  /// 刷新簽到信息
-  void refreshSign(SignInfoDetail signInfoDetail) {
-    _signDaysTitle = signInfoDetail.signInfo.signDays.toString();
-    _signItems = _buildSignItemBeans(signInfoDetail);
-    _updateSignState();
-    _updateVipState();
-  }
-
-  List<SignItemBean> _buildSignItemBeans(SignInfoDetail signInfoDetail) {
+  /// 構建簽到項目列表
+  /// 參考 RewardViewModel.buildSignItemBeans()
+  List<SignItemBean> _buildSignItemBeans(TaskSignInModel signInfoDetail) {
     final beans = <SignItemBean>[];
 
-    for (int i = 0; i < signInfoDetail.signCalendar.length; i++) {
-      final calendar = signInfoDetail.signCalendar[i];
+    for (int i = 0; i < signInfoDetail.sign_calendar.length; i++) {
+      final calendar = signInfoDetail.sign_calendar[i];
 
       // 將所有天數（包括第 7 天）都加入 signItems
+      // 注意：這裡使用 TaskSignInDailyModel，與 Android 版本的數據結構對應
       beans.add(SignItemBean(signCalendar: calendar));
 
       // 如果是第 7 天，更新 VIP 相關狀態
       if (i == _vipDayIndex) {
-        _isSigned = calendar.signStatus != 0;
-        _isGainVip = calendar.adAwardClaimed == 1;
-        _vipDay = calendar.adDailyPass;
+        _isSigned = calendar.sign_status != 0;
+        _isGainVip = calendar.ad_award_claimed == 1;
+        _vipDay = calendar.ad_daily_pass;
         _isToday =
-            signInfoDetail.signInfo.signStatus == 0 &&
-            signInfoDetail.signInfo.signDays + 1 == calendar.activityValue;
+            signInfoDetail.sign_info.sign_status == 0 &&
+            signInfoDetail.sign_info.sign_days + 1 == calendar.activity_value;
       }
     }
 
@@ -344,38 +544,42 @@ class RewardProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// 刷新登錄任務
+  /// 刷新登錄任務（舊方法，保留以防其他地方使用）
   void refreshNewUserLogin(List<ActivityValueData> activityValues) {
     if (activityValues.isEmpty) return;
 
     final value = activityValues[0];
-    if (value.status == 1) {
-      _award = value.award;
-      // TODO: 請求獎勵
-      // DayTaskSingleton.getInstance().ReqAward(value.activityId, value.activityValueId)
-    }
 
-    _loginTaskState = TaskState(
+    _loginTaskState = SocialTaskState(
       award: value.award,
       status: value.status,
-      isCompleted: value.status != 0,
+      isCompleted: value.status == 2,
+      activityId: value.activityId,
+      activityValueId: value.activityValueId,
+      content: '',
     );
     notifyListeners();
   }
 
-  /// 刷新社交任務
+  /// 刷新社交任務（舊方法，保留以防其他地方使用）
   void refreshSocialTasks(List<ActivityValueData> activityValues) {
     if (activityValues.length >= 2) {
-      _facebookTaskState = TaskState(
+      _facebookTaskState = SocialTaskState(
         award: activityValues[0].award,
         status: activityValues[0].status,
-        isCompleted: activityValues[0].status != 0,
+        isCompleted: activityValues[0].status == 2,
+        activityId: activityValues[0].activityId,
+        activityValueId: activityValues[0].activityValueId,
+        content: '',
       );
 
-      _tiktokTaskState = TaskState(
+      _tiktokTaskState = SocialTaskState(
         award: activityValues[1].award,
         status: activityValues[1].status,
-        isCompleted: activityValues[1].status != 0,
+        isCompleted: activityValues[1].status == 2,
+        activityId: activityValues[1].activityId,
+        activityValueId: activityValues[1].activityValueId,
+        content: '',
       );
       notifyListeners();
     }
@@ -462,19 +666,6 @@ class SignState {
   });
 }
 
-/// VIP 狀態
-class VipState {
-  final bool isGainVip;
-  final int vipDay;
-  final bool canClaim;
-
-  VipState({
-    required this.isGainVip,
-    required this.vipDay,
-    required this.canClaim,
-  });
-}
-
 /// 任務狀態
 class TaskState {
   final int award;
@@ -485,6 +676,25 @@ class TaskState {
     required this.award,
     required this.status,
     required this.isCompleted,
+  });
+}
+
+/// 社交任務狀態（包含完整的任務數據用於 API 調用）
+class SocialTaskState {
+  final int award;
+  final int status;
+  final bool isCompleted;
+  final int activityId;
+  final int activityValueId;
+  final String content; // 用於存儲跳轉 URL
+
+  SocialTaskState({
+    required this.award,
+    required this.status,
+    required this.isCompleted,
+    required this.activityId,
+    required this.activityValueId,
+    required this.content,
   });
 }
 
@@ -510,8 +720,9 @@ class ExtraBonusState {
 }
 
 /// 簽到項目 Bean
+/// 對應 Android 版本的 SignItemXAdapter.SignItemBean
 class SignItemBean {
-  final SignCalendarData signCalendar;
+  final TaskSignInDailyModel signCalendar;
 
   SignItemBean({required this.signCalendar});
 }
