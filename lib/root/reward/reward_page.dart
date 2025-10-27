@@ -1,23 +1,16 @@
-import 'package:dashflix/models/reward/task_block_model.dart';
-import 'package:dashflix/models/reward/task_detail_model.dart';
-import 'package:dashflix/models/reward/task_info_model.dart';
-import 'package:dashflix/models/reward/task_sign_in_info_model.dart';
-import 'package:dashflix/models/reward/task_sign_in_model.dart';
-import 'package:dashflix/models/reward/task_sign_in_daily_model.dart';
-import 'package:dashflix/root/reward/reward_extra_dialog.dart';
 import 'package:dashflix/root/reward/reward_one_day_pass_dialog.dart';
 import 'package:dashflix/root/reward/reward_provider.dart';
-import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
-import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'reward_daily_bonus_dialog.dart';
-import 'reward_watch_bonus_dialog.dart';
 
 /// TODO Daily watching 交互
 /// TODO New User Benefits 交互
+
+/// 社交任務類型枚舉
+enum SocialTaskType { login, facebook, tiktok }
 
 /// 獎勵頁面主頁面
 /// 包含用戶獎勵資訊、簽到系統、每日任務等功能
@@ -26,80 +19,35 @@ class RewardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var readProvider = context.read<RewardProvider>();
-
     return Scaffold(
       backgroundColor: const Color(0xFF1C1D21),
-      body: SafeArea(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: initTaskBlocksView(readProvider, context),
-        ),
-      ),
-    );
-  }
-
-  //
-  List<Widget> initTaskBlocksView(
-    RewardProvider readProvider,
-    BuildContext context,
-  ) {
-    List<Widget> widgets = [];
-
-    //
-    widgets.add(_buildUserBonusDisplay(context));
-    widgets.add(24.heightSpace());
-
-    //
-    for (var item in readProvider.items) {
-      switch (item.activity_name) {
-        case '签到任务':
-          widgets.add(_buildDailyCheckInCard(readProvider, context, item));
-          widgets.add(24.heightSpace());
-          break;
-        case '新手任务':
-          widgets.add(initNewUserBenefitsView(readProvider, item));
-          widgets.add(24.heightSpace());
-          break;
-        // case '社群追蹤任務':
-        //   widgets.add(initNewUserBenefitsView('社群追蹤任務', item));
-        //   widgets.add(24.heightSpace());
-        //   break;
-        // case '每日广告观看':
-        //   widgets.add(initNewUserBenefitsView('日常任务', item));
-        //   widgets.add(24.heightSpace());
-        //   break;
-        case '日常任务':
-          widgets.add(
-            initDailyAdvertisementTasksView(readProvider, context, item),
-          );
-          break;
-      }
-    }
-
-    return widgets;
-
-    /**
- *  _buildUserBonusDisplay(context),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            77.heightSpace(),
+            _buildUserBonusDisplay(context),
             24.heightSpace(),
             _buildDailyCheckInCard(context),
             32.heightSpace(),
             _buildNewUserTitle(),
             24.heightSpace(),
-            _buildSocialMediaTasks(),
+            _buildSocialMediaTasks(context),
             24.heightSpace(),
             _buildWatchingRewardsTitle(),
             32.heightSpace(),
             _buildProgressRewardsCard(),
             16.heightSpace(),
             _buildWatchingTasksList(),
- */
+            120.heightSpace(),
+          ],
+        ),
+      ),
+    );
   }
 
   /// 構建獎勵積分顯示區域
   /// 顯示用戶當前擁有的獎勵積分數量和到期時間
   Widget _buildUserBonusDisplay(BuildContext context) {
-    final readProvider = context.read<RewardProvider>();
     final provider = context.watch<RewardProvider>();
     return SizedBox(
       width: 375,
@@ -157,12 +105,9 @@ class RewardPage extends StatelessWidget {
   /// 構建簽到區域
   /// 包含連續簽到天數、每日簽到獎勵和第7天特殊獎勵
   /// TODO Day 7 連動
-  Widget _buildDailyCheckInCard(
-    RewardProvider readProvider,
-    BuildContext context,
-    TaskInfoModel item,
-  ) {
+  Widget _buildDailyCheckInCard(BuildContext context) {
     final provider = context.watch<RewardProvider>();
+    final signItems = provider.signItems;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 18),
@@ -184,17 +129,30 @@ class RewardPage extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: List.generate(6, (index) {
+              final item = index < signItems.length ? signItems[index] : null;
+              final award = item?.signCalendar.award ?? 1;
+              final isSigned = (item?.signCalendar.sign_status ?? 0) != 0;
+
+              // 判斷是否為今天可簽到（顯示綠色外框）
+              // 如果沒有資料，預設第一個可以點擊；有資料時根據簽到狀態判斷
+              final isClickable = signItems.isEmpty
+                  ? index == 0
+                  : !provider.signState.isSigned &&
+                        provider.signState.isToday &&
+                        (index + 1) ==
+                            (int.tryParse(provider.signDaysTitle) ?? 0) + 1;
+
               return _buildSingleCheckInDay(
-                readProvider,
-                context,
-                index,
-                item,
-                item.sign_in_task.sign_calendar[index],
+                context: context,
+                day: index + 1,
+                award: award,
+                isSigned: isSigned,
+                isClickable: isClickable,
               );
             }),
           ),
-          16.heightSpace(),
-          _buildDay7OneDayPass(provider, context),
+          const SizedBox(height: 16),
+          _buildDay7OneDayPass(context, provider),
         ],
       ),
     );
@@ -202,7 +160,7 @@ class RewardPage extends StatelessWidget {
 
   /// 構建第七天 One Day Pass 按鈕
   /// 根據第七天的簽到狀態控制是否可點擊和顯示遮罩
-  Widget _buildDay7OneDayPass(RewardProvider provider, BuildContext context) {
+  Widget _buildDay7OneDayPass(BuildContext context, RewardProvider provider) {
     // 從 signItems 的第七筆資料（index 6）判斷第七天的狀態
     final signItems = provider.signItems;
     final day7Data = signItems.length > 6 ? signItems[6].signCalendar : null;
@@ -213,7 +171,7 @@ class RewardPage extends StatelessWidget {
 
     // 第七天的簽到判斷：signDays 為 6 並且 day7Data 已簽到
     final isDay7Signed =
-        isDay7Today && (day7Data != null && day7Data.signStatus != 0);
+        isDay7Today && (day7Data != null && day7Data.sign_status != 0);
 
     final canClickDay7 = !isDay7Signed && isDay7Today;
 
@@ -277,34 +235,27 @@ class RewardPage extends StatelessWidget {
   /// [award] 獎勵金幣數量
   /// [isSigned] 是否已簽到（控制是否顯示打勾遮罩）
   /// [isClickable] 是否可點擊（控制是否顯示綠色外框）
-  Widget _buildSingleCheckInDay(
-    RewardProvider readProvider,
-    BuildContext context,
-    int index,
-    TaskInfoModel info,
-    TaskSignInDailyModel item,
-  ) {
-    bool isSigned = item.sign_status == 1; // 是否已簽到
-
-    var sign_info = info.sign_in_task.sign_info;
-    if (sign_info.sign_days > index) {
-      isSigned = true;
-    }
-
+  Widget _buildSingleCheckInDay({
+    required BuildContext context,
+    required int day,
+    required int award,
+    required bool isSigned,
+    required bool isClickable,
+  }) {
     return GestureDetector(
-      onTap: !isSigned
+      onTap: isClickable
           ? () {
               showDialog(
                 context: context,
                 builder: (context) => RewardDailyBonusDialog(
-                  bonusAmount: item.award,
+                  bonusAmount: award,
                   onWatchAds: () {
+                    // TODO: 實現觀看廣告邏輯
                     Navigator.of(context).pop();
-                    readProvider.didPressedWatchAd(info, item);
                   },
                   onConfirm: () {
+                    // TODO: 實現確認簽到邏輯
                     Navigator.of(context).pop();
-                    readProvider.didPressedSignIn(info, item);
                   },
                 ),
               );
@@ -312,62 +263,79 @@ class RewardPage extends StatelessWidget {
           : null,
       child: Column(
         children: [
-          Opacity(
-            opacity: isSigned ? 1.0 : 0.3,
-            child: Container(
-              width: 47,
-              height: 50,
-              decoration: BoxDecoration(
-                color: const Color(0xFF3A3A3E),
-                border: Border.all(color: const Color(0xFF0BE1AF), width: 1),
-                borderRadius: BorderRadius.circular(4),
+          Container(
+            width: 47,
+            height: 50,
+            decoration: BoxDecoration(
+              color: const Color(0xFF3A3A3E),
+              border: Border.all(
+                color: isClickable
+                    ? const Color(0xFF0BE1AF)
+                    : const Color(0xFF6A6A6E),
+                width: 2.0,
               ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Container(
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Image.asset(
+                        'assets/images/rewards/star_reward_icon.png',
                         width: 20,
                         height: 20,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Image.asset(
-                          'assets/images/rewards/star_reward_icon.png',
-                          width: 20,
-                          height: 20,
-                          fit: BoxFit.contain,
-                        ),
+                        fit: BoxFit.contain,
                       ),
-                      Text('+${item.award}', style: inter700_12),
-                    ],
-                  ),
-                  // 顯示已簽到的遮罩和打勾
-                  if (isSigned)
-                    Positioned.fill(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.5),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: const Center(
-                          child: Icon(
-                            Icons.check_circle,
-                            color: Color(0xFF0BE1AF),
-                            size: 24,
-                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '+$award',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                // 顯示已簽到的遮罩和打勾
+                if (isSigned)
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.5),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: const Center(
+                        child: Icon(
+                          Icons.check_circle,
+                          color: Color(0xFF0BE1AF),
+                          size: 24,
                         ),
                       ),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
-          4.heightSpace(),
-          Text('Day ${item.activity_value}', style: inter400_10),
+          const SizedBox(height: 8),
+          Text(
+            'Day $day',
+            style: const TextStyle(
+              color: Colors.white70,
+              fontSize: 9,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
         ],
       ),
     );
@@ -375,155 +343,177 @@ class RewardPage extends StatelessWidget {
 
   /// 構建新用戶福利標題
   /// 顯示新用戶專屬福利的標題文字
-  Widget initBlockTitle(String title) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16),
+  Widget _buildNewUserTitle() {
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 18),
       child: Align(
         alignment: Alignment.centerLeft,
-        child: Text(title, style: inter500_18),
+        child: Text(
+          'New User Benefits',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
       ),
-    );
-  }
-
-  // 新手任務
-  Widget initNewUserBenefitsView(
-    RewardProvider readProvider,
-    TaskInfoModel item,
-  ) {
-    return Column(
-      children: [
-        initBlockTitle('New User Benefits'),
-        12.heightSpace(),
-        _buildSocialMediaTasks(readProvider, item),
-      ],
     );
   }
 
   /// 構建社交媒體獎勵區域
   /// 包含Facebook、Google登入和TikTok關注等社交任務獎勵
-  Widget _buildSocialMediaTasks(
-    RewardProvider readProvider,
-    TaskInfoModel item,
-  ) {
-    List<Widget> widgets = [];
-
-    for (int i = 0; i < item.activity_info.length; i++) {
-      var info = item.activity_info[i];
-
-      if (widgets.isNotEmpty) {
-        widgets.add(8.heightSpace());
-      }
-
-      widgets.add(
-        _buildSocialTaskItem(
-          i,
-          info,
-          onTap: () => readProvider.didPressedToDo(item, info),
-        ),
-      );
-    }
+  Widget _buildSocialMediaTasks(BuildContext context) {
+    final provider = context.watch<RewardProvider>();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
-      child: Column(children: widgets),
+      child: Column(
+        children: [
+          _buildSocialTaskItemWithState(
+            context: context,
+            taskType: SocialTaskType.login,
+            bonus: '${provider.loginTaskState.award} Bonus',
+            description: 'Login with your FB/Google account.',
+            isCompleted: provider.loginTaskState.isCompleted,
+            onTap: () => provider.handleLoginTaskClick(context),
+          ),
+          const SizedBox(height: 8),
+          _buildSocialTaskItemWithState(
+            context: context,
+            taskType: SocialTaskType.facebook,
+            bonus: '${provider.facebookTaskState.award} Bonus',
+            description: 'Thumbs up to Dashflix on Facebook.',
+            isCompleted: provider.facebookTaskState.isCompleted,
+            onTap: () => provider.handleFacebookTaskClick(context),
+          ),
+          const SizedBox(height: 8),
+          _buildSocialTaskItemWithState(
+            context: context,
+            taskType: SocialTaskType.tiktok,
+            bonus: '${provider.tiktokTaskState.award} Bonus',
+            description: 'Follow Dashflix on Tiktok.',
+            isCompleted: provider.tiktokTaskState.isCompleted,
+            onTap: () => provider.handleTiktokTaskClick(context),
+          ),
+        ],
+      ),
     );
   }
 
-  // 每日觀看廣告任務
-  Widget initDailyAdvertisementTasksView(
-    RewardProvider readProvider,
-    BuildContext context,
-    TaskInfoModel item,
-  ) {
-    return Column(
-      children: [
-        initBlockTitle('Daily Watching Rewards'),
-        12.heightSpace(),
-        _buildProgressRewardsCard(),
-        16.heightSpace(),
-        _buildWatchingTasksList(readProvider, context, item),
-        24.heightSpace(),
-      ],
-    );
-  }
-
-  /// 構建單個社交媒體獎勵項目
-  Widget _buildSocialTaskItem(
-    int index,
-    TaskDetailModel item, {
-    // TaskSignInDailyModel? daily, // 每日簽到
-    // 每日任務
-    // TaskSignInModel? signin, // 每日簽到配置
-    Function()? onTap,
-    bool isBonus = true,
+  /// 構建帶狀態的社交任務項目
+  /// [context] BuildContext
+  /// [taskType] 任務類型
+  /// [bonus] 獎勵積分文字
+  /// [description] 任務描述
+  /// [isCompleted] 是否已完成
+  /// [onTap] 點擊回調
+  Widget _buildSocialTaskItemWithState({
+    required BuildContext context,
+    required SocialTaskType taskType,
+    required String bonus,
+    required String description,
+    required bool isCompleted,
+    required VoidCallback onTap,
   }) {
-    bool isFinished = item.status == 1; // 是否已完成
-
-    return Opacity(
-      opacity: isFinished ? 0.5 : 1.0,
+    return GestureDetector(
+      onTap: isCompleted ? null : onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF2C2631),
-          borderRadius: BorderRadius.circular(14),
+          color: const Color(0xFF2A2A2E),
+          borderRadius: BorderRadius.circular(8),
         ),
         child: Stack(
           children: [
-            Container(
-              padding: const EdgeInsets.all(16),
+            Padding(
+              padding: const EdgeInsets.all(6),
               child: Row(
                 children: [
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          padding: EdgeInsets.only(left: 30),
-                          child: Text(
-                            '${item.award} ${isBonus ? 'Bonus' : 'Points'}',
-                            style: inter500_18,
-                          ),
+                        Row(
+                          children: [
+                            Image.asset(
+                              'assets/images/rewards/star_reward_icon.png',
+                            ),
+                            Text(bonus, style: inter500_18),
+                          ],
                         ),
-                        8.heightSpace(),
-                        Text(
-                          isBonus
-                              ? item.activity_value_title
-                              : 'Watch ${item.activity_value} episodes (${item.count}/${item.activity_value})',
-                          style: inter400_12,
+                        Padding(
+                          padding: const EdgeInsets.only(left: 6),
+                          child: Text(description, style: inter400_12),
                         ),
+                        10.heightSpace(),
                       ],
                     ),
                   ),
-                  GestureDetector(
-                    onTap: isFinished ? null : onTap,
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: Color(0xFF852EFF),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Icon(
-                        isFinished
-                            ? Icons.check_circle_outline_rounded
-                            : Icons.arrow_forward,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                  Image.asset('assets/images/rewards/arrow_next.png'),
+                  10.widthSpace(),
                 ],
               ),
             ),
+            // 如果已完成，顯示遮罩
+            if (isCompleted)
+              Positioned.fill(
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    image: const DecorationImage(
+                      image: AssetImage('assets/images/rewards/item_mask.png'),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 
-            //
-            Positioned(
-              left: 8,
-              top: 12,
-              child: Image.asset(
-                isBonus
-                    ? 'assets/images/reward/icon_bonus_36.png'
-                    : 'assets/images/reward/icon_token_36.png',
+  /// 構建單個社交媒體獎勵項目（舊版本，保留以防其他地方使用）
+  /// [bonus] 獎勵積分文字
+  /// [description] 任務描述
+  /// [icon] 顯示圖標（目前未使用）
+  /// [arrowImagePath] 箭頭圖片路徑，不提供則使用預設路徑
+  /// [starIconPath] 星星圖標路徑，不提供則使用預設路徑
+  Widget _buildSocialTaskItem(
+    String bonus,
+    String description,
+    String arrowImagePath,
+    String starIconPath,
+  ) {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF2A2A2E),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                // mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Row(
+                    children: [
+                      Image.asset(arrowImagePath),
+                      Text(bonus, style: inter500_18),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 6),
+                    child: Text(description, style: inter400_12),
+                  ),
+                  10.heightSpace(),
+                ],
               ),
             ),
+            Image.asset(starIconPath),
+            10.widthSpace(),
           ],
         ),
       ),
@@ -568,31 +558,47 @@ class RewardPage extends StatelessWidget {
 
   /// 構建每日觀看任務列表
   /// 顯示不同觀看次數的獎勵任務（1次、5次、10次、30次、50次）
-  Widget _buildWatchingTasksList(
-    RewardProvider readProvider,
-    BuildContext context,
-    TaskInfoModel item,
-  ) {
-    List<Widget> widgets = [];
-
-    for (int i = 0; i < item.activity_info.length; i++) {
-      var info = item.activity_info[i];
-
-      if (widgets.isNotEmpty) widgets.add(8.heightSpace());
-
-      widgets.add(
-        _buildSocialTaskItem(
-          i,
-          info,
-          isBonus: false,
-          onTap: () => readProvider.didPressedToDoWatchAd(context),
-        ),
-      );
-    }
-
+  Widget _buildWatchingTasksList() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
-      child: Column(children: widgets),
+      child: Column(
+        children: [
+          _buildSocialTaskItem(
+            '20 Points',
+            'Watch 1 episodes (0/1)',
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
+          ),
+          const SizedBox(height: 8),
+          _buildSocialTaskItem(
+            '20 Points',
+            'Watch 5 episodes (0/5)',
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
+          ),
+          const SizedBox(height: 8),
+          _buildSocialTaskItem(
+            '20 Points',
+            'Watch 10 episodes (0/10)',
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
+          ),
+          const SizedBox(height: 8),
+          _buildSocialTaskItem(
+            '20 Points',
+            'Watch 30 episodes (0/30)',
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
+          ),
+          const SizedBox(height: 8),
+          _buildSocialTaskItem(
+            '20 Points',
+            'Watch 50 episodes (0/50)',
+            'assets/images/rewards/token36.png',
+            'assets/images/rewards/arrow_next.png',
+          ),
+        ],
+      ),
     );
   }
 
@@ -601,68 +607,61 @@ class RewardPage extends StatelessWidget {
   Widget _buildProgressRewardsCard() {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
-      clipBehavior: Clip.hardEdge,
-      child: Stack(
+      padding: EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF9911E0), Color(0xFF4464C4), Color(0xFF0BE1AF)],
+        ),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
         children: [
-          // 背景圖
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/reward/background_reward.png',
-              fit: BoxFit.fill,
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              'Your daily tasks and extra bonus',
+              textAlign: TextAlign.left,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.76,
+              ),
             ),
           ),
-
-          //
-          Container(
-            padding: EdgeInsets.all(16),
-            child: Column(
+          const SizedBox(height: 32),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildRewardIcon(1, false),
+              _buildRewardIcon(1, false),
+              _buildRewardIcon(2, false),
+              _buildRewardIcon(3, false),
+              _buildRewardIcon(5, true),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Center(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(
-                  width: double.infinity,
-                  child: Text(
-                    'Your daily tasks and extra bonus',
-                    textAlign: TextAlign.left,
-                    style: inter700_14,
-                  ),
-                ),
-                24.heightSpace(),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _buildRewardIcon(1, false),
-                      _buildRewardIcon(1, false),
-                      _buildRewardIcon(2, false),
-                      _buildRewardIcon(3, false),
-                      _buildRewardIcon(5, true),
-                    ],
-                  ),
-                ),
-                16.heightSpace(),
-                Center(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _buildProgressCircle(20, true),
-                      _buildProgressLine(isActive: true),
-                      _buildProgressCircle(40, true),
-                      _buildProgressLine(isActive: true),
-                      _buildProgressCircle(60, false),
-                      _buildProgressLine(isActive: true),
-                      _buildProgressCircle(80, false),
-                      _buildProgressLine(isActive: true),
-                      _buildProgressCircle(100, false),
-                    ],
-                  ),
-                ),
-                24.heightSpace(),
-                Image.asset('assets/images/rewards/extra_bonus_button_bg.png'),
+                _buildProgressCircle(20, true),
+                _buildProgressLine(isActive: true),
+                _buildProgressCircle(40, true),
+                _buildProgressLine(isActive: true),
+                _buildProgressCircle(60, false),
+                _buildProgressLine(isActive: true),
+                _buildProgressCircle(80, false),
+                _buildProgressLine(isActive: true),
+                _buildProgressCircle(100, false),
               ],
             ),
           ),
+          const SizedBox(height: 16),
+          Image.asset('assets/images/rewards/extra_bonus_button_bg.png'),
+          const SizedBox(height: 16),
         ],
       ),
     );
