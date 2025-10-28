@@ -8,10 +8,13 @@ import 'package:dashflix/models/reward/task_info_model.dart';
 import 'package:dashflix/models/reward/task_sign_in_model.dart';
 import 'package:dashflix/models/reward/task_sign_in_daily_model.dart';
 import 'package:dashflix/models/user_provider.dart';
+import 'package:dashflix/root/profile/sign_in_page.dart';
+import 'package:dashflix/root/profile/sign_in_provider.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -167,28 +170,6 @@ class RewardProvider extends ChangeNotifier {
     debugPrint('✅ Sign task refreshed: $_signDaysTitle days');
   }
 
-  /// 刷新新手任務數據
-  /// 參考 RewardViewModel.refreshNewUserLogin()
-  void _refreshNewUserLoginFromTaskInfo(TaskInfoModel taskInfo) {
-    if (taskInfo.activity_info.isEmpty) return;
-
-    // 處理新手任務的第一個任務（登入任務）
-    final loginTask = taskInfo.activity_info[0];
-
-    _loginTaskState = SocialTaskState(
-      award: loginTask.award,
-      status: loginTask.status,
-      isCompleted: loginTask.status == 2, // status: 0=未完成, 1=可領取, 2=已完成
-      activityId: taskInfo.activity_id,
-      activityValueId: loginTask.activity_value_id,
-      content: loginTask.content,
-    );
-
-    debugPrint(
-      '✅ New user login task refreshed: award=${loginTask.award}, status=${loginTask.status}, activityId=${taskInfo.activity_id}',
-    );
-  }
-
   /// 刷新觀看任務數據
   /// 參考 RewardViewModel.refreshWatchEpTask()
   void _refreshWatchEpTaskFromTaskInfo(TaskInfoModel taskInfo) {
@@ -211,6 +192,28 @@ class RewardProvider extends ChangeNotifier {
 
     debugPrint(
       '✅ Watch episode task refreshed: ${taskInfo.activity_info.length} items',
+    );
+  }
+
+  /// 刷新新手任務數據
+  /// 參考 RewardViewModel.refreshNewUserLogin()
+  void _refreshNewUserLoginFromTaskInfo(TaskInfoModel taskInfo) {
+    if (taskInfo.activity_info.isEmpty) return;
+
+    // 處理新手任務的第一個任務（登入任務）
+    final loginTask = taskInfo.activity_info[0];
+
+    _loginTaskState = SocialTaskState(
+      award: loginTask.award,
+      isCompleted: loginTask.status == 2, // status: 0=未完成, 1=可領取, 2=已完成
+      status: loginTask.status,
+      activityId: taskInfo.activity_id,
+      activityValueId: loginTask.activity_value_id,
+      content: loginTask.content,
+    );
+
+    debugPrint(
+      '✅ New user login task refreshed: award=${loginTask.award}, status=${loginTask.status}, activityId=${taskInfo.activity_id}',
     );
   }
 
@@ -256,7 +259,7 @@ class RewardProvider extends ChangeNotifier {
   }
 
   /// 處理登錄任務點擊
-  /// 返回: true 表示需要導航，false 表示任務已完成
+  /// 0 : 為登入跳轉登入頁，1 : 已登入領取獎勵，2 : 已領取獎勵不動作
   Future<void> handleLoginTaskClick(BuildContext context) async {
     if (_loginTaskState.status == 2) {
       // 任務已完成，不做任何操作
@@ -265,9 +268,12 @@ class RewardProvider extends ChangeNotifier {
     }
 
     if (_loginTaskState.status == 0) {
-      // 未完成，導航到登錄頁面
-      // TODO: 導航到登錄頁面
-      Fluttertoast.showToast(msg: 'Please login with FB/Google account');
+      Get.to(
+        ChangeNotifierProvider(
+          create: (context) => SignInProvider(),
+          child: SignInPage(),
+        ),
+      );
       return;
     }
 
@@ -323,7 +329,7 @@ class RewardProvider extends ChangeNotifier {
   Future<void> _claimLoginTaskReward(BuildContext context) async {
     SmartDialog.showLoading();
     try {
-      final result = await api.didLoginReward(
+      final result = await api.awardClaim(
         activity_id: _loginTaskState.activityId,
         activity_value_id: _loginTaskState.activityValueId,
       );
@@ -332,11 +338,6 @@ class RewardProvider extends ChangeNotifier {
         Fluttertoast.showToast(msg: 'Received ${_loginTaskState.award} Bonus!');
         // 刷新數據
         await loadInitialData();
-        // 更新用戶資訊
-        if (context.mounted) {
-          final userProvider = context.read<UserProvider>();
-          await userProvider.updateUserInformation();
-        }
       }
     } catch (e) {
       debugPrint('Error claiming login reward: $e');

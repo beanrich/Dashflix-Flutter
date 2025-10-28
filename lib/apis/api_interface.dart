@@ -490,13 +490,13 @@ class Api {
     );
   }
 
-  // 操作: 三方登錄領取獎勵
-  Future didLoginReward({
+  // 操作: 領取獎勵
+  Future awardClaim({
     required int activity_id,
     required int activity_value_id,
   }) async {
     return await post(
-      '/activity/sns/award/claim',
+      '/activity/award/claim',
       body: {
         'activity_id': activity_id,
         'activity_value_id': activity_value_id,
