@@ -75,7 +75,7 @@ class RewardProvider extends ChangeNotifier {
   String _signDaysTitle = '';
   String get signDaysTitle => _signDaysTitle;
 
-  // Watch episode tasks
+  // 觀看獎勵列表
   List<ActivityValueBean> _watchEpItems = [];
   List<ActivityValueBean> get watchEpItems => _watchEpItems;
 
@@ -87,7 +87,7 @@ class RewardProvider extends ChangeNotifier {
   );
   SignState get signState => _signState;
 
-  // Extra bonus states
+  // 觀看額外獎勵
   List<ExtraBonusState> _extraBonusStates = [];
   List<ExtraBonusState> get extraBonusStates => _extraBonusStates;
 
