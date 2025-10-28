@@ -490,20 +490,6 @@ class Api {
     );
   }
 
-  // 操作: 領取獎勵
-  Future awardClaim({
-    required int activity_id,
-    required int activity_value_id,
-  }) async {
-    return await post(
-      '/activity/award/claim',
-      body: {
-        'activity_id': activity_id,
-        'activity_value_id': activity_value_id,
-      },
-    );
-  }
-
   /*
 //
 
@@ -617,8 +603,22 @@ class Api {
     required String activityValueId,
   }) async {
     return await post(
-      '/activity/SnsActivity',
+      '/activity/sns/award/claim',
       body: {'activity_id': activityId, 'activity_value_id': activityValueId},
+    );
+  }
+
+  // 操作: 領取獎勵
+  Future awardClaim({
+    required int activity_id,
+    required int activity_value_id,
+  }) async {
+    return await post(
+      '/activity/award/claim',
+      body: {
+        'activity_id': activity_id,
+        'activity_value_id': activity_value_id,
+      },
     );
   }
 }

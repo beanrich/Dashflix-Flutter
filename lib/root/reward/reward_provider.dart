@@ -249,6 +249,27 @@ class RewardProvider extends ChangeNotifier {
     );
   }
 
+  /// 處理 Facebook 任務點擊
+  Future<void> handleFacebookTaskClick(BuildContext context) async {
+    if (_facebookTaskState.status == 2) {
+      // 任務已完成，不做任何操作
+      Fluttertoast.showToast(msg: 'Task already completed');
+      return;
+    }
+
+    // 狀態不等於 2，打開 Facebook 頁面
+    const facebookUrl =
+        'https://www.facebook.com/people/Dashflix-Good-Short-Dramas/61571088630405/';
+
+    // 先打開網頁，然後領取獎勵
+    await _launchUrl(facebookUrl);
+    // 打開網頁後，調用 API 領取獎勵
+    await api.doClaimSocialTaskAward(
+      activityId: _facebookTaskState.activityId.toString(),
+      activityValueId: _facebookTaskState.activityValueId.toString(),
+    );
+  }
+
   /// 處理簽到點擊
   void handleSignClick() {
     if (!_isSigned && _isToday) {
@@ -443,6 +464,22 @@ class RewardProvider extends ChangeNotifier {
   }
 
   // Private methods
+
+  /// 打開外部 URL
+  Future<void> _launchUrl(String urlString) async {
+    try {
+      final url = Uri.parse(urlString);
+      if (await canLaunchUrl(url)) {
+        await launchUrl(url, mode: LaunchMode.externalApplication);
+      } else {
+        Fluttertoast.showToast(msg: 'Cannot open URL: $urlString');
+        debugPrint('Cannot launch URL: $urlString');
+      }
+    } catch (e) {
+      Fluttertoast.showToast(msg: 'Failed to open URL');
+      debugPrint('Error launching URL: $e');
+    }
+  }
 
   void _updateSignState() {
     _signState = SignState(
