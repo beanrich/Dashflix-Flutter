@@ -1,13 +1,16 @@
 import 'package:dashflix/root/reward/reward_one_day_pass_dialog.dart';
 import 'package:dashflix/root/reward/reward_provider.dart';
+import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'reward_daily_bonus_dialog.dart';
 
-/// TODO Daily watching 交互
-/// TODO New User Benefits 交互
+/// TODO _buildProgressRewardsCard UI+Api交互
+/// TODO _buildDailyCheckInCard API 交互
+/// TODO item背景圖外匡要有漸層
+/// TODO 領取完的icon變成時鐘
 
 /// 社交任務類型枚舉
 enum SocialTaskType { login, facebook, tiktok }
@@ -37,7 +40,7 @@ class RewardPage extends StatelessWidget {
             32.heightSpace(),
             _buildProgressRewardsCard(),
             16.heightSpace(),
-            _buildWatchingTasksList(),
+            watchTasks(),
             120.heightSpace(),
           ],
         ),
@@ -488,7 +491,7 @@ class RewardPage extends StatelessWidget {
 
   /// 構建每日觀看任務列表
   /// 顯示不同觀看次數的獎勵任務，從 Provider 動態獲取數據
-  Widget _buildWatchingTasksList() {
+  Widget watchTasks() {
     return Consumer<RewardProvider>(
       builder: (context, provider, child) {
         final watchEpItems = provider.watchEpItems;
@@ -514,7 +517,7 @@ class RewardPage extends StatelessWidget {
                       ? null
                       : () {
                           // 導航到首頁觀看影片
-                          provider.didPressedToDoWatchAd(context);
+                          context.read<RootProvider>().changePage(0);
                         },
                   child: Container(
                     decoration: BoxDecoration(

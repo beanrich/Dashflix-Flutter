@@ -10,7 +10,6 @@ import 'package:dashflix/models/reward/task_sign_in_daily_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/sign_in_page.dart';
 import 'package:dashflix/root/profile/sign_in_provider.dart';
-import 'package:dashflix/root/root_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -670,11 +669,6 @@ class RewardProvider extends ChangeNotifier {
   // 點擊:
   void didPressedToDo(TaskInfoModel info, TaskDetailModel detail) {
     print('didPressedToDo');
-  }
-
-  // 點擊: 廣告任務 => 跳轉至首頁
-  void didPressedToDoWatchAd(BuildContext context) {
-    context.read<RootProvider>().changePage(0);
   }
 }
 
