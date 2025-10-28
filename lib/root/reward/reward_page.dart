@@ -25,13 +25,13 @@ class RewardPage extends StatelessWidget {
         child: Column(
           children: [
             77.heightSpace(),
-            _buildUserBonusDisplay(context),
+            userBonus(context),
             24.heightSpace(),
             _buildDailyCheckInCard(context),
             32.heightSpace(),
-            _buildNewUserTitle(),
+            newUserTitle(),
             24.heightSpace(),
-            _buildSocialMediaTasks(context),
+            socialMediaTasks(context),
             24.heightSpace(),
             _buildWatchingRewardsTitle(),
             32.heightSpace(),
@@ -45,55 +45,46 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  /// 構建獎勵積分顯示區域
-  /// 顯示用戶當前擁有的獎勵積分數量和到期時間
-  Widget _buildUserBonusDisplay(BuildContext context) {
+  // 顯示用戶當前金幣數量
+  Widget userBonus(BuildContext context) {
     final provider = context.watch<RewardProvider>();
-    return SizedBox(
-      width: 375,
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          Text('Your Bonus:', style: inter400_12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Image.asset('assets/images/rewards/star_reward_icon.png'),
+              Text(provider.bonusText, style: inter700_36),
+            ],
+          ),
+          RichText(
+            text: TextSpan(
+              style: inter300_10,
               children: [
-                Text('Your Bonus:', style: inter400_12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Image.asset('assets/images/rewards/star_reward_icon.png'),
-                    Text(provider.bonusText, style: inter700_36),
-                  ],
+                TextSpan(
+                  text:
+                      'We will prioritize using bonuses to unlock episodes. You have ',
                 ),
-                RichText(
-                  text: TextSpan(
-                    style: inter300_10,
-                    children: [
-                      TextSpan(
-                        text:
-                            'We will prioritize using bonuses to unlock episodes. You have ',
-                      ),
-                      TextSpan(
-                        text: provider.bonusText,
-                        style: TextStyle(
-                          color: Color(0xFF0BE1AF),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      TextSpan(text: ' bonuses, which will expire in '),
-                      TextSpan(
-                        text: '2 days',
-                        style: TextStyle(
-                          color: Color(0xFF0BE1AF),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      TextSpan(text: '.'),
-                    ],
+                TextSpan(
+                  text: provider.bonusText,
+                  style: TextStyle(
+                    color: Color(0xFF0BE1AF),
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
+                TextSpan(text: ' bonuses, which will expire in '),
+                TextSpan(
+                  text: '2 days',
+                  style: TextStyle(
+                    color: Color(0xFF0BE1AF),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                TextSpan(text: '.'),
               ],
             ),
           ),
@@ -341,9 +332,7 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  /// 構建新用戶福利標題
-  /// 顯示新用戶專屬福利的標題文字
-  Widget _buildNewUserTitle() {
+  Widget newUserTitle() {
     return const Padding(
       padding: EdgeInsets.symmetric(horizontal: 18),
       child: Align(
@@ -362,9 +351,8 @@ class RewardPage extends StatelessWidget {
 
   /// 構建社交媒體獎勵區域
   /// 包含Facebook、Google登入和TikTok關注等社交任務獎勵
-  Widget _buildSocialMediaTasks(BuildContext context) {
+  Widget socialMediaTasks(BuildContext context) {
     final provider = context.watch<RewardProvider>();
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Column(
