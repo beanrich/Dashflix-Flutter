@@ -447,10 +447,7 @@ class RewardPage extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    image: const DecorationImage(
-                      image: AssetImage('assets/images/rewards/item_mask.png'),
-                      fit: BoxFit.cover,
-                    ),
+                    color: Colors.black.withValues(alpha: 0.2),
                   ),
                 ),
               ),
