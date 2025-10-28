@@ -17,6 +17,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// 獎勵頁面狀態管理 Provider
 class RewardProvider extends ChangeNotifier {
@@ -304,46 +305,24 @@ class RewardProvider extends ChangeNotifier {
     }
   }
 
-  /// 處理 Facebook 任務點擊
-  Future<void> handleFacebookTaskClick(BuildContext context) async {
-    await _handleSocialTaskClick(context, _facebookTaskState);
-  }
-
   /// 處理 TikTok 任務點擊
   Future<void> handleTiktokTaskClick(BuildContext context) async {
-    await _handleSocialTaskClick(context, _tiktokTaskState);
-  }
-
-  /// 內部方法：處理社交任務點擊
-  Future<void> _handleSocialTaskClick(
-    BuildContext context,
-    SocialTaskState taskState,
-  ) async {
-    if (taskState.status == 2) {
-      // 任務已完成
+    if (_tiktokTaskState.status == 2) {
+      // 任務已完成，不做任何操作
       Fluttertoast.showToast(msg: 'Task already completed');
       return;
     }
 
-    if (taskState.status == 1) {
-      // 可領取獎勵
-      await _claimSocialTaskReward(context, taskState);
-      return;
-    }
+    // 狀態不等於 2，打開 TikTok 頁面
+    const tiktokUrl = 'https://www.tiktok.com/@dashflixph';
 
-    if (taskState.status == 0) {
-      // 未完成，打開外部鏈接
-      if (taskState.content.isNotEmpty) {
-        // 保存待處理的任務 ID，以便返回時領取獎勵
-        _pendingActivityId = taskState.activityId;
-        _pendingActivityValueId = taskState.activityValueId;
-
-        // TODO: 打開外部瀏覽器
-        // url_launcher 或 onLaunchSocialUrl callback
-        Fluttertoast.showToast(msg: 'Opening ${taskState.content}');
-        debugPrint('Opening URL: ${taskState.content}');
-      }
-    }
+    // 先打開網頁，然後領取獎勵
+    await _launchUrl(tiktokUrl);
+    // 打開網頁後，調用 API 領取獎勵
+    await api.doClaimSocialTaskAward(
+      activityId: _tiktokTaskState.activityId.toString(),
+      activityValueId: _tiktokTaskState.activityValueId.toString(),
+    );
   }
 
   /// 領取登錄任務獎勵
