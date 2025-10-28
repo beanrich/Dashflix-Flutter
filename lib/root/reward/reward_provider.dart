@@ -177,6 +177,7 @@ class RewardProvider extends ChangeNotifier {
     if (taskInfo.activity_info.isEmpty) return;
 
     final beans = <ActivityValueBean>[];
+    final activityValues = <ActivityValueData>[];
 
     // 限制最多 5 個觀看任務
     for (
@@ -184,15 +185,31 @@ class RewardProvider extends ChangeNotifier {
       i < _maxWatchEpItems && i < taskInfo.activity_info.length;
       i++
     ) {
-      // TODO: 這裡需要將 TaskDetailModel 轉換為 ActivityValueBean
-      // 暫時跳過，等待數據結構確認
+      final detail = taskInfo.activity_info[i];
+
+      // 將 TaskDetailModel 轉換為 ActivityValueData
+      final activityValueData = ActivityValueData(
+        activityId: detail.activity_id,
+        activityValueId: detail.activity_value_id,
+        activityValue: detail.activity_value,
+        award: detail.award,
+        status: detail.status,
+        count: detail.count,
+      );
+
+      activityValues.add(activityValueData);
+      beans.add(ActivityValueBean(activityValue: activityValueData));
+
       debugPrint(
-        'Watch task [$i]: ${taskInfo.activity_info[i].activity_value_title}',
+        'Watch task [$i]: ${detail.activity_value_title}, status=${detail.status}, count=${detail.count}/${detail.activity_value}',
       );
     }
 
+    _watchEpItems = beans;
+    _refreshExtraBonus(activityValues);
+
     debugPrint(
-      '✅ Watch episode task refreshed: ${taskInfo.activity_info.length} items',
+      '✅ Watch episode task refreshed: ${_watchEpItems.length} items loaded',
     );
   }
 

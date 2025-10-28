@@ -457,54 +457,6 @@ class RewardPage extends StatelessWidget {
     );
   }
 
-  /// 構建單個社交媒體獎勵項目（舊版本，保留以防其他地方使用）
-  /// [bonus] 獎勵積分文字
-  /// [description] 任務描述
-  /// [icon] 顯示圖標（目前未使用）
-  /// [arrowImagePath] 箭頭圖片路徑，不提供則使用預設路徑
-  /// [starIconPath] 星星圖標路徑，不提供則使用預設路徑
-  Widget _buildSocialTaskItem(
-    String bonus,
-    String description,
-    String arrowImagePath,
-    String starIconPath,
-  ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFF2A2A2E),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(6),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                // mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Row(
-                    children: [
-                      Image.asset(arrowImagePath),
-                      Text(bonus, style: inter500_18),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 6),
-                    child: Text(description, style: inter400_12),
-                  ),
-                  10.heightSpace(),
-                ],
-              ),
-            ),
-            Image.asset(starIconPath),
-            10.widthSpace(),
-          ],
-        ),
-      ),
-    );
-  }
-
   /// 構建進度條連接線
   /// 用於連接進度點的橫線，根據狀態顯示不同顏色
   /// [isActive] true顯示綠色（已完成），false顯示灰色（未完成）
@@ -535,48 +487,98 @@ class RewardPage extends StatelessWidget {
   }
 
   /// 構建每日觀看任務列表
-  /// 顯示不同觀看次數的獎勵任務（1次、5次、10次、30次、50次）
+  /// 顯示不同觀看次數的獎勵任務，從 Provider 動態獲取數據
   Widget _buildWatchingTasksList() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18),
-      child: Column(
-        children: [
-          _buildSocialTaskItem(
-            '20 Points',
-            'Watch 1 episodes (0/1)',
-            'assets/images/rewards/token36.png',
-            'assets/images/rewards/arrow_next.png',
+    return Consumer<RewardProvider>(
+      builder: (context, provider, child) {
+        final watchEpItems = provider.watchEpItems;
+
+        if (watchEpItems.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Column(
+            children: watchEpItems.asMap().entries.map((entry) {
+              final index = entry.key;
+              final item = entry.value.activityValue;
+              final isCompleted = 2 == 2;
+
+              return Padding(
+                padding: EdgeInsets.only(
+                  bottom: index < watchEpItems.length - 1 ? 8 : 0,
+                ),
+                child: GestureDetector(
+                  onTap: isCompleted
+                      ? null
+                      : () {
+                          // 導航到首頁觀看影片
+                          provider.didPressedToDoWatchAd(context);
+                        },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF2A2A2E),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Stack(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(6),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Image.asset(
+                                          'assets/images/rewards/token36.png',
+                                        ),
+                                        Text(
+                                          '${item.award} Bonus',
+                                          style: inter500_18,
+                                        ),
+                                      ],
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 6),
+                                      child: Text(
+                                        'Watch ${item.activityValue} episodes (${item.count}/${item.activityValue})',
+                                        style: inter400_12,
+                                      ),
+                                    ),
+                                    10.heightSpace(),
+                                  ],
+                                ),
+                              ),
+                              Image.asset(
+                                'assets/images/rewards/arrow_next.png',
+                              ),
+                              10.widthSpace(),
+                            ],
+                          ),
+                        ),
+                        // 如果已完成，顯示遮罩
+                        if (isCompleted)
+                          Positioned.fill(
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                color: Colors.black.withValues(alpha: 0.2),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
           ),
-          const SizedBox(height: 8),
-          _buildSocialTaskItem(
-            '20 Points',
-            'Watch 5 episodes (0/5)',
-            'assets/images/rewards/token36.png',
-            'assets/images/rewards/arrow_next.png',
-          ),
-          const SizedBox(height: 8),
-          _buildSocialTaskItem(
-            '20 Points',
-            'Watch 10 episodes (0/10)',
-            'assets/images/rewards/token36.png',
-            'assets/images/rewards/arrow_next.png',
-          ),
-          const SizedBox(height: 8),
-          _buildSocialTaskItem(
-            '20 Points',
-            'Watch 30 episodes (0/30)',
-            'assets/images/rewards/token36.png',
-            'assets/images/rewards/arrow_next.png',
-          ),
-          const SizedBox(height: 8),
-          _buildSocialTaskItem(
-            '20 Points',
-            'Watch 50 episodes (0/50)',
-            'assets/images/rewards/token36.png',
-            'assets/images/rewards/arrow_next.png',
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
