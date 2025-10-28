@@ -29,11 +29,11 @@ class RewardPage extends StatelessWidget {
             24.heightSpace(),
             _buildDailyCheckInCard(context),
             32.heightSpace(),
-            newUserTitle(),
+            title("New User Benefits"),
             24.heightSpace(),
             socialMediaTasks(context),
             24.heightSpace(),
-            _buildWatchingRewardsTitle(),
+            title("Daily Watching Rewards"),
             32.heightSpace(),
             _buildProgressRewardsCard(),
             16.heightSpace(),
@@ -524,19 +524,12 @@ class RewardPage extends StatelessWidget {
 
   /// 構建每日觀看獎勵標題
   /// 獨立的widget，可重複使用的標題組件
-  Widget _buildWatchingRewardsTitle() {
+  Widget title(String title) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18),
+      padding: EdgeInsets.symmetric(horizontal: 18),
       child: Align(
         alignment: Alignment.centerLeft,
-        child: const Text(
-          'Daily Watching Rewards',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 18,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
+        child: Text(title, style: inter500_18),
       ),
     );
   }
