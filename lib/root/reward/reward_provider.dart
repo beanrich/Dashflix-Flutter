@@ -246,11 +246,6 @@ class RewardProvider extends ChangeNotifier {
     );
   }
 
-  /// 刷新數據
-  void refreshData() {
-    loadInitialData();
-  }
-
   /// 處理簽到點擊
   void handleSignClick() {
     if (!_isSigned && _isToday) {
