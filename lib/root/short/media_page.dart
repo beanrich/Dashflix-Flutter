@@ -102,37 +102,57 @@ class MediaPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Center(
-          child: GestureDetector(
-            onTap: () => readProvider.didPressedWatchAll(item),
-            child: Container(
-              width: 184,
-              height: 36,
-              decoration: BoxDecoration(
-                color: Colors.black,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset('assets/images/short/icon_media.png'),
-                  8.widthSpace(),
-
-                  Text(
-                    local(
-                      context,
-                    ).watch_all_n_episodes(item.jump_info.last_chapter),
-                    style: inter500_12,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
+        initWatchAllView(readProvider, context, item),
+        24.heightSpace(),
         Text(item.jump_info.theater_name, style: inter500_14, maxLines: 1),
         7.heightSpace(),
         Text(item.column_remake, style: inter400_12, maxLines: 2),
       ],
+    );
+  }
+
+  // 按鈕: 觀看全部
+  Widget initWatchAllView(
+    MediaProvider readProvider,
+    BuildContext context,
+    HomeChannelColumnModel item,
+  ) {
+    return Center(
+      child: GestureDetector(
+        onTap: () => readProvider.didPressedWatchAll(item),
+        child: Container(
+          padding: EdgeInsets.all(1),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            gradient: LinearGradient(
+              colors: [Color(0xFF9911E0), Color(0xFF4464C4), Color(0xFF0BE1AF)],
+              begin: AlignmentGeometry.topLeft,
+              end: AlignmentGeometry.bottomRight,
+            ),
+          ),
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            decoration: BoxDecoration(
+              color: Color(0xFF1C1D21),
+              borderRadius: BorderRadius.circular(17),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset('assets/images/short/icon_media.png'),
+                8.widthSpace(),
+                Text(
+                  local(
+                    context,
+                  ).watch_all_n_episodes(item.jump_info.last_chapter),
+                  style: inter500_12,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

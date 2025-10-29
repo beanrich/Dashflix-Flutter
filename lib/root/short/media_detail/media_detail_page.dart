@@ -116,7 +116,7 @@ class MediaDetailPageState extends State<MediaDetailPage>
     int index,
   ) {
     var isInit = readProvider.didInitPlayer;
-    var isReady = isInit && readProvider.videoPlayerController != null;
+    var isReady = isInit && readProvider.playerController != null;
     var isCurrent = watchProvider.currentIndex == index;
     var isLoadDetail = readProvider.chapters.length > index;
     String imageUrl = isLoadDetail ? readProvider.item.cover_img : '';
@@ -127,9 +127,8 @@ class MediaDetailPageState extends State<MediaDetailPage>
     return Positioned.fill(
       child: isInit && isReady && isCurrent
           ? AspectRatio(
-              aspectRatio:
-                  watchProvider.videoPlayerController!.value.aspectRatio,
-              child: VideoPlayer(watchProvider.videoPlayerController!),
+              aspectRatio: watchProvider.playerController!.value.aspectRatio,
+              child: VideoPlayer(watchProvider.playerController!),
             )
           : Container(
               color: Color(0xFF4E4E4E),
@@ -145,7 +144,7 @@ class MediaDetailPageState extends State<MediaDetailPage>
     int index,
   ) {
     var isInit = readProvider.didInitPlayer;
-    var isReady = isInit && readProvider.videoPlayerController != null;
+    var isReady = isInit && readProvider.playerController != null;
     var isCurrent = watchProvider.currentIndex == index;
 
     return isInit && isReady && isCurrent
@@ -166,14 +165,13 @@ class MediaDetailPageState extends State<MediaDetailPage>
     if (index != watchProvider.currentIndex) return Container();
 
     return !watchProvider.didInitPlayer ||
-            watchProvider.videoPlayerController == null
+            watchProvider.playerController == null
         ? Container()
         : Positioned.fill(
             child: Center(
               child: AspectRatio(
-                aspectRatio:
-                    watchProvider.videoPlayerController!.value.aspectRatio,
-                child: VideoPlayer(watchProvider.videoPlayerController!),
+                aspectRatio: watchProvider.playerController!.value.aspectRatio,
+                child: VideoPlayer(watchProvider.playerController!),
               ),
             ),
           );
@@ -188,9 +186,8 @@ class MediaDetailPageState extends State<MediaDetailPage>
     // 播放狀態
     var didInit = watchProvider.didInitPlayer;
     var isPlaying = false;
-    if (watchProvider.didInitPlayer &&
-        watchProvider.videoPlayerController != null) {
-      isPlaying = watchProvider.videoPlayerController!.value.isPlaying;
+    if (watchProvider.didInitPlayer && watchProvider.playerController != null) {
+      isPlaying = watchProvider.playerController!.value.isPlaying;
     }
 
     var iconAsset = isPlaying
@@ -346,7 +343,7 @@ class MediaDetailPageState extends State<MediaDetailPage>
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: MediaProgressBar(
-            readProvider.videoPlayerController,
+            readProvider.playerController,
             isEnabled: readProvider.visController.value <= 0.0,
             didStartDrag: () {
               readProvider.stopAutoHideControl();

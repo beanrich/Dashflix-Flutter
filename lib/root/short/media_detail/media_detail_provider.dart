@@ -47,14 +47,13 @@ class MediaDetailProvider extends ChangeNotifier {
   // 播放器相關
   bool isPreparing = true; // 準備中
   bool didInitPlayer = false; // 是否已初始化播放器
-  late VideoPlayerController? videoPlayerController;
+  late VideoPlayerController? playerController;
   bool isDisposed = false;
   bool isLoading = true; // 是否加載中
 
   // 是否暫停播放
-  bool get isPause => didInitPlayer
-      ? !(videoPlayerController?.value.isPlaying ?? false)
-      : false;
+  bool get isPause =>
+      didInitPlayer ? !(playerController?.value.isPlaying ?? false) : false;
 
   // 是否勾選: 自動解鎖下一集
   bool isAutoUnlockNextChapter = true;
@@ -290,7 +289,7 @@ class MediaDetailProvider extends ChangeNotifier {
 
     print('即將播放: $url');
     Uri uri = Uri.parse(url);
-    videoPlayerController = VideoPlayerController.networkUrl(uri)
+    playerController = VideoPlayerController.networkUrl(uri)
       ..initialize().then((_) {
         // 防呆: 畫面已關閉
         if (isDisposed) return;
@@ -302,9 +301,9 @@ class MediaDetailProvider extends ChangeNotifier {
         notifyListeners();
 
         //
-        videoPlayerController?.play();
-        videoPlayerController?.setLooping(true);
-        videoPlayerController?.addListener(listenVideoPlayerController);
+        playerController?.play();
+        playerController?.setLooping(true);
+        playerController?.addListener(listenVideoPlayerController);
 
         //
         print('初始化播放器: 完畢');
@@ -318,13 +317,13 @@ class MediaDetailProvider extends ChangeNotifier {
     if (!didInitPlayer) return;
 
     // 新增: 觀影紀錄
-    if (videoPlayerController != null &&
-        videoPlayerController!.value.position.inSeconds > 0) {
+    if (playerController != null &&
+        playerController!.value.position.inSeconds > 0) {
       api.addWatchRecord(
         theaterID: currentChapter.theater_id,
         chapterID: currentChapter.chapter_id,
         chapterTitle: item.theater_name,
-        duration: videoPlayerController!.value.position.inSeconds,
+        duration: playerController!.value.position.inSeconds,
         sourceType: '1',
         keyWords: item.key_words.random(16),
         coverImg: item.cover_img,
@@ -334,16 +333,16 @@ class MediaDetailProvider extends ChangeNotifier {
       );
     }
 
-    videoPlayerController?.pause();
-    videoPlayerController?.removeListener(listenVideoPlayerController);
-    videoPlayerController?.dispose();
-    videoPlayerController = null;
+    playerController?.pause();
+    playerController?.removeListener(listenVideoPlayerController);
+    playerController?.dispose();
+    playerController = null;
   }
 
   // 監聽: 播放器
   void listenVideoPlayerController() {
     // 防呆
-    if (videoPlayerController == null) return;
+    if (playerController == null) return;
 
     //
     // print(videoPlayerController!.value.position);
@@ -541,26 +540,26 @@ class MediaDetailProvider extends ChangeNotifier {
   // 已開始拖動進度條
   void didStartDrag() {
     isDragProgressBar = true;
-    videoPlayerController?.pause();
+    playerController?.pause();
   }
 
   // 已結束拖動進度條
   void didFinishedDrag(int seconds) {
     var duration = Duration(seconds: seconds);
-    videoPlayerController?.seekTo(duration).then((_) {
+    playerController?.seekTo(duration).then((_) {
       isDragProgressBar = false;
-      videoPlayerController?.play();
+      playerController?.play();
     });
   }
 
   // 點擊暫停
   void didPressedPause() {
-    videoPlayerController?.pause();
+    playerController?.pause();
   }
 
   // 點擊播放
   void didPressedPlay() {
-    videoPlayerController?.play();
+    playerController?.play();
   }
 
   @EliteAnnotation('右側、下方操作項相關')
@@ -598,7 +597,7 @@ class MediaDetailProvider extends ChangeNotifier {
     }
 
     if (didInitPlayer) {
-      videoPlayerController?.pause();
+      playerController?.pause();
     }
 
     // 正常流程
@@ -615,7 +614,7 @@ class MediaDetailProvider extends ChangeNotifier {
       },
     ).then((_) {
       // autoHideControl();
-      videoPlayerController?.play();
+      playerController?.play();
     });
   }
 }
