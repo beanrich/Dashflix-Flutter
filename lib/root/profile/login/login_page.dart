@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:dashflix/root/profile/background_top_image.dart';
-import 'package:dashflix/root/profile/sign_in_provider.dart';
+import 'package:dashflix/root/profile/login/login_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/property_declaration.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
@@ -10,13 +10,12 @@ import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class SignInPage extends StatelessWidget {
-  const SignInPage({super.key});
+class LoginPage extends StatelessWidget {
+  const LoginPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    SignInProvider readProvider = context.read<SignInProvider>();
-    SignInProvider watchProvider = context.watch<SignInProvider>();
+    var readProvider = context.read<LoginProvider>();
 
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
@@ -68,6 +67,14 @@ class SignInPage extends StatelessWidget {
                               local(context).continue_with_apple,
                               () => readProvider.didPressedAppleSignIn(context),
                             ),
+
+                          // 臨時
+                          12.heightSpace(),
+                          initCell(
+                            'icon_apple_24',
+                            'test',
+                            () => readProvider.test(context),
+                          ),
                         ],
                       ),
                     ],

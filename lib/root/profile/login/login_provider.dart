@@ -2,19 +2,16 @@ import 'dart:io';
 
 import 'package:dashflix/config.dart';
 import 'package:dashflix/models/user_provider.dart';
-import 'package:dashflix/root/root_page.dart';
-import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/service.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:provider/provider.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
-class SignInProvider extends ChangeNotifier {
+class LoginProvider extends ChangeNotifier {
   // 點擊: 臉書登錄
   void didPressedFacebookSignIn(BuildContext context) async {
     LoginResult result = await FacebookAuth.instance.login(
@@ -53,10 +50,8 @@ class SignInProvider extends ChangeNotifier {
     }
     SmartDialog.dismiss();
 
-    //
-    if (context.mounted) {
-      jumpToRootPage(context);
-    }
+    // 跳轉到主頁
+    toRootPage();
   }
 
   // 點擊: 谷歌登錄
@@ -84,9 +79,8 @@ class SignInProvider extends ChangeNotifier {
       );
       SmartDialog.dismiss();
 
-      if (globalContext.mounted) {
-        jumpToRootPage(globalContext);
-      }
+      // 跳轉到主頁
+      toRootPage();
     }
   }
 
@@ -139,19 +133,23 @@ class SignInProvider extends ChangeNotifier {
     }
     SmartDialog.dismiss();
 
-    //
-    if (context.mounted) {
-      jumpToRootPage(context);
-    }
+    // 跳轉到主頁
+    toRootPage();
   }
 
-  // 跳轉到主頁
-  void jumpToRootPage(BuildContext context) {
-    Get.offAll(
-      ChangeNotifierProvider(
-        create: (context) => RootProvider(),
-        child: RootPage(),
-      ),
+  //
+  void test(BuildContext context) {
+    SmartDialog.showLoading();
+    userReadProvider(context).doAppleSignIn(
+      openId: 'sadfowjrowerjwioerj',
+      email: 'doremi@gmail.com',
+      name: 'doremi',
+      authorizationCode: 'ofiwjeoijasdfasdjfopasf',
+      identityToken: 'sefowjefoahsdof',
     );
+    SmartDialog.dismiss();
+
+    // 跳轉到主頁
+    toRootPage();
   }
 }

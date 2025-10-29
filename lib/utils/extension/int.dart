@@ -34,9 +34,9 @@ extension DigiplusInt on int {
   // 格式化: 以 K、M 的符號展示數字
   String formatReadability() {
     if (this >= 1000000) {
-      return '${(this / 1000000.0).toInt()}M';
+      return '${(this / 1000000.0 * 10).toInt() / 10}M';
     } else if (this >= 1000) {
-      return '${(this / 1000.0).toInt()}K';
+      return '${(this / 1000.0 * 10).toInt() / 10}K';
     } else {
       return toString();
     }

@@ -44,6 +44,7 @@ class UserProvider extends ChangeNotifier {
   String create_time = '';
   int bonusExpireDays = 0;
   int expiringBonusCount = 0;
+  int isVip = 0;
 
   // 本地變量
   bool get isVisitor => isBindSocial == 0; // 0/1: 遊客/非遊客
@@ -91,6 +92,7 @@ class UserProvider extends ChangeNotifier {
     create_time = map['create_time'] ?? '';
     bonusExpireDays = map['bonusExpireDays'] ?? 0;
     expiringBonusCount = map['expiringBonusCount'] ?? 0;
+    isVip = map['isVip'] ?? 0;
   }
 
   // 操作: 設備登錄
@@ -205,6 +207,7 @@ class UserProvider extends ChangeNotifier {
     create_time = item.create_time;
     bonusExpireDays = item.bonusExpireDays;
     expiringBonusCount = item.expiringBonusCount;
+    isVip = item.isVip;
 
     print('更新用戶訊息');
     print('uid = $uid');

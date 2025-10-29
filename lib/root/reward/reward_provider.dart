@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/manager/ad_manager.dart';
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/advertisement/google_ad_config_model.dart';
 import 'package:dashflix/models/reward/task_block_model.dart';

@@ -50,11 +50,13 @@ TextStyle interStyle(
   double fontSize, {
   Color color = Colors.white,
   int alpha = 255,
+  double? height,
 }) {
   return TextStyle(
     fontFamily: 'Inter',
     fontWeight: fontWeight,
     fontSize: fontSize,
     color: color.withAlpha(alpha),
+    height: height,
   );
 }

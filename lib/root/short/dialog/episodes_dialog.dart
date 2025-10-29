@@ -203,8 +203,9 @@ class EpisodesDialogState extends State<EpisodesDialog> {
   }
 
   Widget initCell(int index, MediaChapterModel item, BuildContext context) {
-    bool isLock = !item.is_unlock && !item.is_ad_unlock;
+    bool isLock = item.is_unlock == 0; // || item.is_ad_unlock == 0;
     bool isViewed = index < widget.currentIndex; // 已看過
+    // isLock = false;
 
     return GestureDetector(
       onTap: () {

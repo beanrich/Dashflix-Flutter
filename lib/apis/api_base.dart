@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dashflix/models/basic_model.dart';
 import 'package:dashflix/root/welcome_page.dart';
+import 'package:dashflix/root/welcome_provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/get_core.dart';
@@ -11,6 +12,7 @@ import 'package:dashflix/utils/utils.dart';
 import 'package:dashflix/config.dart';
 import 'package:logger/logger.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
 // 接口使用的常數
@@ -32,9 +34,8 @@ Future<BasicModel> post(
     value,
   ) {
     // 不需轉換為 model
-    if (value == null || model == null) {
-      return BasicModel();
-    }
+    if (value == null) return BasicModel();
+    if (model == null) return BasicModel.fromJson(value);
 
     // 需要轉換為 model
     try {
@@ -138,7 +139,12 @@ Future<dynamic> apiPost(
       } else {
         // 401 表示 Session 超時(一個月)，需要重新登錄
         if (item.code == 401) {
-          Get.offAll(WelcomePage());
+          Get.offAll(
+            ChangeNotifierProvider(
+              create: (context) => WelcomeProvider(),
+              child: WelcomePage(),
+            ),
+          );
           return;
         }
 
@@ -159,9 +165,16 @@ Future<dynamic> apiPost(
       return null;
     }
   } else {
-    final body = json.decode(response.body);
-    if (body["code"] == 401) {
-      Get.offAll(WelcomePage());
+    try {
+      final body = json.decode(response.body);
+      if (body["code"] == 401) {
+        Get.offAll(WelcomePage());
+        return;
+      }
+    } catch (e) {
+      print(url);
+      print(response.body);
+      print(e.toString());
       return;
     }
 

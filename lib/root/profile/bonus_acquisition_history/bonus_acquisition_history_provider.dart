@@ -13,7 +13,7 @@ class BonusAcquisitionHistoryProvider extends ChangeNotifier {
 
   // 獲取: 數據
   void loadData() async {
-    items = await api.loadBonusAcquisitionHistory();
+    items = await api.loadBonusAcquisitionHistory(pageIndex: 1);
     notifyListeners();
   }
 

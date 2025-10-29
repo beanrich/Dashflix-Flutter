@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
@@ -11,6 +11,7 @@ class HomeSearchBar extends StatefulWidget {
   final Function? didPressed;
   final Function(String text)? didChangedKeyword;
   final Function? didPressedSearch;
+  final Function? didPressedClear;
 
   const HomeSearchBar({
     super.key,
@@ -18,6 +19,7 @@ class HomeSearchBar extends StatefulWidget {
     this.didPressed,
     this.didChangedKeyword,
     this.didPressedSearch,
+    this.didPressedClear,
   });
 
   @override
@@ -69,9 +71,7 @@ class HomeSearchBarState extends State<HomeSearchBar> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      // onTap: () => readProvider.didPressedSearchBar(),
       onTap: () {
-        print(444);
         timer?.cancel();
         hintText = items.isNotEmpty ? items[index] : '';
 
@@ -128,9 +128,7 @@ class HomeSearchBarState extends State<HomeSearchBar> {
                     (widget.controller != null &&
                         widget.controller!.text.isEmpty)
                 ? GestureDetector(
-                    // onTap: didPressedSearch,
                     onTap: () {
-                      print(123);
                       if (widget.didPressedSearch != null) {
                         widget.didPressedSearch!();
                       }
@@ -139,9 +137,8 @@ class HomeSearchBarState extends State<HomeSearchBar> {
                   )
                 : GestureDetector(
                     onTap: () {
-                      print(456);
-                      if (widget.controller != null) {
-                        widget.controller!.clear();
+                      if (widget.didPressedClear != null) {
+                        widget.didPressedClear!();
                       }
                     },
                     child: Container(

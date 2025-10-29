@@ -12,6 +12,7 @@ import 'package:dashflix/root/profile/top_up_history/top_up_history_provider.dar
 import 'package:dashflix/root/store/store_page.dart';
 import 'package:dashflix/root/store/store_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/src/change_notifier_provider.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -23,9 +24,14 @@ class MyAccountProvider extends ChangeNotifier {
     Get.bottomSheet(
       ActivationCodeDialog(
         didPressedSubmit: (text) async {
-          await api.doRedemption(text);
-          notifyListeners();
+          SmartDialog.showLoading();
+          var isSuccessed = await api.doRedemption(text);
+          SmartDialog.dismiss();
 
+          // 防呆: 兌換失敗
+          if (!isSuccessed) return;
+
+          // 兌換成功流程
           Get.back();
           Fluttertoast.showToast(msg: '兑换成功');
 

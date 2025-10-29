@@ -1,7 +1,7 @@
 name: dashflix
 description: "A new Flutter project."
 publish_to: 'none'
-version: 3.0.0+21248703
+version: 3.0.0+21248706
 
 environment:
   sdk: ^3.9.0

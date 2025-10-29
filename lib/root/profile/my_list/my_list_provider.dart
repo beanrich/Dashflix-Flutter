@@ -40,11 +40,14 @@ class MyListProvider extends ChangeNotifier {
 
   // 點擊: 劇集
   void didPressedAt(CollectModel item) {
+    print(item.theaterId);
+    print(item.chapterId);
+    return;
     Get.to(
       ChangeNotifierProvider(
         create: (context) => MediaDetailProvider(
-          theaterId: item.theater_id,
-          initialIndex: item.chapter_id,
+          theaterId: item.theaterId,
+          initialIndex: item.chapterId,
         ),
         child: MediaDetailPage(),
       ),

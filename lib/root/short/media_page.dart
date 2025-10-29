@@ -1,4 +1,5 @@
-import 'package:dashflix/models/h5_media_model.dart';
+import 'dart:ui';
+
 import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
@@ -9,6 +10,7 @@ import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:video_player/video_player.dart';
 
 class MediaPage extends StatelessWidget {
   MediaPage({super.key});
@@ -60,6 +62,27 @@ class MediaPage extends StatelessWidget {
           ),
         ),
 
+        if (readProvider.didInitPlayer && index == readProvider.pageIndex)
+          Positioned.fill(
+            child: ClipRRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
+                child: SizedBox(),
+              ),
+            ),
+          ),
+
+        //
+        if (readProvider.didInitPlayer && index == readProvider.pageIndex)
+          Positioned.fill(
+            child: Center(
+              child: AspectRatio(
+                aspectRatio: readProvider.playerController!.value.aspectRatio,
+                child: VideoPlayer(readProvider.playerController!),
+              ),
+            ),
+          ),
+
         Positioned(
           left: 12,
           right: 12,
@@ -106,7 +129,7 @@ class MediaPage extends StatelessWidget {
             ),
           ),
         ),
-        Text(item.column_title, style: inter500_14, maxLines: 1),
+        Text(item.jump_info.theater_name, style: inter500_14, maxLines: 1),
         7.heightSpace(),
         Text(item.column_remake, style: inter400_12, maxLines: 2),
       ],

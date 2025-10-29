@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/config.dart';
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
@@ -53,7 +53,9 @@ class HomeProvider extends ChangeNotifier {
 
       if (item.column_type_id > 0) {
         channelItems.add(item);
-        channelProviders.add(HomeChannelProvider(item.column_type_id));
+        channelProviders.add(
+          HomeChannelProvider(item.column_type_id, index: i),
+        );
       }
     }
 
@@ -73,9 +75,12 @@ class HomeProvider extends ChangeNotifier {
 
   // 獲取: 觀影歷史
   void loadWatchedHistory() async {
+    print('loadWatchedHistory');
     // if (userReadProvider(context).isVisitor) {return;}
-    watchedHistory = await api.loadWatchHistory();
+    watchedHistory = await api.loadWatchHistory(pageIndex: 1);
     isDisplayWatchedView = watchedHistory.isNotEmpty;
+    print(isDisplayWatchedView);
+    print(watchedHistory);
     notifyListeners();
   }
 
@@ -126,6 +131,11 @@ class HomeProvider extends ChangeNotifier {
         )
         .then((value) {
           isAnimation = false;
+
+          // 如果移動到該頻道，但該頻道沒有數據，則自動下拉刷新
+          if (channelProviders[index].items.isEmpty) {
+            channelProviders[index].refreshController.requestRefresh();
+          }
         });
 
     notifyListeners();
@@ -195,8 +205,8 @@ class HomeProvider extends ChangeNotifier {
     Get.to(
       ChangeNotifierProvider(
         create: (context) => MediaDetailProvider(
-          theaterId: item.theater_id,
-          initialIndex: item.recent_chapter_id,
+          theaterId: item.theaterId,
+          initialIndex: item.chapterId,
         ),
         child: MediaDetailPage(),
       ),

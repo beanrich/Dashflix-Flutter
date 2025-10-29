@@ -27,7 +27,10 @@ class TopUpHistoryPage extends StatelessWidget {
           BackgroundTopImage(),
           Column(
             children: [
-              DigiplusNavigationBar.push(local(context).top_up_history),
+              DigiplusNavigationBar.push(
+                local(context).top_up_history,
+                titleTextAlign: TextAlign.center,
+              ),
               Expanded(
                 child: initListView(watchProvider, readProvider, context),
               ),

@@ -25,7 +25,6 @@ class MediaDetailModel {
   int auto_unlock = 0;
   // "like_list": [],
   int special_discount_en = 0;
-  List<MediaChapterModel> chapter_list = [];
   int prefecture_type = 0;
   int popup_ad_switch = 0;
   int top_up_ad_switch = 0;
@@ -44,7 +43,12 @@ class MediaDetailModel {
   String theater_type = '';
   int recent_chapter_id = 0;
   int play_count = 0;
+  String theater_info = '';
 
+  //
+  List<MediaChapterModel> chapter_list = [];
+
+  //
   MediaDetailModel();
   MediaDetailModel.fromJson(Map<String, dynamic> map) {
     dynamic data;
@@ -65,17 +69,17 @@ class MediaDetailModel {
     subscription_discount = map['subscription_discount'] ?? 0;
     discount_start_time = map['discount_start_time'] ?? 0;
     discount_end_time = map['discount_end_time'] ?? 0;
-    source_host = map['source_host'] ?? 0;
+    source_host = map['source_host'] ?? '';
     subscription_discount_en = map['subscription_discount_en'] ?? 0;
     is_collect = map['is_collect'] ?? 0;
     auto_unlock = map['auto_unlock'] ?? 0;
     // "like_list": [],
     special_discount_en = map['special_discount_en'] ?? 0;
 
-    data = map['chapter_list'] ?? [];
-    for (var datum in data) {
-      chapter_list.add(MediaChapterModel.fromJson(datum));
-    }
+    // data = map['chapter_list'] ?? [];
+    // for (var datum in data) {
+    //   chapter_list.add(MediaChapterModel.fromJson(datum));
+    // }
 
     prefecture_type = map['prefecture_type'] ?? 0;
     popup_ad_switch = map['popup_ad_switch'] ?? 0;
@@ -99,5 +103,7 @@ class MediaDetailModel {
     theater_type = map['theater_type'] ?? '';
     recent_chapter_id = map['recent_chapter_id'] ?? 0;
     play_count = map['play_count'] ?? 0;
+
+    theater_info = map['theater_info'] ?? '';
   }
 }

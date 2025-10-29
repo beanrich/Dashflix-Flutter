@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/models/advertisement/google_ad_config_model.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';

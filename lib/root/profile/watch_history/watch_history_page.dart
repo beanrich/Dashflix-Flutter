@@ -4,11 +4,13 @@ import 'package:dashflix/root/profile/background_top_image.dart';
 import 'package:dashflix/root/profile/watch_history/watch_history_provider.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_checkbox.dart';
 import 'package:dashflix/utils/colors.dart';
+import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/extension/double.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/widgets/alert_text.dart';
+import 'package:dashflix/utils/widgets/empty_view.dart';
 import 'package:dashflix/utils/widgets/purple_gradient_button.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
@@ -40,11 +42,11 @@ class WatchHistoryPage extends StatelessWidget {
           Column(
             mainAxisSize: MainAxisSize.max,
             children: [
-              //
-              MediaQuery.of(context).padding.top.heightSpace(),
-
               // 導航列
-              initNavigationBar(readProvider, watchProvider, context),
+              DigiplusNavigationBar.push(
+                local(context).watch_history,
+                titleTextAlign: TextAlign.center,
+              ),
 
               // 數據列表
               Expanded(
@@ -53,19 +55,22 @@ class WatchHistoryPage extends StatelessWidget {
                   onRefresh: () => readProvider.onRefresh(),
                   onLoading: () => readProvider.onLoading(),
                   enablePullUp: watchProvider.items.length % 10 == 0,
-                  child: ListView.separated(
-                    padding: EdgeInsets.all(16),
-                    separatorBuilder: (context, index) => 16.heightSpace(),
-                    itemCount: watchProvider.items.length,
-                    itemBuilder: (context, index) {
-                      return initCell(
-                        readProvider,
-                        watchProvider,
-                        context,
-                        readProvider.items[index],
-                      );
-                    },
-                  ),
+                  child: watchProvider.items.isEmpty
+                      ? EmptyView()
+                      : ListView.separated(
+                          padding: EdgeInsets.all(16),
+                          separatorBuilder: (context, index) =>
+                              16.heightSpace(),
+                          itemCount: watchProvider.items.length,
+                          itemBuilder: (context, index) {
+                            return initCell(
+                              readProvider,
+                              watchProvider,
+                              context,
+                              readProvider.items[index],
+                            );
+                          },
+                        ),
                 ),
               ),
 
@@ -98,54 +103,6 @@ class WatchHistoryPage extends StatelessWidget {
     );
   }
 
-  // 頂部導航列
-  Widget initNavigationBar(
-    WatchHistoryProvider readProvider,
-    WatchHistoryProvider watchProvider,
-    BuildContext context,
-  ) {
-    return SizedBox(
-      width: double.infinity,
-      height: 48,
-      child: Stack(
-        children: [
-          Positioned(
-            left: 8,
-            right: 8,
-            top: 8,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // 左側: 返回按鈕/全選按鈕
-                // isEditedMode true: 全選按鈕, false: 返回按鈕
-                watchProvider.isEditedMode
-                    ? DigiplusCheckBox(
-                        isSelected: watchProvider.isSelectedAll,
-                        didPressed: (value) {
-                          readProvider.didPressedBack();
-                        },
-                      )
-                    : Size32Button(
-                        assets: 'assets/images/utils/icon_left_arrow_24.png',
-                        onTap: () => Get.back(),
-                      ),
-
-                // 右側: 編輯按鈕
-                Size32Button(
-                  assets: 'assets/images/home/icon_edit_24.png',
-                  onTap: () {
-                    context.read<WatchHistoryProvider>().didPressedPen();
-                  },
-                ),
-              ],
-            ),
-          ),
-          Center(child: Text(local(context).watch_history, style: inter500_20)),
-        ],
-      ),
-    );
-  }
-
   // 數據單元
   Widget initCell(
     WatchHistoryProvider readProvider,
@@ -166,7 +123,7 @@ class WatchHistoryPage extends StatelessWidget {
               height: 143,
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
               clipBehavior: Clip.hardEdge,
-              child: DigiplusNetworkImage(item.cover_img),
+              child: DigiplusNetworkImage(item.coverImg),
             ),
             8.widthSpace(),
 
@@ -181,14 +138,16 @@ class WatchHistoryPage extends StatelessWidget {
                       children: [
                         // 標題
                         Text(
-                          item.theater_name,
+                          item.theaterName,
                           style: inter500_12,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                         4.heightSpace(),
+                        Text(item.keyWords, style: inter400_12_50),
+                        4.heightSpace(),
                         Text(
-                          'EP.${item.recent_chapter_id} / EP.${item.last_chapter}',
+                          'EP.${item.currentChapter} / EP.${item.lastChapter}',
                           style: inter400_12_50,
                         ),
                       ],

@@ -1,11 +1,12 @@
 import 'dart:ui';
 
 import 'package:dashflix/root/home/media_cover.dart';
-import 'package:dashflix/root/short/media_progress_bar.dart';
+import 'package:dashflix/root/short/widgets/media_progress_bar.dart';
 import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_navigation_bar.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/extension/string.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:dashflix/utils/widgets/alert_text.dart';
@@ -118,9 +119,7 @@ class MediaDetailPageState extends State<MediaDetailPage>
     var isReady = isInit && readProvider.videoPlayerController != null;
     var isCurrent = watchProvider.currentIndex == index;
     var isLoadDetail = readProvider.chapters.length > index;
-    String imageUrl = isLoadDetail
-        ? readProvider.chapters[index].cover_img
-        : '';
+    String imageUrl = isLoadDetail ? readProvider.item.cover_img : '';
 
     // 非當前 Cell: 展示封面圖
     // 未完成初始化: 展示
@@ -241,7 +240,7 @@ class MediaDetailPageState extends State<MediaDetailPage>
                   ? 'icon_cancel_collect_40'
                   : 'icon_collect_48',
               watchProvider.item.collect_amount.formatReadability(),
-              onTap: () => readProvider.didPressedCollect(),
+              onTap: () => readProvider.didPressedCollect(context),
             ),
             17.heightSpace(),
 
@@ -317,8 +316,8 @@ class MediaDetailPageState extends State<MediaDetailPage>
                   maxLines: 1,
                 ),
                 7.heightSpace(),
-                AlertText(
-                  watchProvider.item.theater_name,
+                Text(
+                  watchProvider.item.theater_info.removeAllHtmlTags(),
                   style: inter400_12,
                   maxLines: 2,
                 ),

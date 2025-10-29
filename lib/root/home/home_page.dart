@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/home/home_channel/home_channel_view.dart';
@@ -62,15 +62,15 @@ class HomePage extends StatelessWidget {
             ),
 
             // 底部提示框: 最近看過的劇集( 非訪客才展示 )
-            // if (!userWatchProvider(context).isVisitor &&
-            //     watchProvider.isDisplayWatchedView &&
-            //     watchProvider.watchedHistory.isNotEmpty)
-            //   Positioned(
-            //     bottom: 8,
-            //     left: 0,
-            //     right: 0,
-            //     child: initWatchedView(readProvider, context),
-            //   ),
+            if (!userWatchProvider(context).isVisitor &&
+                watchProvider.isDisplayWatchedView &&
+                watchProvider.watchedHistory.isNotEmpty)
+              Positioned(
+                bottom: 8,
+                left: 0,
+                right: 0,
+                child: initWatchedView(readProvider, context),
+              ),
           ],
         ),
       ),
@@ -110,6 +110,7 @@ class HomePage extends StatelessWidget {
     return SizedBox(
       height: 50,
       child: ListView.builder(
+        // padding: EdgeInsets.symmetric(horizontal: 6),
         scrollDirection: Axis.horizontal,
         itemCount: watchProvider.channelItems.length,
         itemBuilder: (context, index) {
@@ -134,18 +135,6 @@ class HomePage extends StatelessWidget {
       onTap: () => readProvider.didPressedChannel(index),
       child: Stack(
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                height: 30,
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                alignment: Alignment.center,
-                child: Text(title, style: style),
-              ),
-            ],
-          ),
-
           // 微笑圖示
           if (index == watchProvider.channelIndex)
             Positioned(
@@ -156,6 +145,20 @@ class HomePage extends StatelessWidget {
                 child: Image.asset('assets/images/home/icon_smile.png'),
               ),
             ),
+
+          //
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                height: 30,
+                color: Colors.transparent,
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                alignment: Alignment.center,
+                child: Text(title, style: style),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -166,102 +169,110 @@ class HomePage extends StatelessWidget {
     WatchHistoryModel item = readProvider.watchedHistory.first;
 
     return Center(
-      child: Stack(
-        children: [
-          // 加個底版，避免穿透點擊
-          Container(width: 343, height: 84, color: Colors.transparent),
-
-          // 毛玻璃
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
-              child: SizedBox(width: 343, height: 84),
-            ),
-          ),
-
-          // 內容
-          Container(
-            width: 343,
-            height: 84,
-            padding: EdgeInsets.all(12),
-            child: Row(
-              children: [
-                Container(
-                  width: 47,
-                  height: 60,
+      child: Container(
+        width: 343,
+        height: 84,
+        color: Colors.transparent,
+        child: Stack(
+          children: [
+            // 毛玻璃
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
+                child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
+                    color: Colors.white.withAlpha(
+                      80,
+                    ), // Light white semi-transparent background
                   ),
-                  clipBehavior: Clip.hardEdge,
-                  child: DigiplusNetworkImage(item.cover_img),
                 ),
-                12.widthSpace(),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.theater_name,
-                        style: inter600_12,
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 1,
-                      ),
-                      5.heightSpace(),
-                      Text(
-                        'EP ${item.recent_chapter_id}/${item.last_chapter}',
-                        style: inter300_12,
-                      ),
-                      Spacer(),
-                      Container(
-                        width: double.infinity,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+
+            // 內容
+            Container(
+              width: 343,
+              height: 84,
+              padding: EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  Container(
+                    width: 47,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    clipBehavior: Clip.hardEdge,
+                    child: DigiplusNetworkImage(item.coverImg),
+                  ),
+                  12.widthSpace(),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.theaterName,
+                          style: inter600_12,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
                         ),
-                        child: Stack(
-                          children: [
-                            Container(
-                              width: 80,
-                              height: 4,
-                              decoration: BoxDecoration(
-                                color: Color(0xFF60EFFF),
-                                borderRadius: BorderRadius.circular(2),
+                        5.heightSpace(),
+                        Text(
+                          'EP ${item.currentChapter}/${item.lastChapter}',
+                          style: inter300_12,
+                        ),
+                        Spacer(),
+                        Container(
+                          width: double.infinity,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                          child: Stack(
+                            children: [
+                              Container(
+                                width: 80,
+                                height: 4,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFF60EFFF),
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
+                      ],
+                    ),
+                  ),
+                  6.widthSpace(),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      PurpleGradientButton(
+                        width: 72,
+                        height: 23,
+                        text: local(context).go_on,
+                        textStyle: inter500_12,
+                        onTap: () => readProvider.didPressedWatchHistory(item),
                       ),
                     ],
                   ),
-                ),
-                6.widthSpace(),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    PurpleGradientButton(
-                      width: 72,
-                      height: 23,
-                      text: local(context).go_on,
-                      textStyle: inter500_12,
-                      onTap: () => readProvider.didPressedWatchHistory(item),
-                    ),
-                  ],
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
 
-          // 右上: 關閉按鈕
-          Positioned(
-            right: 0,
-            child: Size32Button(
-              assets: 'assets/images/utils/icon_close.png',
-              onTap: () => readProvider.didPressedCoseWatchedView(),
+            // 右上: 關閉按鈕
+            Positioned(
+              right: 0,
+              child: Size32Button(
+                assets: 'assets/images/utils/icon_close.png',
+                onTap: () => readProvider.didPressedCoseWatchedView(),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -343,4 +343,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ad_tip1 => 'Play failed, please try again later.';
+
+  @override
+  String get search_history => 'Search history';
+
+  @override
+  String get dramas_on_trend => 'Dramas on trend';
+
+  @override
+  String get add_to_favorites => 'Add To Favorites';
+
+  @override
+  String get unfavorite => 'Unfavorite';
 }

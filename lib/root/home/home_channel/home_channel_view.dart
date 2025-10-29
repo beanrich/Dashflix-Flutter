@@ -29,9 +29,11 @@ class HomeChannelView extends StatelessWidget {
           : ListView.builder(
               itemCount: readProvider.items.length,
               itemBuilder: (context, index) {
-                return index == 0
+                var item = readProvider.items[index];
+
+                return item.show_type == 1
                     ? ScrollBannerWidget(
-                        readProvider.items[0].columns,
+                        item.columns,
                         onTap: (item) {
                           readProvider.didPressedMedia(item);
                         },
@@ -53,12 +55,16 @@ class HomeChannelView extends StatelessWidget {
   ) {
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // 區塊標題
         if (item.column_type_name.isNotEmpty)
           Column(
             children: [
-              Text(item.column_type_name, style: inter700_16),
+              Padding(
+                padding: EdgeInsetsGeometry.only(left: 16),
+                child: Text(item.column_type_name, style: inter700_16),
+              ),
               12.heightSpace(),
             ],
           ),
@@ -97,16 +103,21 @@ class HomeChannelView extends StatelessWidget {
             child: MediaCover(
               imageUrl: item.img_url,
               playCount: item.jump_info.play_count,
-              tag: item.tag_title,
+              tagText: item.tag_title,
+              tagBackgroundIndex: item.tag_color,
             ),
           ),
           8.heightSpace(),
           SizedBox(
             height: 34,
-            child: Text(item.column_title, style: inter500_12, maxLines: 2),
+            child: Text(
+              item.jump_info.theater_name,
+              style: inter500_12,
+              maxLines: 2,
+            ),
           ),
           4.heightSpace(),
-          AlertText('视频标签', style: inter400_12_50, maxLines: 1),
+          Text(item.key_words, style: inter400_12_50, maxLines: 1),
         ],
       ),
     );

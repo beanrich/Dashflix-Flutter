@@ -4,8 +4,11 @@ import 'package:dashflix/models/media_model.dart';
 import 'package:dashflix/models/more_you_like_media_model.dart';
 import 'package:dashflix/root/home/media_cover.dart';
 import 'package:dashflix/root/profile/background_top_image.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_page.dart';
+import 'package:dashflix/root/short/media_detail/media_detail_provider.dart';
 import 'package:dashflix/utils/colors.dart';
 import 'package:dashflix/utils/extension/int.dart';
+import 'package:dashflix/utils/extension/string.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/widgets/alert_text.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
@@ -13,6 +16,7 @@ import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MediaDetailDialog extends StatefulWidget {
@@ -41,7 +45,7 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
   }
 
   void loadData() async {
-    items = await api.loadMoreLike(widget.item.theater_id);
+    items = await api.loadMostPopular();
     setState(() {});
   }
 
@@ -127,7 +131,8 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
               height: 143,
               child: MediaCover(
                 imageUrl: item.cover_img,
-                tag: item.tag_title,
+                tagText: item.tag_title,
+                tagBackgroundIndex: item.tag_color,
                 playCount: item.play_count,
               ),
             ),
@@ -139,8 +144,9 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(item.theater_name, style: inter500_16, maxLines: 2),
-                  12.heightSpace(),
-                  AlertText('视频标签', style: inter400_12_50),
+                  if (item.key_words.isNotEmpty) 12.heightSpace(),
+                  if (item.key_words.isNotEmpty)
+                    Text(item.key_words, style: inter400_12_50),
                 ],
               ),
             ),
@@ -148,8 +154,13 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
         ),
 
         //
-        12.heightSpace(),
-        Text(item.intro, style: inter400_12, maxLines: 5),
+        if (item.theater_info.isNotEmpty) 12.heightSpace(),
+        if (item.theater_info.isNotEmpty)
+          Text(
+            item.theater_info.removeAllHtmlTags(),
+            style: inter400_12,
+            maxLines: 5,
+          ),
       ],
     );
   }
@@ -158,7 +169,15 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
   Widget initCell(MoreYouLikeMediaModel item) {
     return GestureDetector(
       onTap: () {
-        print(item.theater_name);
+        print(item.banner_img);
+        Get.to(
+          ChangeNotifierProvider(
+            create: (context) =>
+                MediaDetailProvider(theaterId: item.theater_id),
+            child: MediaDetailPage(),
+          ),
+          preventDuplicates: false,
+        );
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -168,14 +187,19 @@ class MediaDetailDialogState extends State<MediaDetailDialog> {
             aspectRatio: 108.0 / 143.0,
             child: MediaCover(
               imageUrl: item.cover_img,
-              tag: item.tag_title,
+              tagText: item.tag_title,
+              tagBackgroundIndex: item.tag_color,
               playCount: item.play_count,
             ),
           ),
           8.heightSpace(),
           Text(item.theater_name, style: inter500_12, maxLines: 2),
           4.heightSpace(),
-          Text(item.intro, style: inter400_12_50, maxLines: 1),
+          Text(
+            item.intro.removeAllHtmlTags(),
+            style: inter400_12_50,
+            maxLines: 1,
+          ),
         ],
       ),
     );

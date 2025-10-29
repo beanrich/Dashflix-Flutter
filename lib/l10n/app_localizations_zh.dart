@@ -338,6 +338,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ad_tip1 => '播放失败，请稍后再试。';
+
+  @override
+  String get search_history => '搜索历史';
+
+  @override
+  String get dramas_on_trend => '热门影集';
+
+  @override
+  String get add_to_favorites => '添加收藏';
+
+  @override
+  String get unfavorite => '取消收藏';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -674,6 +686,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ad_tip1 => '播放失败，请稍后再试。';
+
+  @override
+  String get search_history => '搜索历史';
+
+  @override
+  String get dramas_on_trend => '热门影集';
+
+  @override
+  String get add_to_favorites => '添加收藏';
+
+  @override
+  String get unfavorite => '取消收藏';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1010,4 +1034,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ad_tip1 => '播放失敗，請稍後再試。';
+
+  @override
+  String get search_history => '搜索歷史';
+
+  @override
+  String get dramas_on_trend => '熱門影集';
+
+  @override
+  String get add_to_favorites => '添加收藏';
+
+  @override
+  String get unfavorite => '取消收藏';
 }

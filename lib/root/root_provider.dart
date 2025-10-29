@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/config.dart';
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/models/watch_history_model.dart';
 import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/home/upgrade_dialog.dart';
@@ -57,6 +57,9 @@ class RootProvider extends ChangeNotifier {
 
     // 防呆
     if (context == null) return;
+
+    // 短劇
+    context!.read<MediaProvider>().didSwitchedTab(index);
 
     //
     switch (index) {

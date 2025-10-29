@@ -1,11 +1,11 @@
 import 'package:dashflix/models/activity_info_model.dart';
 import 'package:dashflix/models/advertisement/advertisement_config_model.dart';
 import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
+import 'package:dashflix/models/media_chapter_model.dart';
 import 'package:dashflix/models/search_hint_text_model.dart';
+import 'package:dashflix/models/short_media_model.dart';
 import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/models/config_model.dart';
-import 'package:dashflix/models/h5_media_model.dart';
-import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
@@ -27,7 +27,7 @@ import 'package:dashflix/models/watch_history_model.dart';
 class BasicModel {
   int code = 0;
   String msg = '';
-  // dynamic data;
+
   Map<dynamic, dynamic> dataMap = {};
   List<dynamic> dataList = [];
 
@@ -70,8 +70,11 @@ class BasicModel {
   // 視頻詳情
   MediaDetailModel mediaDetail = MediaDetailModel();
 
+  // 視頻擁有的章節
+  List<MediaChapterModel> chapterItems = [];
+
   // 短視頻列表
-  List<HomeChannelColumnModel> shortItems = [];
+  List<ShortMediaModel> shortItems = [];
 
   // 充值紀錄
   List<PaymentHistoryModel> paymentHistory = [];
@@ -178,10 +181,17 @@ class BasicModel {
       mediaDetail = MediaDetailModel.fromJson(data);
     }
 
-    // 短視頻列表
-    if (model == List<HomeChannelColumnModel>) {
+    // 視頻擁有的章節
+    if (model == List<MediaChapterModel>) {
       for (var datum in data) {
-        shortItems.add(HomeChannelColumnModel.fromJson(datum));
+        chapterItems.add(MediaChapterModel.fromJson(datum));
+      }
+    }
+
+    // 短視頻列表
+    if (model == List<ShortMediaModel>) {
+      for (var datum in data) {
+        shortItems.add(ShortMediaModel.fromJson(datum));
       }
     }
 
@@ -235,7 +245,8 @@ class BasicModel {
 
     // 觀看廣告可解鎖的章節數
     if (model == WatchAdvertisementRewardModel) {
-      adRewardModel = WatchAdvertisementRewardModel.fromJson(data);
+      adRewardModel = WatchAdvertisementRewardModel();
+      adRewardModel.counts = data.toInt();
     }
 
     // 可供訂閱的套餐列表

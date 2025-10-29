@@ -1,5 +1,5 @@
 import 'package:dashflix/apis/api_interface.dart';
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/media_model.dart';
@@ -15,21 +15,26 @@ import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class HomeChannelProvider extends ChangeNotifier {
-  late BuildContext? context;
-  // int index = 0;
+  // 外部傳入
+  int index = 0;
   int channelId = 0;
+
+  //
+  late BuildContext? context;
   RefreshController refreshController = RefreshController();
 
   //
   List<HomeChannelMediaModel> items = [];
 
   //
-  HomeChannelProvider(int channelId) {
-    // this.index = index;
+  HomeChannelProvider(int channelId, {required int index}) {
+    this.index = index;
     this.channelId = channelId;
 
-    //
-    // items = homeChannelMediaItems[index];
+    // 第一個頻道的數據已在 welcome_provider 進行預加載
+    if (index == 0) {
+      items = homeFirstChannelMediaItems;
+    }
   }
 
   //

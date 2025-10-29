@@ -22,8 +22,16 @@ class WatchHistoryProvider extends ChangeNotifier {
   }
 
   //
-  void loadData() async {
-    items = await api.loadWatchHistory();
+  Future loadData({bool isMore = false}) async {
+    print('loadData');
+    int pageIndex = 1;
+
+    List<WatchHistoryModel> items = await api.loadWatchHistory(
+      pageIndex: pageIndex,
+    );
+
+    isMore ? this.items.addAll(items) : this.items = items;
+
     notifyListeners();
   }
 
@@ -51,7 +59,7 @@ class WatchHistoryProvider extends ChangeNotifier {
   // 是否已選中特定 item
   bool isSelectedItem(WatchHistoryModel item) {
     for (var i = 0; i < selectedItems.length; i++) {
-      if (selectedItems[i].theater_id == item.theater_id) {
+      if (selectedItems[i].theaterId == item.theaterId) {
         return true;
       }
     }
@@ -86,7 +94,7 @@ class WatchHistoryProvider extends ChangeNotifier {
   void didSelectedItem(WatchHistoryModel item) {
     // 先判斷是否已選擇 => 刪除
     for (var i = 0; i < selectedItems.length; i++) {
-      if (selectedItems[i].theater_id == item.theater_id) {
+      if (selectedItems[i].theaterId == item.theaterId) {
         selectedItems.removeAt(i);
         isSelectedAll = isSelectAll();
         notifyListeners();
@@ -105,8 +113,8 @@ class WatchHistoryProvider extends ChangeNotifier {
     Get.to(
       ChangeNotifierProvider(
         create: (context) => MediaDetailProvider(
-          theaterId: item.theater_id,
-          initialIndex: item.recent_chapter_id,
+          theaterId: item.theaterId,
+          initialIndex: item.chapterId,
         ),
         child: MediaDetailPage(),
       ),
@@ -122,12 +130,13 @@ class WatchHistoryProvider extends ChangeNotifier {
 
     List<String> ids = [];
     for (var i = 0; i < selectedItems.length; i++) {
-      ids.add(selectedItems[i].theater_id.toString());
+      ids.add(selectedItems[i].theaterId.toString());
     }
 
     SmartDialog.showLoading();
     await api.deleteWatchHistory(ids);
-    items = await api.loadWatchHistory();
+    // items = await api.loadWatchHistory();
+    await loadData();
 
     // 操作删除观影纪录时，当删除后
     // 1. 列表仍保有数据 => 保留在编辑模式

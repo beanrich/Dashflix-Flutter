@@ -17,10 +17,8 @@ class BonusAcquisitionHistoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    BonusAcquisitionHistoryProvider readProvider = context
-        .read<BonusAcquisitionHistoryProvider>();
-    BonusAcquisitionHistoryProvider watchProvider = context
-        .watch<BonusAcquisitionHistoryProvider>();
+    var readProvider = context.read<BonusAcquisitionHistoryProvider>();
+    var watchProvider = context.watch<BonusAcquisitionHistoryProvider>();
 
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
@@ -31,6 +29,7 @@ class BonusAcquisitionHistoryPage extends StatelessWidget {
             children: [
               DigiplusNavigationBar.push(
                 local(context).bonus_acquisition_history,
+                titleTextAlign: TextAlign.center,
               ),
               Expanded(
                 child: initListView(readProvider, watchProvider, context),

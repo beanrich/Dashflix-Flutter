@@ -717,6 +717,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play failed, please try again later.'**
   String get ad_tip1;
+
+  /// No description provided for @search_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Search history'**
+  String get search_history;
+
+  /// No description provided for @dramas_on_trend.
+  ///
+  /// In en, this message translates to:
+  /// **'Dramas on trend'**
+  String get dramas_on_trend;
+
+  /// No description provided for @add_to_favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add To Favorites'**
+  String get add_to_favorites;
+
+  /// No description provided for @unfavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfavorite'**
+  String get unfavorite;
 }
 
 class _AppLocalizationsDelegate

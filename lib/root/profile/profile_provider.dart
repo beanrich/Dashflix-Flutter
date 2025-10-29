@@ -9,13 +9,15 @@ import 'package:dashflix/root/profile/my_list/my_list_page.dart';
 import 'package:dashflix/root/profile/my_list/my_list_provider.dart';
 import 'package:dashflix/root/profile/setting/setting_page.dart';
 import 'package:dashflix/root/profile/setting/setting_provider.dart';
-import 'package:dashflix/root/profile/sign_in_page.dart';
-import 'package:dashflix/root/profile/sign_in_provider.dart';
+import 'package:dashflix/root/profile/login/login_page.dart';
+import 'package:dashflix/root/profile/login/login_provider.dart';
 import 'package:dashflix/root/profile/version_info_page.dart';
 import 'package:dashflix/root/profile/watch_history/watch_history_page.dart';
 import 'package:dashflix/root/profile/watch_history/watch_history_provider.dart';
 import 'package:dashflix/root/root_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get_core/get_core.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:provider/provider.dart';
@@ -27,12 +29,21 @@ class ProfileProvider extends ChangeNotifier {
     userReadProvider(context).updateUserInformation();
   }
 
+  // 點擊: UID
+  void didPressedUID(BuildContext context) async {
+    String text = userReadProvider(context).uid;
+
+    await Clipboard.setData(ClipboardData(text: text));
+
+    Fluttertoast.showToast(msg: '已複製到剪貼板');
+  }
+
   // 點擊: 登錄
   void didPressedSignIn() {
     Get.to(
       ChangeNotifierProvider(
-        create: (context) => SignInProvider(),
-        child: SignInPage(),
+        create: (context) => LoginProvider(),
+        child: LoginPage(),
       ),
     );
   }

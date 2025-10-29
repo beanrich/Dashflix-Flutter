@@ -6,22 +6,23 @@ import 'package:flutter/material.dart';
 // 劇集封面圖
 class MediaCover extends StatelessWidget {
   final String imageUrl;
-  final String tag;
+  final String tagText;
+  final int tagBackgroundIndex;
   final int playCount;
   final BoxFit fit;
 
   const MediaCover({
     super.key,
+    required this.tagBackgroundIndex,
     required this.imageUrl,
-    required this.tag,
+    required this.tagText,
     required this.playCount,
     this.fit = BoxFit.cover,
   });
 
   @override
   Widget build(BuildContext context) {
-    String tagText = tag.toUpperCase();
-    bool hasTag = tagText == 'NEW' || tagText == 'HOT';
+    Color labelBackgroundColor = getLabelBackgroundColor(tagBackgroundIndex);
 
     return Stack(
       children: [
@@ -43,14 +44,25 @@ class MediaCover extends StatelessWidget {
         ),
 
         // 左上角標
-        if (hasTag)
+        if (tagText.isNotEmpty)
           Positioned(
             left: 4,
             top: 4,
-            child: Image.asset(
-              tag.toUpperCase() == 'HOT'
-                  ? 'assets/images/home/icon_hot.png'
-                  : 'assets/images/home/icon_new.png',
+            child: Container(
+              padding: EdgeInsets.only(left: 4, right: 4, top: 1, bottom: 2),
+              decoration: BoxDecoration(
+                color: labelBackgroundColor,
+                borderRadius: BorderRadius.circular(2),
+              ),
+              child: Text(
+                tagText,
+                style: TextStyle(
+                  fontFamily: 'DIN',
+                  fontWeight: w900,
+                  fontSize: 10,
+                  color: Colors.white,
+                ),
+              ),
             ),
           ),
 
@@ -75,5 +87,27 @@ class MediaCover extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  // 獲取: 標籤背景色, 預設灰色
+  Color getLabelBackgroundColor(int index) {
+    switch (index) {
+      case 1:
+        return Color(0xFF888888);
+      case 2:
+        return Color(0xFFFF3D00);
+      case 3:
+        return Color(0xFFCD7100);
+      case 4:
+        return Color(0xFF4781FF);
+      case 5:
+        return Color(0xFF9A6BFF);
+      case 6:
+        return Color(0xFFE325F8);
+      case 7:
+        return Color(0xFF009982);
+      default:
+        return Color(0xFF888888);
+    }
   }
 }

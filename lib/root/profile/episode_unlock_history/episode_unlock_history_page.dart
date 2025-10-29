@@ -26,7 +26,10 @@ class EpisodeUnlockHistoryPage extends StatelessWidget {
           BackgroundTopImage(),
           Column(
             children: [
-              DigiplusNavigationBar.push(local(context).ep_unlock_history),
+              DigiplusNavigationBar.push(
+                local(context).ep_unlock_history,
+                titleTextAlign: TextAlign.center,
+              ),
               Expanded(
                 child: initListView(watchProvider, readProvider, context),
               ),

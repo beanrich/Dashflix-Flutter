@@ -1,3 +1,4 @@
+import 'package:dashflix/models/media_chapter_model.dart';
 import 'package:dashflix/models/media_model.dart';
 
 class HomeChannelColumnModel {
@@ -13,6 +14,10 @@ class HomeChannelColumnModel {
   String tag_title = '';
   MediaModel jump_info = MediaModel();
   MediaModel theater = MediaModel();
+  String key_words = '';
+
+  // 內部使用
+  List<MediaChapterModel> chapters = [];
 
   HomeChannelColumnModel();
   HomeChannelColumnModel.fromJson(Map<String, dynamic> map) {
@@ -28,5 +33,6 @@ class HomeChannelColumnModel {
     tag_title = map['tag_title'] ?? '';
     jump_info = MediaModel.fromJson(map['jump_info'] ?? {});
     theater = MediaModel.fromJson(map['theater'] ?? {});
+    key_words = map['key_words'] ?? '';
   }
 }

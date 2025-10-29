@@ -101,5 +101,9 @@
     "close": "关闭",
     "seconds": "{value}秒",
     "incorrect_link": "链接有误: {value}",
-    "ad_tip1": "播放失败，请稍后再试。"
+    "ad_tip1": "播放失败，请稍后再试。",
+    "search_history": "搜索历史",
+    "dramas_on_trend": "热门影集",
+    "add_to_favorites": "添加收藏",
+    "unfavorite": "取消收藏"
 }

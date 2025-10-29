@@ -9,6 +9,7 @@ import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/widgets/size_32_button.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/route_manager.dart';
 import 'package:provider/provider.dart';
 
@@ -79,7 +80,7 @@ class UnlockChapterDialog extends StatelessWidget {
                           ),
                           7.widthSpace(),
                           Text(
-                            '${item.subscription_price} ${local(context).bonus}',
+                            '${item.price} ${local(context).bonus}',
                             style: inter400_16,
                           ),
                         ],
@@ -91,10 +92,9 @@ class UnlockChapterDialog extends StatelessWidget {
                         children: [
                           Image.asset('assets/images/short/icon_bouns_48.png'),
                           Text(
-                            context
-                                .read<UserProvider>()
-                                .bonus
-                                .formatThousandsPlaceholder(),
+                            userReadProvider(
+                              context,
+                            ).bonus.formatThousandsPlaceholder(),
                             style: inter700_36,
                           ),
                         ],

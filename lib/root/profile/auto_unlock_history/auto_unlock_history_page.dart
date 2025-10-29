@@ -18,10 +18,8 @@ class AutoUnlockHistoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AutoUnlockHistoryProvider readProvider = context
-        .read<AutoUnlockHistoryProvider>();
-    AutoUnlockHistoryProvider watchProvider = context
-        .watch<AutoUnlockHistoryProvider>();
+    var readProvider = context.read<AutoUnlockHistoryProvider>();
+    var watchProvider = context.watch<AutoUnlockHistoryProvider>();
 
     return Scaffold(
       backgroundColor: COLOR_PRIMARY,
@@ -30,7 +28,10 @@ class AutoUnlockHistoryPage extends StatelessWidget {
           BackgroundTopImage(),
           Column(
             children: [
-              DigiplusNavigationBar.push(local(context).auto_unlock_history),
+              DigiplusNavigationBar.push(
+                local(context).auto_unlock_history,
+                titleTextAlign: TextAlign.center,
+              ),
               Expanded(child: initList(readProvider, watchProvider, context)),
             ],
           ),
@@ -61,14 +62,18 @@ class AutoUnlockHistoryPage extends StatelessWidget {
               separatorBuilder: (context, index) => 16.heightSpace(),
               itemCount: watchProvider.items.length,
               itemBuilder: (context, index) {
-                return initCell(readProvider, index);
+                return initCell(readProvider, context, index);
               },
             ),
     );
   }
 
   //
-  Widget initCell(AutoUnlockHistoryProvider readProvider, int index) {
+  Widget initCell(
+    AutoUnlockHistoryProvider readProvider,
+    BuildContext context,
+    int index,
+  ) {
     return GestureDetector(
       onTap: () => readProvider.didPressedAt(index),
       child: Container(
@@ -81,7 +86,12 @@ class AutoUnlockHistoryPage extends StatelessWidget {
             SizedBox(
               width: 108,
               height: 143,
-              child: MediaCover(imageUrl: 'testtest', tag: '', playCount: 0),
+              child: MediaCover(
+                imageUrl: 'testtest',
+                tagText: '',
+                tagBackgroundIndex: 0,
+                playCount: 0,
+              ),
             ),
             8.widthSpace(),
             Expanded(
@@ -96,7 +106,11 @@ class AutoUnlockHistoryPage extends StatelessWidget {
                     maxLines: 2,
                   ),
                   4.heightSpace(),
-                  Text('Dramas on trend', style: inter400_12_50, maxLines: 1),
+                  Text(
+                    local(context).dramas_on_trend,
+                    style: inter400_12_50,
+                    maxLines: 1,
+                  ),
                   4.heightSpace(),
                   Text(
                     'Dramas on trend 0 Dramas on 098879 trendDramas kiviyo on trend 0 Dramas',

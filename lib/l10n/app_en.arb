@@ -273,5 +273,13 @@
         }
     },
     "ad_tip1": "Play failed, please try again later.",
-    "@ad_tip1": {}
+    "@ad_tip1": {},
+    "search_history": "Search history",
+    "@search_history": {},
+    "dramas_on_trend": "Dramas on trend",
+    "@dramas_on_trend": {},
+    "add_to_favorites": "Add To Favorites",
+    "@add_to_favorites": {},
+    "unfavorite": "Unfavorite",
+    "@unfavorite": {}
 }

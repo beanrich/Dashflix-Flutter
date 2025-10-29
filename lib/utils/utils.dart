@@ -2,7 +2,18 @@ import 'dart:io';
 
 import 'package:dashflix/l10n/app_localizations.dart';
 import 'package:crypto/crypto.dart';
+import 'package:dashflix/root/home/home_provider.dart';
+import 'package:dashflix/root/profile/profile_provider.dart';
+import 'package:dashflix/root/reward/reward_provider.dart';
+import 'package:dashflix/root/root_page.dart';
+import 'package:dashflix/root/root_provider.dart';
+import 'package:dashflix/root/short/media_provider.dart';
+import 'package:dashflix/root/store/store_provider.dart';
+import 'package:get/get.dart';
 import 'dart:convert';
+
+import 'package:get/get_core/get_core.dart';
+import 'package:provider/provider.dart';
 
 // 本地化字符串
 AppLocalizations local(context) {
@@ -25,4 +36,21 @@ String getLocalLanguage() {
 // 對 String 進行 MD5 加密
 String generateMd5(String input) {
   return md5.convert(utf8.encode(input)).toString();
+}
+
+// 返回主頁
+void toRootPage() {
+  Get.offAll(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => RootProvider()),
+        ChangeNotifierProvider(create: (_) => HomeProvider()),
+        ChangeNotifierProvider(create: (_) => MediaProvider()),
+        ChangeNotifierProvider(create: (_) => RewardProvider()),
+        ChangeNotifierProvider(create: (_) => StoreProvider()),
+        ChangeNotifierProvider(create: (_) => ProfileProvider()),
+      ],
+      child: RootPage(),
+    ),
+  );
 }

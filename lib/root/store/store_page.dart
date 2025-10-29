@@ -22,8 +22,9 @@ class StorePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    StoreProvider readProvider = context.read<StoreProvider>();
-    StoreProvider watchProvider = context.watch<StoreProvider>();
+    var readProvider = context.read<StoreProvider>();
+    var watchProvider = context.watch<StoreProvider>();
+    var userProvider = userWatchProvider(context);
 
     readProvider.setBuildContext(context);
 
@@ -80,8 +81,7 @@ class StorePage extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 children: [
                   // 我的訂閱
-                  if (context.watch<UserProvider>().is_subscription == 1)
-                    initMineSubscribeCell(context),
+                  initMineSubscribeCell(context),
 
                   // 中間: 說明文字
                   initInfoView(context),
@@ -102,7 +102,8 @@ class StorePage extends StatelessWidget {
     UserProvider userProvider = userReadProvider(context);
 
     // 防呆: 非訂閱中或普通用戶
-    if (userProvider.is_subscription != 1 || userProvider.user_type <= 0) {
+    if ((userProvider.is_subscription != 1 || userProvider.user_type <= 0) &&
+        userProvider.isVip == 0) {
       return Container();
     }
 
@@ -138,6 +139,7 @@ class StorePage extends StatelessWidget {
     );
     var dateText = '${date.day}/${date.month}, ${date.year}';
 
+    //
     return Padding(
       padding: EdgeInsets.all(20),
       child: Container(
@@ -179,7 +181,9 @@ class StorePage extends StatelessWidget {
                           ),
                           4.heightSpace(),
                           Text(
-                            '${local(context).renewal_data_at}: $dateText',
+                            userProvider.isVip == 1
+                                ? userProvider.vip_date
+                                : '${local(context).renewal_data_at}: $dateText',
                             style: interStyle(
                               w400,
                               12,

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:appsflyer_sdk/appsflyer_sdk.dart';
 import 'package:dashflix/appsflyer.dart';
 import 'package:dashflix/config.dart';
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/profile/profile_provider.dart';

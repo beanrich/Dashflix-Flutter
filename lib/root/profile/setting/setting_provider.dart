@@ -1,12 +1,10 @@
 import 'dart:io';
 
-import 'package:dashflix/manager/news_manager.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/models/user_provider.dart';
 import 'package:dashflix/root/profile/delete_account_page.dart';
 import 'package:dashflix/root/profile/delete_account_provider.dart';
 import 'package:dashflix/root/profile/simple_web_page.dart';
-import 'package:dashflix/root/root_page.dart';
-import 'package:dashflix/root/root_provider.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -113,11 +111,6 @@ class SettingProvider extends ChangeNotifier {
     SmartDialog.dismiss();
 
     // 返回主頁
-    Get.offAll(
-      ChangeNotifierProvider(
-        create: (context) => RootProvider(),
-        child: RootPage(),
-      ),
-    );
+    toRootPage();
   }
 }

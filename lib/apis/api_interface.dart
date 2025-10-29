@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dashflix/models/activity_info_model.dart';
@@ -6,12 +5,12 @@ import 'package:dashflix/models/advertisement/advertisement_config_model.dart';
 import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
 import 'package:dashflix/models/basic_model.dart';
 import 'package:dashflix/models/config_model.dart';
-import 'package:dashflix/models/h5_media_model.dart';
-import 'package:dashflix/models/home_channel_column_model.dart';
 import 'package:dashflix/models/home_channel_media_model.dart';
 import 'package:dashflix/models/home_channel_model.dart';
 import 'package:dashflix/models/login_model.dart';
+import 'package:dashflix/models/media_chapter_model.dart';
 import 'package:dashflix/models/search_hint_text_model.dart';
+import 'package:dashflix/models/short_media_model.dart';
 import 'package:dashflix/models/update_model.dart';
 import 'package:dashflix/models/bonus_acquisition_history_model.dart';
 import 'package:dashflix/models/collect_model.dart';
@@ -88,17 +87,6 @@ class Api {
 
   // 操作: 臉書登錄
   Future<LoginModel?> doFacebookLogin(Map<String, dynamic> body) async {
-    // var ww = body['3'];
-    // Map<String, dynamic> body = {
-    //   'email': body['email'] ??'',
-    //   'headimgurl':body[' headimgurl'],
-    //   'nickname': body['nickname'],
-    //   'openid': body['openid'],
-    //   'unionid': body['unionid'],
-    //   'openId': body['openId'],
-    //   'avatarUrl': body['avatarUrl'],
-    // };
-
     return (await post(
       '/user/facebookLogin',
       body: body,
@@ -116,16 +104,6 @@ class Api {
     return await post('/messages/announcement');
   }
 
-  // // 操作: 蘋果支付
-  // Future doApplePay() async {
-  //   // /pay/handleApplePay
-  // }
-
-  // // 查詢: 支付列表
-  // Future getPaymentList() async {
-  //   // /order/getPaymentList
-  // }
-
   // 獲取: 用戶訊息
   Future<UserProvider> loadUserInformation() async {
     return (await post('/user/userBase', model: UserProvider)).userModel;
@@ -134,8 +112,6 @@ class Api {
   // 操作: 登出
   Future<LoginModel> doLogout() async {
     return await post('/user/logout').then((item) {
-      // var item = BasicModel.fromJson(value, model: LoginModel);
-
       // 成功後，本地保存 uid 和 session，用於後續調接口時使用
       if (item.code == 200) {
         API_UID = item.loginModel.uid;
@@ -149,7 +125,8 @@ class Api {
 
   // 操作: 刪除帳號
   Future doDeleteAccount() async {
-    return await post('/user/markRevoke');
+    await post('/user/markRevoke');
+    API_UID = '';
   }
 
   // 獲取: 系統配置
@@ -176,7 +153,6 @@ class Api {
     required int channelId,
   }) async {
     return (await post(
-      // '/column/zoneColumnDataV2',
       '/column/columnTheaterList',
       body: {'columnTypeId': channelId},
       model: List<HomeChannelMediaModel>,
@@ -192,14 +168,21 @@ class Api {
   }
 
   // 搜索: 推薦
-  Future loadSearchRecommend() async {
-    return await post('/theater/recommended/search');
+  Future<List<MoreYouLikeMediaModel>> loadSearchRecommend({
+    int pageIndex = 1,
+    int pageSize = 10,
+  }) async {
+    return (await post(
+      '/theater/recommended/search',
+      model: List<MoreYouLikeMediaModel>,
+      body: {'page': pageIndex, 'pageSize': pageSize},
+    )).moreYouLikeItems;
   }
 
   // 搜索: 劇集
   Future<List<MoreYouLikeMediaModel>> doSearch(
     String keyword, {
-    int pageIndex = 0,
+    int pageIndex = 1,
     int pageSize = 10,
   }) async {
     return (await post(
@@ -210,48 +193,35 @@ class Api {
   }
 
   // 獲取: 短視頻列表
-  Future<List<HomeChannelColumnModel>> loadShortMedias() async {
-    // return (await post(
-    //   '/column/columnTheaterList',
-    //   body: {'columnTypePid': '[86]'},
-    //   model: List<H5MediaModel>,
-    // )).shortItems;
+  Future<List<ShortMediaModel>> loadShortMedias() async {
     return (await post(
-      '/column/GetColumnsByTypeCode',
-      body: {'columnTypeCode': 'Shorts'},
-      model: List<HomeChannelColumnModel>,
+      '/column/columnShortsTheaterList',
+      model: List<ShortMediaModel>,
     )).shortItems;
   }
 
   // 獲取: 劇集詳情
-  Future<MediaDetailModel> loadMediaDetail(String theaterId) async {
+  Future<MediaDetailModel> loadMediaDetail(int theaterId) async {
     return (await post(
-      '/theater/theaterDetailNew',
-      body: {'theater_id': theaterId},
+      '/theater/theaterDetail',
+      body: {'theaterId': theaterId.toString()},
       model: MediaDetailModel,
     )).mediaDetail;
-    // try {
-    //   // var item = BasicModel.fromJson(value, model: TheaterDetailModel);
-
-    //   TheaterDetailModel o = item.data;
-    //   for (var c in o.chapter_list) {
-    //     if (c.video_url.length > 0) print(c.video_url);
-    //     // if (c.video_hls_url.length > 0) print(c.video_hls_url);
-    //   }
-
-    //   return item.code == 200 ? item.data : null;
-    // } catch (e) {
-    //   Logger().e(e.toString());
-    //   return null;
-    // }
-    // });
   }
 
-  // 猜你喜歡
-  Future<List<MoreYouLikeMediaModel>> loadMoreLike(int theater_id) async {
+  // 獲取視頻章節
+  Future<List<MediaChapterModel>> loadMediaChapter(int theaterId) async {
     return (await post(
-      '/search/moreLike',
-      body: {'theater_id': theater_id},
+      '/theater/chapterList',
+      body: {'theaterId': theaterId},
+      model: List<MediaChapterModel>,
+    )).chapterItems;
+  }
+
+  // 獲取: 最受歡迎視頻列表
+  Future<List<MoreYouLikeMediaModel>> loadMostPopular() async {
+    return (await post(
+      '/theater/mostWatches',
       model: List<MoreYouLikeMediaModel>,
     )).moreYouLikeItems;
   }
@@ -259,25 +229,26 @@ class Api {
   // 獲取: 觀看廣告可解鎖的章節數
   Future<int> loadWatchAdUnlockCount(int theater_id) async {
     return (await post(
-      '/activity/getAdRewardEp',
+      '/ad/getAdRewardEp',
       body: {'theater_id': theater_id.toString()},
       model: WatchAdvertisementRewardModel,
     )).adRewardModel.counts;
   }
 
   // 操作: 付費解鎖劇集裡的特定章節
-  Future doPaymentUnlockChapter({
+  Future<bool> doPaymentUnlockChapter({
     required int theater_id,
     required int chapter_id,
   }) async {
-    return await post(
-      '/theater/subChapterNew',
-      body: {
-        'theater_id': theater_id,
-        'chapter_id': chapter_id,
-        'video_type': 'pure',
-      },
-    );
+    return (await post(
+          '/theater/interaction/unlock',
+          body: {
+            'theaterId': theater_id,
+            'chapterId': chapter_id,
+            'unlockType': 1,
+          },
+        )).code ==
+        200;
   }
 
   // 操作: 看廣告解鎖劇集裡的特定章節
@@ -297,20 +268,6 @@ class Api {
     return Future.value(item.code == 200);
   }
 
-  // 操作: 收藏/取消收藏劇集
-  Future doCollectEpisodes({
-    bool isCollect = true,
-    String theaterId = '',
-  }) async {
-    String path = isCollect ? '/theater/toCollect' : '/theater/cancelCollect';
-
-    return await post(
-      path,
-      body: {'theater_id': theaterId},
-      model: UserProvider,
-    );
-  }
-
   // 操作:
   Future<NewsModel> loadNews({String newsId = ''}) async {
     return (await post(
@@ -325,16 +282,28 @@ class Api {
   void addWatchRecord({
     required int theaterID,
     required int chapterID,
+    required String chapterTitle,
     required int duration,
     required String sourceType,
+    required String keyWords,
+    required String coverImg,
+    required int lastChapter,
+    required int currentChapter,
+    required String theaterName,
   }) async {
     post(
-      '/theater/recordHistory',
+      '/theater/interaction/watch',
       body: {
-        'chapter_id': chapterID,
-        'theater_id': theaterID,
+        'chapterId': chapterID,
+        'theaterId': theaterID,
+        'chapterTitle': chapterTitle,
         'duration': duration,
         'source_type': sourceType,
+        'keyWords': keyWords,
+        'coverImg': coverImg,
+        'lastChapter': lastChapter,
+        'currentChapter': currentChapter + 1,
+        'theaterName': theaterName,
       },
     );
   }
@@ -345,9 +314,13 @@ class Api {
   }
 
   // 獲取: 觀影紀錄
-  Future<List<WatchHistoryModel>> loadWatchHistory() async {
+  Future<List<WatchHistoryModel>> loadWatchHistory({
+    required int pageIndex,
+    int pageSize = 10,
+  }) async {
     return (await post(
-      '/theater/historyList',
+      '/theater/interaction/watch/history',
+      body: {'pageNo': pageIndex, 'pageSize': pageSize},
       model: List<WatchHistoryModel>,
     )).watchHistory;
   }
@@ -355,17 +328,31 @@ class Api {
   // 操作: 收藏/取消收藏 影集
   Future doCollect(
     bool isCollected, {
-    int? theater_id,
-    int? chapter_id,
+    int theater_id = 0,
+    int chapter_id = 0,
+    String chapterTitle = '',
     bool auto_unlock = false,
+    required String theaterName,
+    required String keyWords,
+    required int currentChapter,
+    required int lastChapter,
+    required String coverImg,
   }) async {
-    var path = isCollected ? '/theater/toCollect' : '/theater/cancelCollect';
+    var path = isCollected
+        ? '/theater/interaction/collect'
+        : '/theater/interaction/uncollect';
 
     return await post(
       path,
       body: {
-        'chapter_id': chapter_id.toString(),
-        'theater_id': theater_id.toString(),
+        'theaterId': theater_id.toString(),
+        'chapterId': chapter_id.toString(),
+        'chapterTitle': chapterTitle,
+        'coverImg': coverImg,
+        'theaterName': theaterName,
+        'lastChapter': lastChapter,
+        'keyWords': keyWords,
+        'currentChapter': currentChapter + 1,
         'auto_unlock': auto_unlock.toString(),
       },
     );
@@ -374,7 +361,8 @@ class Api {
   // 獲取: 收藏的影集列表
   Future<List<CollectModel>> loadCollectHistory() async {
     return (await post(
-      '/theater/collectList',
+      // '/theater/collectList',
+      '/theater/interaction/collect/list',
       model: List<CollectModel>,
     )).collectItems;
   }
@@ -428,23 +416,28 @@ class Api {
   }
 
   // 獲取: Bonus 獲取紀錄
-  Future<List<BonusAcquisitionHistoryModel>>
-  loadBonusAcquisitionHistory() async {
+  Future<List<BonusAcquisitionHistoryModel>> loadBonusAcquisitionHistory({
+    int pageIndex = 1,
+    int pageSize = 10,
+  }) async {
     return (await post(
-      '/order/getCoinList',
+      // '/order/getCoinList',
       // '/userBonus/pageRecords', // 切域名後使用
+      '/userBenefits/bonus/pageLogs',
+      body: {'pageNo': pageIndex, 'pageSize': pageSize},
       model: List<BonusAcquisitionHistoryModel>,
       isMap: false,
     )).bonusAcquisitionHistory;
   }
 
   // 操作: 兌換邀請碼
-  Future doRedemption(String code) async {
-    return await post(
-      '/gift/exchange',
-      body: {'gift_code': code},
-      displayToast: true,
-    );
+  Future<bool> doRedemption(String code) async {
+    return (await post(
+          '/gift/exchange',
+          body: {'gift_code': code},
+          displayToast: true,
+        )).code ==
+        200;
   }
 
   // 獲取: 訂單號

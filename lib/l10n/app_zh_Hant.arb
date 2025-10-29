@@ -101,5 +101,9 @@
     "close": "關閉",
     "seconds": "{value}秒",
     "incorrect_link": "鏈接有誤: {value}",
-    "ad_tip1": "播放失敗，請稍後再試。"
+    "ad_tip1": "播放失敗，請稍後再試。",
+    "search_history": "搜索歷史",
+    "dramas_on_trend": "熱門影集",
+    "add_to_favorites": "添加收藏",
+    "unfavorite": "取消收藏"
 }

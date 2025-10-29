@@ -1,21 +1,12 @@
 import 'dart:async';
 
 import 'package:dashflix/models/advertisement/advertisement_launch_model.dart';
-import 'package:dashflix/root/home/home_provider.dart';
-import 'package:dashflix/root/profile/profile_provider.dart';
-import 'package:dashflix/root/reward/reward_provider.dart';
-import 'package:dashflix/root/root_page.dart';
-import 'package:dashflix/root/root_provider.dart';
-import 'package:dashflix/root/short/media_provider.dart';
-import 'package:dashflix/root/store/store_provider.dart';
 import 'package:dashflix/utils/digiplus_widgets/digiplus_network_image.dart';
 import 'package:dashflix/utils/extension/int.dart';
 import 'package:dashflix/utils/fonts.dart';
 import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/route_manager.dart';
-import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class LaunchPage extends StatefulWidget {
@@ -134,18 +125,6 @@ class LaunchState extends State<LaunchPage> {
   void didPressedClose() {
     if (seconds > 0) return;
 
-    Get.offAll(
-      MultiProvider(
-        providers: [
-          ChangeNotifierProvider(create: (_) => RootProvider()),
-          ChangeNotifierProvider(create: (_) => HomeProvider()),
-          ChangeNotifierProvider(create: (_) => MediaProvider()),
-          ChangeNotifierProvider(create: (_) => RewardProvider()),
-          ChangeNotifierProvider(create: (_) => StoreProvider()),
-          ChangeNotifierProvider(create: (_) => ProfileProvider()),
-        ],
-        child: RootPage(),
-      ),
-    );
+    toRootPage();
   }
 }

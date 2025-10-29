@@ -1,27 +1,15 @@
-// import 'dart:nativewrappers/_internal/vm/lib/async_patch.dart';
-
-import 'dart:async';
-
 import 'package:dashflix/apis/api_interface.dart';
-import 'package:dashflix/manager/news_manager.dart';
-import 'package:dashflix/models/update_model.dart';
-import 'package:dashflix/models/home_channel_media_model.dart';
+import 'package:dashflix/manager/app_cache.dart';
 import 'package:dashflix/models/user_provider.dart';
-import 'package:dashflix/root/home/home_provider.dart';
 import 'package:dashflix/root/launch_page.dart';
-import 'package:dashflix/root/profile/profile_provider.dart';
-import 'package:dashflix/root/reward/reward_provider.dart';
-import 'package:dashflix/root/root_page.dart';
-import 'package:dashflix/root/root_provider.dart';
-import 'package:dashflix/root/short/media_provider.dart';
-import 'package:dashflix/root/store/store_provider.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:provider/provider.dart';
 
 class WelcomeProvider with ChangeNotifier {
   bool isPreloadData = false;
-  int stepTotal = 6;
+  int stepTotal = 8;
   int stepCount = 0;
 
   // 設備登錄、預加載數據
@@ -30,49 +18,32 @@ class WelcomeProvider with ChangeNotifier {
     if (isPreloadData) return;
     isPreloadData = true;
 
-    // asyncTask().then((_) {
-
-    // });
-    // return;
-
     //
     context.read<UserProvider>().doDeviceLogin().then((_) {
       addStepCount();
 
-      // api.loadSearchRecommend().then((_) {
-      //   //
-      // });
-      // return;
+      // 獲取: 首頁頻道列表
+      api.loadHomeChannelList().then((items) async {
+        homeChannelItems.clear();
+        for (var item in items) {
+          if (item.p_id == 0 && item.column_type_code != 'shorts') {
+            homeChannelItems.add(item);
+          }
+        }
+        addStepCount();
 
-      // api.loadHomeChannelList().then((items) {
-      //   print(items.length);
-      //   for (var a in items) {
-      //     print(a.column_type_id);
-      //   }
-      // });
-      // api.loadHomeMediaList(channelId: 45).then((items) {
-      //   print(items.length);
-      // });
-      // return
-
-      // 查詢: 最新版本訊息
-      // api.getLatestVersion().then((item) {
-      //   updateModel = item;
-      //   addStepCount();
-      // });
-      // return;
-      // api.loadHomeChannelList();
-      // return;
-      // 廣告配置
-      // api.loadAdvertisementConfig().then((item) {
-      //   //
-      //   print(item.ad_list.length);
-      //   print(item.reset_config.max_repeat);
-      //   print(item.ad_list.first.ad_id_android);
-      // });
+        //
+        if (homeChannelItems.isNotEmpty) {
+          stepTotal += 1;
+          var s = homeChannelItems.first;
+          api.loadHomeMediaList(channelId: s.column_type_id).then((items) {
+            homeFirstChannelMediaItems = items;
+            addStepCount();
+          });
+        }
+      });
 
       // 獲取: 啟動廣告
-
       api.loadLaunchAdvertisement().then((item) {
         launchAdvertisement = item;
         addStepCount();
@@ -89,7 +60,7 @@ class WelcomeProvider with ChangeNotifier {
       //   addStepCount();
       // });
 
-      // // 獲取: 首頁公告
+      // 獲取: 首頁公告
       api.loadAnnouncement().then((_) {
         addStepCount();
       });
@@ -100,7 +71,7 @@ class WelcomeProvider with ChangeNotifier {
       //   addStepCount();
       // });
 
-      // // 3008: 用戶協議
+      // 3008: 用戶協議
       // api.loadNews(newsId: '3008').then((item) {
       //   newsPrivacyPolicy = item;
       //   addStepCount();
@@ -109,7 +80,6 @@ class WelcomeProvider with ChangeNotifier {
       load3007_3008();
 
       // 獲取: 搜索提示詞
-
       api.loadSearchHintText().then((items) {
         searchHintItems = items;
         addStepCount();
@@ -121,10 +91,15 @@ class WelcomeProvider with ChangeNotifier {
         addStepCount();
       });
 
-      // 獲取: 首頁頻道列表
-      api.loadHomeChannelList().then((items) async {
-        homeChannelItems = items;
-        // addStepCount();
+      // 獲取: 短劇列表
+      api.loadShortMedias().then((items) async {
+        addStepCount();
+
+        if (items.isNotEmpty && items.first.columns.isNotEmpty) {
+          shortItems = items.first.columns;
+          var item = shortItems.first;
+          item.chapters = await api.loadMediaChapter(item.jump_info.theater_id);
+        }
       });
     });
   }
@@ -149,19 +124,7 @@ class WelcomeProvider with ChangeNotifier {
     if (launchAdvertisement.id > 0) {
       Get.to(LaunchPage(launchAdvertisement));
     } else {
-      Get.offAll(
-        MultiProvider(
-          providers: [
-            ChangeNotifierProvider(create: (_) => RootProvider()),
-            ChangeNotifierProvider(create: (_) => HomeProvider()),
-            ChangeNotifierProvider(create: (_) => MediaProvider()),
-            ChangeNotifierProvider(create: (_) => RewardProvider()),
-            ChangeNotifierProvider(create: (_) => StoreProvider()),
-            ChangeNotifierProvider(create: (_) => ProfileProvider()),
-          ],
-          child: RootPage(),
-        ),
-      );
+      toRootPage();
     }
   }
 

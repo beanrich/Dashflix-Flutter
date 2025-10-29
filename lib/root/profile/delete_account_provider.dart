@@ -2,11 +2,9 @@ import 'dart:async';
 
 import 'package:dashflix/apis/api_interface.dart';
 import 'package:dashflix/models/user_provider.dart';
-import 'package:dashflix/root/root_page.dart';
-import 'package:dashflix/root/root_provider.dart';
+import 'package:dashflix/utils/utils.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/get_navigation.dart';
-import 'package:get/instance_manager.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:provider/provider.dart';
 
 class DeleteAccountProvider extends ChangeNotifier {
@@ -41,15 +39,13 @@ class DeleteAccountProvider extends ChangeNotifier {
     if (seconds > 0) return;
 
     //
+    SmartDialog.showLoading();
     await api.doDeleteAccount();
+    SmartDialog.dismiss();
+
     if (!context.mounted) return;
     context.read<UserProvider>().doDeviceLogin().then((_) {
-      Get.offAll(
-        ChangeNotifierProvider(
-          create: (context) => RootProvider(),
-          child: RootPage(),
-        ),
-      );
+      toRootPage();
     });
   }
 }

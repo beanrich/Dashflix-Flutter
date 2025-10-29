@@ -36,11 +36,11 @@ class ProfilePage extends StatelessWidget {
               16.heightSpace(),
 
               // 頂部: 用戶訊息
-              initHeaderView(context, readProvider),
+              initHeaderView(readProvider, context),
               24.heightSpace(),
 
               // 中間: 我的帳號
-              initInformationView(context, readProvider),
+              initInformationView(readProvider, context),
               16.heightSpace(),
 
               // 下半部: 功能列表
@@ -87,14 +87,14 @@ class ProfilePage extends StatelessWidget {
   }
 
   // 頂部: 用戶訊息
-  Widget initHeaderView(BuildContext context, ProfileProvider readProvider) {
+  Widget initHeaderView(ProfileProvider readProvider, BuildContext context) {
     var isVisitor = userWatchProvider(context).isVisitor;
 
     return !isVisitor
-        ? initProfileView(context)
+        ? initProfileView(readProvider, context)
         : Row(
             children: [
-              Expanded(child: initProfileView(context)),
+              Expanded(child: initProfileView(readProvider, context)),
               16.widthSpace(),
 
               // 登錄按鈕
@@ -117,7 +117,7 @@ class ProfilePage extends StatelessWidget {
   }
 
   // 頭像、暱稱、UID
-  Widget initProfileView(BuildContext context) {
+  Widget initProfileView(ProfileProvider readProvider, BuildContext context) {
     // 已登錄: 展示暱稱
     // 未登錄: 展示 Guest
     UserProvider userProvider = userWatchProvider(context);
@@ -147,9 +147,12 @@ class ProfilePage extends StatelessWidget {
                 maxLines: 1,
               ),
               8.heightSpace(),
-              Text(
-                'ID: ${userWatchProvider(context).uid}',
-                style: inter400_10_50,
+              GestureDetector(
+                onTap: () => readProvider.didPressedUID(context),
+                child: Text(
+                  'ID: ${userWatchProvider(context).uid}',
+                  style: inter400_10_50,
+                ),
               ),
             ],
           ),
@@ -160,8 +163,8 @@ class ProfilePage extends StatelessWidget {
 
   // 中間: 我的帳號
   Widget initInformationView(
-    BuildContext context,
     ProfileProvider readProvider,
+    BuildContext context,
   ) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8),

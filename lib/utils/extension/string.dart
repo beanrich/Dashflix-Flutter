@@ -8,4 +8,11 @@ extension DigiplusString on String {
       List.generate(len, (index) => r.nextInt(33) + 89),
     );
   }
+
+  //
+  String removeAllHtmlTags() {
+    RegExp exp = RegExp(r"<[^>]*>", multiLine: true, caseSensitive: true);
+
+    return replaceAll(exp, '');
+  }
 }
