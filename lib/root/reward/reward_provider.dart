@@ -8,8 +8,8 @@ import 'package:dashflix/models/reward/task_info_model.dart';
 import 'package:dashflix/models/reward/task_sign_in_model.dart';
 import 'package:dashflix/models/reward/task_sign_in_daily_model.dart';
 import 'package:dashflix/models/user_provider.dart';
-import 'package:dashflix/root/profile/sign_in_page.dart';
-import 'package:dashflix/root/profile/sign_in_provider.dart';
+import 'package:dashflix/root/profile/login/login_page.dart';
+import 'package:dashflix/root/profile/login/login_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -308,8 +308,8 @@ class RewardProvider extends ChangeNotifier {
     if (_loginTaskState.status == 0) {
       Get.to(
         ChangeNotifierProvider(
-          create: (context) => SignInProvider(),
-          child: SignInPage(),
+          create: (context) => LoginProvider(),
+          child: LoginPage(),
         ),
       );
       return;
