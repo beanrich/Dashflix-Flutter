@@ -539,10 +539,7 @@ class RewardPage extends StatelessWidget {
                                         Image.asset(
                                           'assets/images/rewards/token36.png',
                                         ),
-                                        Text(
-                                          '${item.award} Bonus',
-                                          style: inter500_18,
-                                        ),
+                                        Text('20 Bonus', style: inter500_18),
                                       ],
                                     ),
                                     Padding(
@@ -587,17 +584,11 @@ class RewardPage extends StatelessWidget {
 
   /// 構建特殊簽到區域
   /// 包含每日任務進度條、獎勵展示和額外獎勵按鈕
-  /// 根據 Android RewardViewModel 的邏輯動態渲染
   Widget _buildProgressRewardsCard() {
     return Consumer<RewardProvider>(
       builder: (context, provider, child) {
         final extraBonusStates = provider.extraBonusStates;
         final watchEpItems = provider.watchEpItems;
-
-        // 如果沒有數據，不顯示
-        if (extraBonusStates.isEmpty || watchEpItems.isEmpty) {
-          return const SizedBox.shrink();
-        }
 
         // 獲取前 5 個獎勵狀態（用於顯示獎勵圖標）
         final rewardStates = extraBonusStates.length >= 5
@@ -678,8 +669,8 @@ class RewardPage extends StatelessWidget {
       // 根據 Android 邏輯: status == 2 才算完成
       final isCompleted = item.status == 2;
 
-      // 添加進度圓圈 (award 值, 是否完成)
-      indicators.add(_buildProgressCircle(item.award, isCompleted));
+      // 添加進度圓圈 (索引, 是否完成)
+      indicators.add(_buildProgressCircle(i, isCompleted));
 
       // 如果不是最後一個，添加連接線
       if (i < watchEpItems.length - 1 && i < 4) {
@@ -692,16 +683,20 @@ class RewardPage extends StatelessWidget {
   }
 
   /// 構建進度條節點
-  /// 顯示進度值的圓形節點，包含代幣圖標和數值
-  /// [value] 進度值（20、40、60、80、100）
+  /// 顯示進度值的圓形節點，包含代幣圖標和固定數值
+  /// [index] 索引位置 (0-4)
   /// [isActive] 是否為已達成狀態
-  Widget _buildProgressCircle(int value, bool isActive) {
+  Widget _buildProgressCircle(int index, bool isActive) {
+    // 固定顯示值: 20, 40, 60, 80, 100
+    final values = [20, 40, 60, 80, 100];
+    final displayValue = index < values.length ? values[index] : 0;
+
     return Column(
       children: [
         Image.asset('assets/images/rewards/token24.png'),
         const SizedBox(height: 8),
         Text(
-          value.toString(),
+          displayValue.toString(),
           style: TextStyle(
             color: isActive
                 ? Colors.white
