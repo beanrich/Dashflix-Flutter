@@ -156,7 +156,6 @@ class RewardProvider extends ChangeNotifier {
   }
 
   /// 刷新簽到任務數據
-  /// 參考 RewardViewModel.refreshSign()
   void _refreshSignFromTaskInfo(TaskInfoModel taskInfo) {
     final signInfoDetail = taskInfo.sign_in_task;
     _signDaysTitle = signInfoDetail.sign_info.sign_days.toString();
