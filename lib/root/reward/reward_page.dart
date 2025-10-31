@@ -539,10 +539,7 @@ class RewardPage extends StatelessWidget {
                                         Image.asset(
                                           'assets/images/rewards/token36.png',
                                         ),
-                                        Text(
-                                          '${item.award} Bonus',
-                                          style: inter500_18,
-                                        ),
+                                        Text('20 Bonus', style: inter500_18),
                                       ],
                                     ),
                                     Padding(
@@ -588,79 +585,118 @@ class RewardPage extends StatelessWidget {
   /// 構建特殊簽到區域
   /// 包含每日任務進度條、獎勵展示和額外獎勵按鈕
   Widget _buildProgressRewardsCard() {
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: 16),
-      padding: EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF9911E0), Color(0xFF4464C4), Color(0xFF0BE1AF)],
-        ),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        children: [
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: Text(
-              'Your daily tasks and extra bonus',
-              textAlign: TextAlign.left,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.76,
-              ),
+    return Consumer<RewardProvider>(
+      builder: (context, provider, child) {
+        final extraBonusStates = provider.extraBonusStates;
+        final watchEpItems = provider.watchEpItems;
+
+        // 獲取前 5 個獎勵狀態（用於顯示獎勵圖標）
+        final rewardStates = extraBonusStates.length >= 5
+            ? extraBonusStates.sublist(0, 5)
+            : extraBonusStates;
+
+        // 獲取第 6 個獎勵狀態（額外獎勵）
+        final extraBonusState = extraBonusStates.length > 5
+            ? extraBonusStates[5]
+            : null;
+
+        return Container(
+          margin: EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF9911E0), Color(0xFF4464C4), Color(0xFF0BE1AF)],
             ),
+            borderRadius: BorderRadius.circular(12),
           ),
-          const SizedBox(height: 32),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          child: Column(
             children: [
-              _buildRewardIcon(1, false),
-              _buildRewardIcon(1, false),
-              _buildRewardIcon(2, false),
-              _buildRewardIcon(3, false),
-              _buildRewardIcon(5, true),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: Text(
+                  'Your daily tasks and extra bonus',
+                  textAlign: TextAlign.left,
+                  style: inter700_14,
+                ),
+              ),
+              const SizedBox(height: 32),
+              // 顯示獎勵圖標 - 根據 extraBonusStates 的 isCompleted 判斷
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: rewardStates.map((state) {
+                  // 根據 Android 邏輯: isCompleted = (status == 2)
+                  return _buildRewardIcon(state.award, false);
+                }).toList(),
+              ),
+              const SizedBox(height: 24),
+              // 顯示進度條 - 根據 watchEpItems 的 status 判斷
+              Center(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: _buildProgressIndicators(watchEpItems),
+                ),
+              ),
+              const SizedBox(height: 16),
+              // 額外獎勵按鈕
+              GestureDetector(
+                onTap: extraBonusState != null && extraBonusState.canClaim
+                    ? () => provider.handleExtraBonusClick(extraBonusState)
+                    : null,
+                child: Image.asset(
+                  extraBonusState != null && extraBonusState.canClaim
+                      ? 'assets/images/rewards/extra_bonus_button_bg_click.png'
+                      : 'assets/images/rewards/extra_bonus_button_bg.png',
+                ),
+              ),
+              const SizedBox(height: 16),
             ],
           ),
-          const SizedBox(height: 24),
-          Center(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildProgressCircle(20, true),
-                _buildProgressLine(isActive: true),
-                _buildProgressCircle(40, true),
-                _buildProgressLine(isActive: true),
-                _buildProgressCircle(60, false),
-                _buildProgressLine(isActive: true),
-                _buildProgressCircle(80, false),
-                _buildProgressLine(isActive: true),
-                _buildProgressCircle(100, false),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Image.asset('assets/images/rewards/extra_bonus_button_bg.png'),
-          const SizedBox(height: 16),
-        ],
-      ),
+        );
+      },
     );
   }
 
+  /// 構建進度指示器列表
+  /// 根據觀看任務的完成狀態動態生成進度圓圈和連接線
+  /// Android 邏輯: isCompleted = (status == 2)
+  List<Widget> _buildProgressIndicators(List<ActivityValueBean> watchEpItems) {
+    List<Widget> indicators = [];
+
+    for (int i = 0; i < watchEpItems.length && i < 5; i++) {
+      final item = watchEpItems[i].activityValue;
+      // 根據 Android 邏輯: status == 2 才算完成
+      final isCompleted = item.status == 2;
+
+      // 添加進度圓圈 (索引, 是否完成)
+      indicators.add(_buildProgressCircle(i, isCompleted));
+
+      // 如果不是最後一個，添加連接線
+      if (i < watchEpItems.length - 1 && i < 4) {
+        // 連接線的顏色根據當前項目的完成狀態
+        indicators.add(_buildProgressLine(isActive: isCompleted));
+      }
+    }
+
+    return indicators;
+  }
+
   /// 構建進度條節點
-  /// 顯示進度值的圓形節點，包含代幣圖標和數值
-  /// [value] 進度值（20、40、60、80、100）
+  /// 顯示進度值的圓形節點，包含代幣圖標和固定數值
+  /// [index] 索引位置 (0-4)
   /// [isActive] 是否為已達成狀態
-  Widget _buildProgressCircle(int value, bool isActive) {
+  Widget _buildProgressCircle(int index, bool isActive) {
+    // 固定顯示值: 20, 40, 60, 80, 100
+    final values = [20, 40, 60, 80, 100];
+    final displayValue = index < values.length ? values[index] : 0;
+
     return Column(
       children: [
         Image.asset('assets/images/rewards/token24.png'),
         const SizedBox(height: 8),
         Text(
-          value.toString(),
+          displayValue.toString(),
           style: TextStyle(
             color: isActive
                 ? Colors.white
@@ -674,29 +710,41 @@ class RewardPage extends StatelessWidget {
   }
 
   /// 構建獎勵積分展示
-  /// 顯示不同等級的獎勵積分圖標
+  /// 根據完成狀態顯示不同的圖標，並在底部顯示獎勵數量
   /// [bonus] 獎勵積分數量（1、2、3、5）
-  /// [isActive] 是否為高亮狀態（目前未使用）
-  Widget _buildRewardIcon(int bonus, bool isActive) {
-    String bonusNumber = bonus.toString();
-    String imagePath = 'assets/images/rewards/bonus$bonusNumber.png';
+  /// [isCompleted] 是否為已完成狀態
+  ///   - true: 已完成，顯示 daily_icon_complete.png
+  ///   - false: 未完成，顯示 daliy_icon.png
+  Widget _buildRewardIcon(int bonus, bool isCompleted) {
+    // 根據 isCompleted 狀態選擇圖片
+    // 注意: 未完成圖片的文件名拼寫為 'daliy' (原始文件名)
+    String imagePath = isCompleted
+        ? 'assets/images/rewards/daily_icon_complete.png'
+        : 'assets/images/rewards/daliy_icon.png';
+
     return SizedBox(
       width: 50,
       height: 58,
-      child: Image.asset(
-        imagePath,
-        width: 16,
-        height: 16,
-        fit: BoxFit.contain,
-        errorBuilder: (context, error, stackTrace) {
-          // Fallback to default image if specific bonus image not found
-          return Image.asset(
-            'assets/images/rewards/mid_tier_reward.png',
-            width: 16,
-            height: 16,
-            fit: BoxFit.contain,
-          );
-        },
+      child: Stack(
+        children: [
+          // 圖標作為背景層
+          Image.asset(imagePath, width: 50, height: 58, fit: BoxFit.contain),
+          // 文字疊加在圖標上方，從底部向上 7px
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 7,
+            child: Text(
+              '+$bonus',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
